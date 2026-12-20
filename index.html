@@ -621,26 +621,13 @@
       { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/FB_IG_Account_Sale" }
     ];
 
-    // Live ticker items (Facebook & Instagram only, rotates every 2s, unique UID/username)
-    const LIVE_FEED_POOL = [
-      { net: "fb", type: "Facebook", uid: "61597993224810", amount: 5, status: "Pending", date: "21 Dec 2026" },
-      { net: "ig", type: "Instagram", uid: "@nusrat_jahan49", amount: 12, status: "Pending", date: "21 Dec 2026" },
-      { net: "fb", type: "Facebook", uid: "61598033872194", amount: 5, status: "Pending", date: "21 Dec 2026" },
-      { net: "ig", type: "Instagram", uid: "@rakib_ul824", amount: 18, status: "Completed", date: "21 Dec 2026" },
-      { net: "fb", type: "Facebook", uid: "61597562803512", amount: 15, status: "Pending", date: "21 Dec 2026" },
-      { net: "ig", type: "Instagram", uid: "@sadia_afrin30", amount: 12, status: "Pending", date: "21 Dec 2026" },
-      { net: "fb", type: "Facebook", uid: "61597661139840", amount: 20, status: "Completed", date: "21 Dec 2026" },
-      { net: "ig", type: "Instagram", uid: "@tanvir_ahm91", amount: 18, status: "Pending", date: "21 Dec 2026" }
-    ];
-    let liveFeedOffset = 0;
-
-    // ======= DEFAULT STATE (PERSISTED IN LOCALSTORAGE) =======
+    // ======= UPDATED RATES =======
     const DEFAULT_RATES = {
-      "Facebook Cookies": 15,
-      "Facebook 2FA": 20,
-      "Instagram Cookies": 12,
-      "Instagram 2FA": 18,
-      "Gmail Job": 10,
+      "Facebook Cookies": 4.80,
+      "Facebook 2FA": 6,
+      "Instagram Cookies": 4,
+      "Instagram 2FA": 4,
+      "Gmail Job": 15,
       "Daily Task": 5,
       "Lottery": 50,
       "Referral Link": 25,
@@ -671,8 +658,70 @@
       "Tariqul Aziz"
     ];
 
+    const IG_HANDLES_BASE = [
+      "rakib_bd", "nusrat_j", "tanvir_m", "sadia_a", "mehedi_h", "farhana_y",
+      "shafiq_i", "mim_akt", "tariq_z", "arafat_r", "sumaiya_k", "nahid_p",
+      "lamia_s", "sabbir_d", "tanjim_n", "anika_b", "hridoy_v", "jannat_m"
+    ];
+
+    // Never-repeat ticker state (per session)
+    const seenTickerIds = new Set();
+    let activeTickerRows = [];
+    let tickerSeq = 1000;
+
+    function createUniqueTickerRow() {
+      const isIg = Math.random() >= 0.5;
+      let uid = "";
+      let guard = 0;
+
+      while (guard < 200) {
+        guard++;
+        if (isIg) {
+          const base = IG_HANDLES_BASE[Math.floor(Math.random() * IG_HANDLES_BASE.length)];
+          const num = Math.floor(100 + Math.random() * 9899);
+          uid = `@${base}${num}`;
+        } else {
+          const suffix = String(Math.floor(100000000 + Math.random() * 899999999));
+          uid = `615${suffix}`;
+        }
+
+        const key = uid.toLowerCase();
+        const inReal = state.orders.some(o => String(o.uid).trim().toLowerCase() === key);
+        if (!seenTickerIds.has(key) && !inReal) {
+          seenTickerIds.add(key);
+          break;
+        }
+      }
+
+      const isFb2fa = !isIg && Math.random() < 0.35;
+      const amount = isIg ? 4 : (isFb2fa ? 6 : 4.80);
+      const status = Math.random() < 0.72 ? "Pending" : "Completed";
+
+      return {
+        id: ++tickerSeq,
+        net: isIg ? "ig" : "fb",
+        type: isIg ? "Instagram" : "Facebook",
+        uid,
+        amount,
+        status,
+        date: "21 Dec 2026"
+      };
+    }
+
+    function initTickerRows() {
+      activeTickerRows = [];
+      for (let i = 0; i < 4; i++) {
+        activeTickerRows.push(createUniqueTickerRow());
+      }
+    }
+
+    function stepTickerRows() {
+      activeTickerRows.pop();
+      activeTickerRows.unshift(createUniqueTickerRow());
+    }
+
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v10") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v11") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -687,10 +736,11 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v10", JSON.stringify(state));
+      localStorage.setItem("ez_state_v11", JSON.stringify(state));
     }
 
     let state = loadState();
+    initTickerRows();
 
     // ======= LOGIN / LOGOUT =======
     const loginScreen = document.getElementById("loginScreen");
@@ -922,7 +972,7 @@
     }
 
     function openGmailJobModal() {
-      const rate = Number(state.rates["Gmail Job"] || 10);
+      const rate = Number(state.rates["Gmail Job"] || 15);
       const optionsHtml = FULL_NAMES.map(name => `<option value="${name}">${name}</option>`).join("");
 
       openCustomModal(
@@ -1021,7 +1071,7 @@
           uid: email,
           password: FIXED_GMAIL_PASS,
           extra: `Name: ${fullName} | 2FA Secret: ${secret} | OTP: ${code}`,
-          amount: Number(state.rates["Gmail Job"] || 10)
+          amount: Number(state.rates["Gmail Job"] || 15)
         });
         showCheck("ok", "✅ চেক সফল! Gmail সাবমিট হয়ে এডমিন প্যানেলে পাঠানো হয়েছে।");
         setTimeout(closeModal, 1400);
@@ -1037,11 +1087,11 @@
         <div class="choice-grid">
           <button class="choice-btn" onclick="openFacebookCookiesForm()">
             <span>🍪</span>Facebook Cookies
-            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Facebook Cookies"] || 15}</small>
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Facebook Cookies"] || 4.80}</small>
           </button>
           <button class="choice-btn" onclick="openFacebook2FAForm()">
             <span>🔐</span>Facebook 2FA
-            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Facebook 2FA"] || 20}</small>
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Facebook 2FA"] || 6}</small>
           </button>
         </div>
         `
@@ -1091,7 +1141,7 @@
           uid,
           password: pass,
           extra: cookies,
-          amount: Number(state.rates["Facebook Cookies"] || 15)
+          amount: Number(state.rates["Facebook Cookies"] || 4.80)
         });
         showCheck("ok", "✅ কুকিজ চেক সম্পন্ন! সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
         setTimeout(closeModal, 1400);
@@ -1131,7 +1181,7 @@
         uid,
         password: pass,
         extra: "2FA: " + key,
-        amount: Number(state.rates["Facebook 2FA"] || 20)
+        amount: Number(state.rates["Facebook 2FA"] || 6)
       });
       showCheck("ok", "✅ সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
       setTimeout(closeModal, 1200);
@@ -1146,11 +1196,11 @@
         <div class="choice-grid">
           <button class="choice-btn" onclick="openInstagramCookiesForm()">
             <span>🍪</span>Instagram Cookies
-            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Instagram Cookies"] || 12}</small>
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Instagram Cookies"] || 4}</small>
           </button>
           <button class="choice-btn" onclick="openInstagram2FAForm()">
             <span>🔐</span>Instagram 2FA
-            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Instagram 2FA"] || 18}</small>
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Instagram 2FA"] || 4}</small>
           </button>
         </div>
         `
@@ -1198,7 +1248,7 @@
           uid: "@" + username,
           password: pass,
           extra: cookies,
-          amount: Number(state.rates["Instagram Cookies"] || 12)
+          amount: Number(state.rates["Instagram Cookies"] || 4)
         });
         showCheck("ok", "✅ কুকিজ চেক সম্পন্ন! সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
         setTimeout(closeModal, 1400);
@@ -1238,7 +1288,7 @@
         uid: "@" + username,
         password: pass,
         extra: "2FA: " + key,
-        amount: Number(state.rates["Instagram 2FA"] || 18)
+        amount: Number(state.rates["Instagram 2FA"] || 4)
       });
       showCheck("ok", "✅ সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
       setTimeout(closeModal, 1200);
@@ -1335,14 +1385,11 @@
         rowsToRender.push(row);
       }
 
-      let addedFeed = 0;
-      for (let i = 0; i < LIVE_FEED_POOL.length && addedFeed < 4; i++) {
-        const item = LIVE_FEED_POOL[(liveFeedOffset + i) % LIVE_FEED_POOL.length];
+      for (const item of activeTickerRows) {
         const key = String(item.uid).trim().toLowerCase();
         if (!key || usedIds.has(key)) continue;
         usedIds.add(key);
         rowsToRender.push(item);
-        addedFeed++;
       }
 
       rowsToRender.forEach(o => {
@@ -1360,7 +1407,7 @@
     }
 
     setInterval(() => {
-      liveFeedOffset = (liveFeedOffset + 1) % LIVE_FEED_POOL.length;
+      stepTickerRows();
       if (!memberApp.classList.contains("hidden")) {
         renderOrdersTable();
       }
@@ -1379,7 +1426,7 @@
       SERVICES.forEach(([icon, name]) => {
         let rateLabel = `৳${state.rates[name] || 10}`;
         if (name === "Facebook Job") rateLabel = `৳${state.rates["Facebook Cookies"]}/৳${state.rates["Facebook 2FA"]}`;
-        if (name === "Instagram Job") rateLabel = `৳${state.rates["Instagram Cookies"]}/৳${state.rates["Instagram 2FA"]}`;
+        if (name === "Instagram Job") rateLabel = `৳${state.rates["Instagram Cookies"]}`;
         if (name === "Referral Link") rateLabel = "Share";
         if (name === "Daily Task") rateLabel = "Join";
         if (COMING_SOON_SERVICES.includes(name)) rateLabel = "Soon";
@@ -1470,7 +1517,7 @@
         row.className = "rate-row";
         row.innerHTML = `
           <span>${key}</span>
-          <input type="number" data-ratekey="${key}" value="${state.rates[key]}" />
+          <input type="number" step="0.01" data-ratekey="${key}" value="${state.rates[key]}" />
         `;
         ratesList.appendChild(row);
       });
