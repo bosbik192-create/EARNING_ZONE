@@ -467,7 +467,7 @@
     <!-- Submissions Tab -->
     <section class="section" id="adminSubs">
       <div class="section-head">
-        <h3>মেম্বার সাবমিশন (FB Cookies / 2FA / Others)</h3>
+        <h3>মেম্বার সাবমিশন (FB / IG Cookies & 2FA)</h3>
         <button onclick="renderAdmin()">↻ Refresh</button>
       </div>
       <div id="adminSubmissionsList"></div>
@@ -525,7 +525,8 @@
     const DEFAULT_RATES = {
       "Facebook Cookies": 15,
       "Facebook 2FA": 20,
-      "Instagram Job": 12,
+      "Instagram Cookies": 12,
+      "Instagram 2FA": 18,
       "Gmail Job": 10,
       "Daily Task": 5,
       "Lottery": 50,
@@ -545,8 +546,11 @@
     ];
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v1") || "null");
-      if (saved) return saved;
+      const saved = JSON.parse(localStorage.getItem("ez_state_v2") || "null");
+      if (saved) {
+        saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
+        return saved;
+      }
       return {
         mainBal: 0,
         todayBal: 0,
@@ -568,7 +572,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v1", JSON.stringify(state));
+      localStorage.setItem("ez_state_v2", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -620,7 +624,6 @@
       }
     }
 
-    // Auto restore session
     const savedRole = sessionStorage.getItem("ez_role");
     if (savedRole) showApp(savedRole);
 
@@ -725,39 +728,24 @@
       if (!uid || !/^\d{5,}$/.test(uid)) {
         return showCheck("err", "❌ সঠিক ফেসবুক UID দিন (যেমন: 61597536824406)");
       }
-      if (!pass) {
-        return showCheck("err", "❌ অনুগ্রহ করে পাসওয়ার্ড দিন।");
-      }
-      if (!cookies) {
-        return showCheck("err", "❌ অনুগ্রহ করে পুরো কুকিজ দিন।");
-      }
+      if (!pass) return showCheck("err", "❌ অনুগ্রহ করে পাসওয়ার্ড দিন।");
+      if (!cookies) return showCheck("err", "❌ অনুগ্রহ করে পুরো কুকিজ দিন।");
 
       showCheck("", "⏳ কুকিজ চেক করা হচ্ছে...");
-
       setTimeout(() => {
-        const hasCUser = cookies.includes("c_user=");
-        const hasXs = cookies.includes("xs=");
-        if (!hasCUser || !hasXs) {
+        if (!cookies.includes("c_user=") || !cookies.includes("xs=")) {
           return showCheck("err", "❌ কুকিজ সঠিক নয়! কুকিজে c_user এবং xs থাকতে হবে।");
         }
-
-        const amount = Number(state.rates["Facebook Cookies"] || 15);
-        const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-        state.orders.unshift({
-          id: Date.now(),
+        addOrder({
           type: "Facebook Cookies",
-          uid: uid,
+          uid,
           password: pass,
           extra: cookies,
-          amount: amount,
-          status: "Pending",
-          date: now
+          amount: Number(state.rates["Facebook Cookies"] || 15)
         });
-        saveState();
-        renderMember();
         showCheck("ok", "✅ কুকিজ চেক সম্পন্ন! সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
-        setTimeout(closeModal, 1500);
-      }, 900);
+        setTimeout(closeModal, 1400);
+      }, 800);
     }
 
     function openFacebook2FAForm() {
@@ -786,27 +774,127 @@
       const uid = document.getElementById("fb2Uid").value.trim();
       const pass = document.getElementById("fb2Pass").value.trim();
       const key = document.getElementById("fb2Key").value.trim();
-      if (!uid || !pass || !key) {
-        return showCheck("err", "❌ সবগুলো ঘর সঠিকভাবে পূরণ করুন।");
-      }
-      const amount = Number(state.rates["Facebook 2FA"] || 20);
-      const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-      state.orders.unshift({
-        id: Date.now(),
+      if (!uid || !pass || !key) return showCheck("err", "❌ সবগুলো ঘর সঠিকভাবে পূরণ করুন।");
+
+      addOrder({
         type: "Facebook 2FA",
-        uid: uid,
+        uid,
         password: pass,
         extra: "2FA: " + key,
-        amount: amount,
-        status: "Pending",
-        date: now
+        amount: Number(state.rates["Facebook 2FA"] || 20)
       });
-      saveState();
-      renderMember();
       showCheck("ok", "✅ সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
-      setTimeout(closeModal, 1300);
+      setTimeout(closeModal, 1200);
     }
 
+    // ======= INSTAGRAM JOB FLOW =======
+    function openInstagramOptions() {
+      openCustomModal(
+        "Instagram Job",
+        "আপনি কোন ধরনের Instagram Job করতে চান?",
+        `
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="openInstagramCookiesForm()">
+            <span>🍪</span>Instagram Cookies
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Instagram Cookies"] || 12}</small>
+          </button>
+          <button class="choice-btn" onclick="openInstagram2FAForm()">
+            <span>🔐</span>Instagram 2FA
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Instagram 2FA"] || 18}</small>
+          </button>
+        </div>
+        `
+      );
+    }
+
+    function openInstagramCookiesForm() {
+      openCustomModal(
+        "Instagram Cookies",
+        "সঠিক তথ্য দিয়ে সাবমিট করুন। সাবমিট হলে কুকিজ চেক করে এডমিন প্যানেলে পাঠানো হবে।",
+        `
+        <div class="form-group">
+          <label>আপনার ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
+          <input type="text" id="igUser" placeholder="username_here" />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড দিন 👇</label>
+          <input type="text" id="igPass" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <div class="form-group">
+          <label>পুরো কুকিজ দিন 👇</label>
+          <textarea id="igCookies" placeholder="sessionid=...; ds_user_id=...; csrftoken=...;"></textarea>
+        </div>
+        `,
+        `<button class="btn-success" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button>`
+      );
+    }
+
+    function submitInstagramCookies() {
+      const username = document.getElementById("igUser").value.trim().replace(/^@/, "");
+      const pass = document.getElementById("igPass").value.trim();
+      const cookies = document.getElementById("igCookies").value.trim();
+
+      if (!username) return showCheck("err", "❌ অনুগ্রহ করে ইনস্টাগ্রাম ইউজার নেম দিন।");
+      if (!pass) return showCheck("err", "❌ অনুগ্রহ করে পাসওয়ার্ড দিন।");
+      if (!cookies) return showCheck("err", "❌ অনুগ্রহ করে পুরো কুকিজ দিন।");
+
+      showCheck("", "⏳ কুকিজ চেক করা হচ্ছে...");
+      setTimeout(() => {
+        if (!cookies.includes("sessionid=")) {
+          return showCheck("err", "❌ কুকিজ সঠিক নয়! ইনস্টাগ্রাম কুকিজে sessionid থাকতে হবে।");
+        }
+        addOrder({
+          type: "Instagram Cookies",
+          uid: "@" + username,
+          password: pass,
+          extra: cookies,
+          amount: Number(state.rates["Instagram Cookies"] || 12)
+        });
+        showCheck("ok", "✅ কুকিজ চেক সম্পন্ন! সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
+        setTimeout(closeModal, 1400);
+      }, 800);
+    }
+
+    function openInstagram2FAForm() {
+      openCustomModal(
+        "Instagram 2FA",
+        "আপনার Instagram 2FA তথ্য সাবমিট করুন।",
+        `
+        <div class="form-group">
+          <label>আপনার ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
+          <input type="text" id="ig2User" placeholder="username_here" />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড দিন 👇</label>
+          <input type="text" id="ig2Pass" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <div class="form-group">
+          <label>2FA Key দিন 👇</label>
+          <input type="text" id="ig2Key" placeholder="JBSWY3DPEHPK3PXP" />
+        </div>
+        `,
+        `<button class="btn-success" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button>`
+      );
+    }
+
+    function submitInstagram2FA() {
+      const username = document.getElementById("ig2User").value.trim().replace(/^@/, "");
+      const pass = document.getElementById("ig2Pass").value.trim();
+      const key = document.getElementById("ig2Key").value.trim();
+      if (!username || !pass || !key) return showCheck("err", "❌ সবগুলো ঘর সঠিকভাবে পূরণ করুন।");
+
+      addOrder({
+        type: "Instagram 2FA",
+        uid: "@" + username,
+        password: pass,
+        extra: "2FA: " + key,
+        amount: Number(state.rates["Instagram 2FA"] || 18)
+      });
+      showCheck("ok", "✅ সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
+      setTimeout(closeModal, 1200);
+    }
+
+    // ======= GENERIC TASK =======
     function openGenericTask(serviceName) {
       const rate = Number(state.rates[serviceName] || 10);
       openCustomModal(
@@ -830,22 +918,31 @@
       const uid = document.getElementById("genUid").value.trim();
       const proof = document.getElementById("genProof").value.trim();
       if (!uid) return showCheck("err", "❌ অনুগ্রহ করে আইডি বা ইউজারনেম দিন।");
-      const amount = Number(state.rates[serviceName] || 10);
+      addOrder({
+        type: serviceName,
+        uid,
+        password: "",
+        extra: proof || "-",
+        amount: Number(state.rates[serviceName] || 10)
+      });
+      showCheck("ok", "✅ সাবমিট সম্পন্ন! এডমিন রিভিউয়ের জন্য পাঠানো হয়েছে।");
+      setTimeout(closeModal, 1200);
+    }
+
+    function addOrder({ type, uid, password, extra, amount }) {
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       state.orders.unshift({
         id: Date.now(),
-        type: serviceName,
-        uid: uid,
-        password: "",
-        extra: proof || "-",
-        amount: amount,
+        type,
+        uid,
+        password,
+        extra,
+        amount,
         status: "Pending",
         date: now
       });
       saveState();
       renderMember();
-      showCheck("ok", "✅ সাবমিট সম্পন্ন! এডমিন রিভিউয়ের জন্য পাঠানো হয়েছে।");
-      setTimeout(closeModal, 1200);
     }
 
     function showCheck(type, msg) {
@@ -861,7 +958,6 @@
       document.getElementById("todayBalance").textContent = `৳${state.todayBal.toFixed(2)}`;
       document.getElementById("memberNoticeTop").textContent = state.notice;
 
-      // Render Orders
       const tbody = document.getElementById("ordersBody");
       tbody.innerHTML = "";
       state.orders.forEach(o => {
@@ -877,18 +973,19 @@
         tbody.appendChild(tr);
       });
 
-      // Render Services
       const gridEl = document.getElementById("servicesGrid");
       gridEl.innerHTML = "";
       SERVICES.forEach(([icon, name]) => {
-        const rateLabel = name === "Facebook Job"
-          ? `৳${state.rates["Facebook Cookies"]}/৳${state.rates["Facebook 2FA"]}`
-          : `৳${state.rates[name] || 10}`;
+        let rateLabel = `৳${state.rates[name] || 10}`;
+        if (name === "Facebook Job") rateLabel = `৳${state.rates["Facebook Cookies"]}/৳${state.rates["Facebook 2FA"]}`;
+        if (name === "Instagram Job") rateLabel = `৳${state.rates["Instagram Cookies"]}/৳${state.rates["Instagram 2FA"]}`;
+
         const tile = document.createElement("div");
         tile.className = "tile";
         tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>${rateLabel}</small>`;
         tile.onclick = () => {
           if (name === "Facebook Job") openFacebookOptions();
+          else if (name === "Instagram Job") openInstagramOptions();
           else openGenericTask(name);
         };
         gridEl.appendChild(tile);
@@ -941,7 +1038,7 @@
               <span class="${pillClass}">${o.status}</span>
             </div>
             <div style="margin-top:6px;color:var(--muted);">
-              UID: <span style="color:#fff;">${o.uid}</span>
+              UID/User: <span style="color:#fff;">${o.uid}</span>
               ${o.password ? ` | Pass: <span style="color:#fde047;">${o.password}</span>` : ""}
               | Date: ${o.date}
             </div>
@@ -958,7 +1055,6 @@
         });
       }
 
-      // Render Rates
       const ratesList = document.getElementById("adminRatesList");
       ratesList.innerHTML = "";
       Object.keys(state.rates).forEach(key => {
