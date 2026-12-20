@@ -26,6 +26,67 @@
       padding-bottom: 86px;
     }
 
+    .hidden { display: none !important; }
+
+    /* Login Screen */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    }
+    .login-logo {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid; place-items: center;
+      font-size: 28px; font-weight: 800; color: #fff;
+      margin: 0 auto 12px;
+    }
+    .login-box h2 { text-align: center; font-size: 20px; margin-bottom: 4px; }
+    .login-box p.sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; color: var(--text); margin-bottom: 5px; font-weight: 600; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: #081226;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--blue); }
+    .form-group textarea { min-height: 90px; resize: vertical; font-family: monospace; font-size: 12px; }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff; border: none; border-radius: 12px;
+      padding: 11px 16px; font-weight: 700; font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .error-msg { color: #f87171; font-size: 12px; margin-top: 8px; text-align: center; }
+
+    /* App Layout */
     .app {
       max-width: 520px;
       margin: 0 auto;
@@ -44,10 +105,12 @@
       padding: 16px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
     }
+    .profile-left { display: flex; align-items: center; gap: 14px; }
     .avatar {
-      width: 58px; height: 58px; border-radius: 50%;
+      width: 56px; height: 56px; border-radius: 50%;
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       display: grid; place-items: center;
       font-size: 24px; font-weight: 800; color: #fff;
@@ -55,16 +118,21 @@
     }
     .crown {
       position: absolute; top: -10px; right: -4px;
-      background: var(--amber); color: #111; font-size: 12px;
+      background: var(--amber); color: #111; font-size: 11px;
       padding: 2px 6px; border-radius: 999px; font-weight: 700;
     }
-    .profile-meta h2 { font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .profile-meta h2 { font-size: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .badge-online {
-      font-size: 11px; background: rgba(22, 163, 74, 0.2);
+      font-size: 10px; background: rgba(22, 163, 74, 0.2);
       color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4);
-      padding: 2px 8px; border-radius: 999px;
+      padding: 2px 7px; border-radius: 999px;
     }
-    .profile-meta p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .profile-meta p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
 
     /* Activation Banner */
     .activation {
@@ -131,6 +199,14 @@
       background: rgba(34, 197, 94, 0.18); color: #4ade80;
       padding: 2px 8px; border-radius: 999px; font-weight: 600;
     }
+    .pill-pending {
+      background: rgba(245, 158, 11, 0.18); color: #fbbf24;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .pill-reject {
+      background: rgba(239, 68, 68, 0.18); color: #f87171;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
 
     /* Services Grid */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -143,6 +219,52 @@
     .tile:active { transform: scale(0.96); }
     .tile .icon { font-size: 22px; margin-bottom: 6px; }
     .tile span { font-size: 11px; font-weight: 600; display: block; }
+    .tile small { font-size: 10px; color: #4ade80; display: block; margin-top: 3px; }
+
+    /* Choice buttons in modal */
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .choice-btn {
+      background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 14px; padding: 16px 10px;
+      text-align: center; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .choice-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
+    .choice-btn:active { transform: scale(0.97); }
+
+    /* Admin specific */
+    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box {
+      background: var(--card-2); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .stat-box small { font-size: 11px; color: var(--muted); display: block; }
+    .stat-box strong { font-size: 18px; color: var(--blue); }
+    .sub-card {
+      background: #09142b; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 12px;
+    }
+    .sub-card .mono {
+      background: #040a16; padding: 6px 8px; border-radius: 8px;
+      font-family: monospace; font-size: 11px; word-break: break-all;
+      margin: 6px 0; color: #bae6fd; max-height: 75px; overflow-y: auto;
+    }
+    .sub-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .admin-tab {
+      background: var(--card-2); color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .admin-tab.active { background: var(--blue); color: #04101f; }
+    .rate-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+    }
+    .rate-row input {
+      width: 90px; background: #081226; border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text); border-radius: 8px; padding: 6px 8px; text-align: right;
+    }
 
     /* Leaderboard */
     .leader-row {
@@ -174,38 +296,69 @@
       cursor: pointer;
     }
 
-    /* Modal / Toast */
+    /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
       display: none; place-items: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.show { display: grid; }
     .modal {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px; width: 100%; max-width: 380px;
+      border-radius: 18px; padding: 18px; width: 100%; max-width: 400px;
+      max-height: 90vh; overflow-y: auto;
     }
-    .modal h3 { margin-bottom: 8px; }
-    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .modal h3 { margin-bottom: 6px; font-size: 16px; }
+    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
     .btn-secondary {
       background: #1e293b; color: #fff; border: none; border-radius: 10px;
-      padding: 8px 14px; cursor: pointer;
+      padding: 9px 14px; font-size: 13px; cursor: pointer;
     }
+    .check-status {
+      font-size: 12px; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12); color: #7dd3fc; display: none;
+    }
+    .check-status.ok { background: rgba(22, 163, 74, 0.18); color: #4ade80; }
+    .check-status.err { background: rgba(239, 68, 68, 0.18); color: #f87171; }
   </style>
 </head>
 <body>
-  <div class="app">
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <div class="login-logo">E</div>
+      <h2>EARNING ZONE</h2>
+      <p class="sub">লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter email" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" />
+      </div>
+      <button class="btn-primary" id="loginBtn">লগইন করুন</button>
+      <div class="error-msg" id="loginError"></div>
+    </div>
+  </div>
+
+  <!-- ================= MEMBER APP ================= -->
+  <div class="app hidden" id="memberApp">
     <!-- Profile -->
     <section class="profile-card">
-      <div class="avatar">
-        <span class="crown">VIP</span>
-        E
+      <div class="profile-left">
+        <div class="avatar">
+          <span class="crown">VIP</span>
+          E
+        </div>
+        <div class="profile-meta">
+          <h2>EARNING ZONE <span class="badge-online">Online</span></h2>
+          <p>ID: 110258 • Member</p>
+          <p id="memberNoticeTop">ডিজিটাল টাস্ক ও সার্ভিস প্যানেল</p>
+        </div>
       </div>
-      <div class="profile-meta">
-        <h2>EARNING ZONE <span class="badge-online">Online</span></h2>
-        <p>ID: 110258 • Member Since: 20 Dec 2026</p>
-        <p>ডিজিটাল টাস্ক ও সার্ভিস প্যানেল</p>
-      </div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
     </section>
 
     <!-- Activation -->
@@ -240,28 +393,20 @@
     <section class="section" id="ordersSection">
       <div class="section-head">
         <h3>Recent Orders</h3>
-        <button id="addDemoOrder">+ Test Task</button>
+        <button id="refreshOrders">↻ Refresh</button>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Type</th>
-              <th>Details</th>
+              <th>UID / Details</th>
               <th>Amount</th>
               <th>Status</th>
               <th>Date</th>
             </tr>
           </thead>
-          <tbody id="ordersBody">
-            <tr>
-              <td>Task</td>
-              <td>Job #1</td>
-              <td>৳10.00</td>
-              <td><span class="pill-done">Completed</span></td>
-              <td>21 Dec</td>
-            </tr>
-          </tbody>
+          <tbody id="ordersBody"></tbody>
         </table>
       </div>
     </section>
@@ -285,8 +430,8 @@
     </section>
   </div>
 
-  <!-- Bottom Nav -->
-  <nav class="bottom-nav">
+  <!-- Bottom Nav (Member Only) -->
+  <nav class="bottom-nav hidden" id="memberNav">
     <button class="nav-btn active" data-target="ordersSection">🏠<span>Home</span></button>
     <button class="nav-btn" data-target="servicesSection">👑<span>VIP</span></button>
     <button class="nav-donate" id="openDonate">Pay</button>
@@ -294,39 +439,199 @@
     <button class="nav-btn" data-target="leaderSection">👤<span>Account</span></button>
   </nav>
 
-  <!-- Modal -->
+  <!-- ================= ADMIN PANEL ================= -->
+  <div class="app hidden" id="adminApp">
+    <section class="profile-card">
+      <div class="profile-left">
+        <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div>
+        <div class="profile-meta">
+          <h2>ADMIN PANEL <span class="badge-online">Live</span></h2>
+          <p>admin@gmail.com</p>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </section>
+
+    <div class="admin-stats">
+      <div class="stat-box"><small>Total Orders</small><strong id="statTotal">0</strong></div>
+      <div class="stat-box"><small>Pending</small><strong id="statPending" style="color:#fbbf24;">0</strong></div>
+      <div class="stat-box"><small>Approved</small><strong id="statApproved" style="color:#4ade80;">0</strong></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-admintab="adminSubs">📥 Submissions</button>
+      <button class="admin-tab" data-admintab="adminRates">⚙️ Service Rates</button>
+      <button class="admin-tab" data-admintab="adminNotice">📢 Notice & Settings</button>
+    </div>
+
+    <!-- Submissions Tab -->
+    <section class="section" id="adminSubs">
+      <div class="section-head">
+        <h3>মেম্বার সাবমিশন (FB Cookies / 2FA / Others)</h3>
+        <button onclick="renderAdmin()">↻ Refresh</button>
+      </div>
+      <div id="adminSubmissionsList"></div>
+    </section>
+
+    <!-- Service Rates Tab -->
+    <section class="section hidden" id="adminRates">
+      <div class="section-head">
+        <h3>সব বাটনের রেট সেট করুন (৳)</h3>
+      </div>
+      <div id="adminRatesList"></div>
+      <button class="btn-primary" style="margin-top:12px;" onclick="saveRates()">✅ রেট সেভ করুন</button>
+    </section>
+
+    <!-- Notice & Balance Tab -->
+    <section class="section hidden" id="adminNotice">
+      <div class="section-head">
+        <h3>নোটিশ ও ব্যালেন্স কন্ট্রোল</h3>
+      </div>
+      <div class="form-group">
+        <label>মেম্বার ড্যাশবোর্ড নোটিশ</label>
+        <input type="text" id="adminNoticeInput" placeholder="নতুন নোটিশ লিখুন..." />
+      </div>
+      <button class="btn-primary" style="margin-bottom:14px;" onclick="saveNotice()">নোটিশ আপডেট করুন</button>
+
+      <div class="form-group">
+        <label>মেম্বার মেইন ব্যালেন্স এড করুন (৳)</label>
+        <input type="number" id="adminAddBalInput" placeholder="যেমন: 100" />
+      </div>
+      <button class="btn-success" style="width:100%; padding:11px;" onclick="adminAddBalance()">+ ব্যালেন্স যোগ করুন</button>
+    </section>
+  </div>
+
+  <!-- ================= MODAL ================= -->
   <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <h3 id="modalTitle">অ্যাক্টিভেশন</h3>
-      <p id="modalText">আপনার অ্যাকাউন্টে ডেমো বোনাস যুক্ত করতে চান?</p>
-      <div class="modal-actions">
+    <div class="modal" id="modalBox">
+      <h3 id="modalTitle">Modal</h3>
+      <p id="modalText"></p>
+      <div id="modalBody"></div>
+      <div class="check-status" id="checkStatus"></div>
+      <div class="modal-actions" id="modalActions">
         <button class="btn-secondary" id="closeModal">বন্ধ করুন</button>
-        <button class="btn-active" id="confirmModal">নিশ্চিত করুন</button>
       </div>
     </div>
   </div>
 
   <script>
-    const slides = [
-      { title: "EARNING ZONE-এ স্বাগতম", desc: "সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।" },
-      { title: "Facebook & IG Job Promo", desc: "নির্বাচিত টাস্কে দ্রুত ভেরিফিকেশন ও ইনস্ট্যান্ট ক্রেডিট।" },
-      { title: "Referral Program", desc: "বন্ধুকে যুক্ত করে ৬০% / ২০% পর্যন্ত কমিশন উপভোগ করুন।" }
-    ];
+    // ======= CREDENTIALS =======
+    const ADMIN_EMAIL = "admin@gmail.com";
+    const ADMIN_PASS  = "a_d_m_i_n_999";
+    const MEMBER_EMAIL = "earnlngzone@gmail.com";
+    const MEMBER_PASS  = "EARNING_ZONE_04";
 
-    const services = [
+    // ======= DEFAULT STATE (PERSISTED IN LOCALSTORAGE) =======
+    const DEFAULT_RATES = {
+      "Facebook Cookies": 15,
+      "Facebook 2FA": 20,
+      "Instagram Job": 12,
+      "Gmail Job": 10,
+      "Daily Task": 5,
+      "Lottery": 50,
+      "Referral Link": 25,
+      "Ads Promotion": 30,
+      "Business Tools": 20,
+      "AI Tools": 20,
+      "Digital Product": 100,
+      "Premium": 150,
+      "Freelance": 50
+    };
+
+    const SERVICES = [
       ["📘", "Facebook Job"], ["📸", "Instagram Job"], ["✉️", "Gmail Job"], ["✅", "Daily Task"],
       ["🎟️", "Lottery"], ["🔗", "Referral Link"], ["📣", "Ads Promotion"], ["🛠️", "Business Tools"],
       ["🤖", "AI Tools"], ["💾", "Digital Product"], ["💎", "Premium"], ["💼", "Freelance"]
     ];
 
+    function loadState() {
+      const saved = JSON.parse(localStorage.getItem("ez_state_v1") || "null");
+      if (saved) return saved;
+      return {
+        mainBal: 0,
+        todayBal: 0,
+        notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
+        rates: { ...DEFAULT_RATES },
+        orders: [
+          {
+            id: 1,
+            type: "Task",
+            uid: "Job #1",
+            password: "",
+            extra: "Demo Order",
+            amount: 10,
+            status: "Completed",
+            date: "21 Dec"
+          }
+        ]
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem("ez_state_v1", JSON.stringify(state));
+    }
+
+    let state = loadState();
+
+    // ======= LOGIN / LOGOUT =======
+    const loginScreen = document.getElementById("loginScreen");
+    const memberApp = document.getElementById("memberApp");
+    const memberNav = document.getElementById("memberNav");
+    const adminApp = document.getElementById("adminApp");
+    const loginError = document.getElementById("loginError");
+
+    document.getElementById("loginBtn").onclick = () => {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+      loginError.textContent = "";
+
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+        sessionStorage.setItem("ez_role", "admin");
+        showApp("admin");
+      } else if (email === MEMBER_EMAIL && pass === MEMBER_PASS) {
+        sessionStorage.setItem("ez_role", "member");
+        showApp("member");
+      } else {
+        loginError.textContent = "❌ ইমেইল অথবা পাসওয়ার্ড ভুল হয়েছে!";
+      }
+    };
+
+    function logout() {
+      sessionStorage.removeItem("ez_role");
+      loginScreen.classList.remove("hidden");
+      memberApp.classList.add("hidden");
+      memberNav.classList.add("hidden");
+      adminApp.classList.add("hidden");
+      document.getElementById("loginPass").value = "";
+    }
+
+    function showApp(role) {
+      loginScreen.classList.add("hidden");
+      if (role === "admin") {
+        memberApp.classList.add("hidden");
+        memberNav.classList.add("hidden");
+        adminApp.classList.remove("hidden");
+        renderAdmin();
+      } else {
+        adminApp.classList.add("hidden");
+        memberApp.classList.remove("hidden");
+        memberNav.classList.remove("hidden");
+        renderMember();
+      }
+    }
+
+    // Auto restore session
+    const savedRole = sessionStorage.getItem("ez_role");
+    if (savedRole) showApp(savedRole);
+
+    // ======= SLIDER =======
+    const slides = [
+      { title: "EARNING ZONE-এ স্বাগতম", desc: "সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।" },
+      { title: "Facebook & IG Job Promo", desc: "নির্বাচিত টাস্কে দ্রুত ভেরিফিকেশন ও ইনস্ট্যান্ট ক্রেডিট।" },
+      { title: "Referral Program", desc: "বন্ধুকে যুক্ত করে ৬০% / ২০% পর্যন্ত কমিশন উপভোগ করুন।" }
+    ];
     let slideIdx = 0;
-    let mainBal = 0;
-    let todayBal = 0;
-
     const dotsEl = document.getElementById("dots");
-    const slideTitle = document.getElementById("slideTitle");
-    const slideDesc = document.getElementById("slideDesc");
-
     function renderSlides() {
       dotsEl.innerHTML = "";
       slides.forEach((s, i) => {
@@ -337,68 +642,269 @@
       });
       updateSlider();
     }
-
     function updateSlider() {
-      slideTitle.textContent = slides[slideIdx].title;
-      slideDesc.textContent = slides[slideIdx].desc;
+      document.getElementById("slideTitle").textContent = slides[slideIdx].title;
+      document.getElementById("slideDesc").textContent = slides[slideIdx].desc;
       [...dotsEl.children].forEach((d, i) => d.classList.toggle("active", i === slideIdx));
     }
+    setInterval(() => { slideIdx = (slideIdx + 1) % slides.length; updateSlider(); }, 3500);
+    renderSlides();
 
-    setInterval(() => {
-      slideIdx = (slideIdx + 1) % slides.length;
-      updateSlider();
-    }, 3500);
-
-    const gridEl = document.getElementById("servicesGrid");
-    services.forEach(([icon, name]) => {
-      const tile = document.createElement("div");
-      tile.className = "tile";
-      tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span>`;
-      tile.onclick = () => openModal(name, `${name} সেকশনটি এখন ডেমো মোডে আছে। এখান থেকে টাস্ক বা অর্ডার যুক্ত করতে পারবেন।`, false);
-      gridEl.appendChild(tile);
-    });
-
+    // ======= MODAL HELPERS =======
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalTitle = document.getElementById("modalTitle");
     const modalText = document.getElementById("modalText");
-    const confirmModal = document.getElementById("confirmModal");
-    let modalMode = "activate";
+    const modalBody = document.getElementById("modalBody");
+    const modalActions = document.getElementById("modalActions");
+    const checkStatus = document.getElementById("checkStatus");
 
-    function openModal(title, text, showConfirm = true, mode = "activate") {
+    function closeModal() {
+      modalBackdrop.classList.remove("show");
+      checkStatus.style.display = "none";
+      checkStatus.className = "check-status";
+    }
+    document.getElementById("closeModal").onclick = closeModal;
+
+    function openCustomModal(title, text, bodyHtml, extraButtonsHtml = "") {
       modalTitle.textContent = title;
       modalText.textContent = text;
-      modalMode = mode;
-      confirmModal.style.display = showConfirm ? "inline-block" : "none";
+      modalBody.innerHTML = bodyHtml;
+      checkStatus.style.display = "none";
+      checkStatus.className = "check-status";
+      modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
     }
 
-    document.getElementById("closeModal").onclick = () => modalBackdrop.classList.remove("show");
-    document.getElementById("openActivate").onclick = () =>
-      openModal("অ্যাকাউন্ট অ্যাক্টিভেট", "ডেমো ব্যালেন্স হিসেবে ৳50 যোগ করতে চান?", true, "activate");
-    document.getElementById("openDonate").onclick = () =>
-      openModal("কুইক ডিপোজিট / পে", "ডেমো ওয়ালেটে ৳100 যুক্ত করতে চান?", true, "pay");
+    // ======= FACEBOOK JOB FLOW =======
+    function openFacebookOptions() {
+      openCustomModal(
+        "Facebook Job",
+        "আপনি কোন ধরনের Facebook Job করতে চান?",
+        `
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="openFacebookCookiesForm()">
+            <span>🍪</span>Facebook Cookies
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Facebook Cookies"] || 15}</small>
+          </button>
+          <button class="choice-btn" onclick="openFacebook2FAForm()">
+            <span>🔐</span>Facebook 2FA
+            <small style="display:block;color:#4ade80;margin-top:4px;">৳${state.rates["Facebook 2FA"] || 20}</small>
+          </button>
+        </div>
+        `
+      );
+    }
 
-    confirmModal.onclick = () => {
-      const add = modalMode === "pay" ? 100 : 50;
-      mainBal += add;
-      todayBal += add;
-      document.getElementById("mainBalance").textContent = `৳${mainBal}`;
-      document.getElementById("todayBalance").textContent = `৳${todayBal.toFixed(2)}`;
-      modalBackdrop.classList.remove("show");
-    };
+    function openFacebookCookiesForm() {
+      openCustomModal(
+        "Facebook Cookies",
+        "সঠিক তথ্য দিয়ে সাবমিট করুন। সাবমিট হলে কুকিজ চেক করে এডমিন প্যানেলে পাঠানো হবে।",
+        `
+        <div class="form-group">
+          <label>আপনার ফেসবুক UID দিন 👇</label>
+          <input type="text" id="fbUid" placeholder="61597536824406" />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড দিন 👇</label>
+          <input type="text" id="fbPass" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <div class="form-group">
+          <label>পুরো কুকিজ দিন 👇</label>
+          <textarea id="fbCookies" placeholder="c_user=...; xs=...; fr=...; datr=...;"></textarea>
+        </div>
+        `,
+        `<button class="btn-success" onclick="submitFacebookCookies()">সাবমিট করুন ✅</button>`
+      );
+    }
 
-    document.getElementById("addDemoOrder").onclick = () => {
+    function submitFacebookCookies() {
+      const uid = document.getElementById("fbUid").value.trim();
+      const pass = document.getElementById("fbPass").value.trim();
+      const cookies = document.getElementById("fbCookies").value.trim();
+
+      if (!uid || !/^\d{5,}$/.test(uid)) {
+        return showCheck("err", "❌ সঠিক ফেসবুক UID দিন (যেমন: 61597536824406)");
+      }
+      if (!pass) {
+        return showCheck("err", "❌ অনুগ্রহ করে পাসওয়ার্ড দিন।");
+      }
+      if (!cookies) {
+        return showCheck("err", "❌ অনুগ্রহ করে পুরো কুকিজ দিন।");
+      }
+
+      showCheck("", "⏳ কুকিজ চেক করা হচ্ছে...");
+
+      setTimeout(() => {
+        const hasCUser = cookies.includes("c_user=");
+        const hasXs = cookies.includes("xs=");
+        if (!hasCUser || !hasXs) {
+          return showCheck("err", "❌ কুকিজ সঠিক নয়! কুকিজে c_user এবং xs থাকতে হবে।");
+        }
+
+        const amount = Number(state.rates["Facebook Cookies"] || 15);
+        const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+        state.orders.unshift({
+          id: Date.now(),
+          type: "Facebook Cookies",
+          uid: uid,
+          password: pass,
+          extra: cookies,
+          amount: amount,
+          status: "Pending",
+          date: now
+        });
+        saveState();
+        renderMember();
+        showCheck("ok", "✅ কুকিজ চেক সম্পন্ন! সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
+        setTimeout(closeModal, 1500);
+      }, 900);
+    }
+
+    function openFacebook2FAForm() {
+      openCustomModal(
+        "Facebook 2FA",
+        "আপনার Facebook 2FA তথ্য সাবমিট করুন।",
+        `
+        <div class="form-group">
+          <label>আপনার ফেসবুক UID দিন 👇</label>
+          <input type="text" id="fb2Uid" placeholder="61597536824406" />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড দিন 👇</label>
+          <input type="text" id="fb2Pass" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <div class="form-group">
+          <label>2FA Key দিন 👇</label>
+          <input type="text" id="fb2Key" placeholder="JBSWY3DPEHPK3PXP" />
+        </div>
+        `,
+        `<button class="btn-success" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button>`
+      );
+    }
+
+    function submitFacebook2FA() {
+      const uid = document.getElementById("fb2Uid").value.trim();
+      const pass = document.getElementById("fb2Pass").value.trim();
+      const key = document.getElementById("fb2Key").value.trim();
+      if (!uid || !pass || !key) {
+        return showCheck("err", "❌ সবগুলো ঘর সঠিকভাবে পূরণ করুন।");
+      }
+      const amount = Number(state.rates["Facebook 2FA"] || 20);
+      const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+      state.orders.unshift({
+        id: Date.now(),
+        type: "Facebook 2FA",
+        uid: uid,
+        password: pass,
+        extra: "2FA: " + key,
+        amount: amount,
+        status: "Pending",
+        date: now
+      });
+      saveState();
+      renderMember();
+      showCheck("ok", "✅ সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
+      setTimeout(closeModal, 1300);
+    }
+
+    function openGenericTask(serviceName) {
+      const rate = Number(state.rates[serviceName] || 10);
+      openCustomModal(
+        serviceName,
+        `${serviceName} টাস্কের তথ্য বা প্রুফ সাবমিট করুন (রেট: ৳${rate})`,
+        `
+        <div class="form-group">
+          <label>অ্যাকাউন্ট / ইউজারনেম / আইডি</label>
+          <input type="text" id="genUid" placeholder="তথ্য লিখুন" />
+        </div>
+        <div class="form-group">
+          <label>নোট বা প্রুফ</label>
+          <textarea id="genProof" placeholder="বিস্তারিত লিখুন..."></textarea>
+        </div>
+        `,
+        `<button class="btn-success" onclick="submitGenericTask('${serviceName}')">সাবমিট করুন ✅</button>`
+      );
+    }
+
+    function submitGenericTask(serviceName) {
+      const uid = document.getElementById("genUid").value.trim();
+      const proof = document.getElementById("genProof").value.trim();
+      if (!uid) return showCheck("err", "❌ অনুগ্রহ করে আইডি বা ইউজারনেম দিন।");
+      const amount = Number(state.rates[serviceName] || 10);
+      const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+      state.orders.unshift({
+        id: Date.now(),
+        type: serviceName,
+        uid: uid,
+        password: "",
+        extra: proof || "-",
+        amount: amount,
+        status: "Pending",
+        date: now
+      });
+      saveState();
+      renderMember();
+      showCheck("ok", "✅ সাবমিট সম্পন্ন! এডমিন রিভিউয়ের জন্য পাঠানো হয়েছে।");
+      setTimeout(closeModal, 1200);
+    }
+
+    function showCheck(type, msg) {
+      checkStatus.style.display = "block";
+      checkStatus.className = "check-status " + type;
+      checkStatus.textContent = msg;
+    }
+
+    // ======= RENDER MEMBER =======
+    function renderMember() {
+      state = loadState();
+      document.getElementById("mainBalance").textContent = `৳${state.mainBal}`;
+      document.getElementById("todayBalance").textContent = `৳${state.todayBal.toFixed(2)}`;
+      document.getElementById("memberNoticeTop").textContent = state.notice;
+
+      // Render Orders
       const tbody = document.getElementById("ordersBody");
-      const count = tbody.children.length + 1;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>Task</td>
-        <td>Job #${count}</td>
-        <td>৳15.00</td>
-        <td><span class="pill-done">Completed</span></td>
-        <td>Today</td>
-      `;
-      tbody.prepend(tr);
+      tbody.innerHTML = "";
+      state.orders.forEach(o => {
+        const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${o.type}</td>
+          <td>${o.uid}</td>
+          <td>৳${Number(o.amount).toFixed(2)}</td>
+          <td><span class="${pillClass}">${o.status}</span></td>
+          <td>${o.date}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Render Services
+      const gridEl = document.getElementById("servicesGrid");
+      gridEl.innerHTML = "";
+      SERVICES.forEach(([icon, name]) => {
+        const rateLabel = name === "Facebook Job"
+          ? `৳${state.rates["Facebook Cookies"]}/৳${state.rates["Facebook 2FA"]}`
+          : `৳${state.rates[name] || 10}`;
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>${rateLabel}</small>`;
+        tile.onclick = () => {
+          if (name === "Facebook Job") openFacebookOptions();
+          else openGenericTask(name);
+        };
+        gridEl.appendChild(tile);
+      });
+    }
+
+    document.getElementById("refreshOrders").onclick = renderMember;
+    document.getElementById("openActivate").onclick = () => {
+      openCustomModal("অ্যাকাউন্ট অ্যাক্টিভেট", "অ্যাক্টিভেশন রিকোয়েস্ট এডমিনের কাছে পাঠাতে চান?", "",
+        `<button class="btn-active" onclick="submitGenericTask('Account Activation')">রিকোয়েস্ট পাঠান</button>`);
+    };
+    document.getElementById("openDonate").onclick = () => {
+      openCustomModal("কুইক পে / ডিপোজিট", "ডিপোজিট বা পেমেন্ট করতে TrxID লিখে সাবমিট করুন।",
+        `<div class="form-group"><label>TrxID / Number</label><input id="genUid" placeholder="bKash/Nagad TrxID" /></div>
+         <div class="form-group"><label>Amount & Note</label><textarea id="genProof" placeholder="পরিমাণ লিখুন..."></textarea></div>`,
+        `<button class="btn-success" onclick="submitGenericTask('Payment')">সাবমিট করুন</button>`);
     };
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -410,7 +916,116 @@
       };
     });
 
-    renderSlides();
+    // ======= RENDER ADMIN =======
+    function renderAdmin() {
+      state = loadState();
+      const total = state.orders.length;
+      const pending = state.orders.filter(o => o.status === "Pending").length;
+      const approved = state.orders.filter(o => o.status === "Completed").length;
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statApproved").textContent = approved;
+
+      const list = document.getElementById("adminSubmissionsList");
+      list.innerHTML = "";
+      if (!state.orders.length) {
+        list.innerHTML = `<p style="color:var(--muted);font-size:12px;">কোনো সাবমিশন পাওয়া যায়নি।</p>`;
+      } else {
+        state.orders.forEach(o => {
+          const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
+          const div = document.createElement("div");
+          div.className = "sub-card";
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${o.type} • ৳${o.amount}</strong>
+              <span class="${pillClass}">${o.status}</span>
+            </div>
+            <div style="margin-top:6px;color:var(--muted);">
+              UID: <span style="color:#fff;">${o.uid}</span>
+              ${o.password ? ` | Pass: <span style="color:#fde047;">${o.password}</span>` : ""}
+              | Date: ${o.date}
+            </div>
+            <div class="mono">${o.extra}</div>
+            <div class="sub-actions">
+              ${o.status === "Pending" ? `
+                <button class="btn-success" onclick="updateOrderStatus(${o.id}, 'Completed')">✅ Approve (+৳${o.amount})</button>
+                <button class="btn-danger" onclick="updateOrderStatus(${o.id}, 'Rejected')">❌ Reject</button>
+              ` : ""}
+              <button class="btn-secondary" style="padding:6px 10px;font-size:11px;" onclick="copyText('${String(o.extra).replace(/'/g, "\\'")}')">📋 Copy</button>
+            </div>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      // Render Rates
+      const ratesList = document.getElementById("adminRatesList");
+      ratesList.innerHTML = "";
+      Object.keys(state.rates).forEach(key => {
+        const row = document.createElement("div");
+        row.className = "rate-row";
+        row.innerHTML = `
+          <span>${key}</span>
+          <input type="number" data-ratekey="${key}" value="${state.rates[key]}" />
+        `;
+        ratesList.appendChild(row);
+      });
+
+      document.getElementById("adminNoticeInput").value = state.notice;
+    }
+
+    function updateOrderStatus(id, newStatus) {
+      const order = state.orders.find(o => o.id === id);
+      if (!order || order.status !== "Pending") return;
+      order.status = newStatus;
+      if (newStatus === "Completed") {
+        state.mainBal += Number(order.amount);
+        state.todayBal += Number(order.amount);
+      }
+      saveState();
+      renderAdmin();
+    }
+
+    function saveRates() {
+      document.querySelectorAll("#adminRatesList input[data-ratekey]").forEach(inp => {
+        state.rates[inp.dataset.ratekey] = Number(inp.value) || 0;
+      });
+      saveState();
+      alert("✅ সব বাটনের রেট সেভ হয়েছে!");
+    }
+
+    function saveNotice() {
+      const n = document.getElementById("adminNoticeInput").value.trim();
+      if (!n) return;
+      state.notice = n;
+      saveState();
+      alert("✅ নোটিশ আপডেট হয়েছে!");
+    }
+
+    function adminAddBalance() {
+      const amt = Number(document.getElementById("adminAddBalInput").value);
+      if (!amt || amt <= 0) return;
+      state.mainBal += amt;
+      state.todayBal += amt;
+      saveState();
+      document.getElementById("adminAddBalInput").value = "";
+      alert(`✅ মেম্বার ব্যালেন্সে ৳${amt} যোগ করা হয়েছে!`);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      alert("কপি হয়েছে!");
+    }
+
+    document.querySelectorAll(".admin-tab").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["adminSubs", "adminRates", "adminNotice"].forEach(id => {
+          document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab);
+        });
+      };
+    });
   </script>
 </body>
 </html>
