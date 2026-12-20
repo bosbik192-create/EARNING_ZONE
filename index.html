@@ -580,7 +580,7 @@
     ];
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v3") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v4") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -606,7 +606,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v3", JSON.stringify(state));
+      localStorage.setItem("ez_state_v4", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -757,18 +757,18 @@
         .replace(/[^a-z0-9\s]/g, "")
         .trim()
         .split(/\s+/)
-        .join(".");
-      const tag = suffix || String(Math.floor(100 + Math.random() * 900));
-      return `${base}.${tag}@gmail.com`;
+        .join("");
+      const digits = suffix || String(Math.floor(1000 + Math.random() * 90000));
+      return `${base}${digits}@gmail.com`;
     }
 
     function openGmailJobModal() {
       const rate = Number(state.rates["Gmail Job"] || 10);
-      const optionsHtml = FULL_NAMES.map((name, i) => `<option value="${name}">${name}</option>`).join("");
+      const optionsHtml = FULL_NAMES.map(name => `<option value="${name}">${name}</option>`).join("");
 
       openCustomModal(
         "Gmail Job",
-        `নাম বাছাই করলে অটো ইমেইল তৈরি হবে। পাসওয়ার্ড লকড (${FIXED_GMAIL_PASS})। রেট: ৳${rate}`,
+        `নাম বাছাই করলে dot ছাড়া ৪–৫ সংখ্যার Gmail তৈরি হবে। পাসওয়ার্ড লকড (${FIXED_GMAIL_PASS})। রেট: ৳${rate}`,
         `
         <div class="form-group">
           <label>ফুল নাম বাছাই করুন 👇</label>
