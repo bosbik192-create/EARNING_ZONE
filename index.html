@@ -316,6 +316,53 @@
     }
     .otp-code { font-family: monospace; font-size: 18px; font-weight: 800; color: #4ade80; letter-spacing: 2px; }
 
+    /* Withdraw Modal UI */
+    .withdraw-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.14));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #fde047;
+      font-weight: 700;
+      text-align: center;
+    }
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .method-chip {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .method-chip.active {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+    }
+    .summary-box {
+      background: #050c1a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: grid;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .summary-row { display: flex; justify-content: space-between; color: var(--muted); }
+    .summary-row strong { color: var(--text); }
+
     /* Admin specific */
     .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-box {
@@ -552,7 +599,7 @@
     <!-- Submissions Tab -->
     <section class="section" id="adminSubs">
       <div class="section-head">
-        <h3>মেম্বার সাবমিশন (FB / IG / Gmail)</h3>
+        <h3>মেম্বার সাবমিশন (FB / IG / Gmail / Withdraw)</h3>
         <button onclick="renderAdmin()">↻ Refresh</button>
       </div>
       <div id="adminSubmissionsList"></div>
@@ -607,6 +654,12 @@
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
+
+    // ======= WITHDRAW CONFIG =======
+    const WITHDRAW_MIN = 100;
+    const WITHDRAW_MAX = 50000;
+    const WITHDRAW_FEE = 5;
+
     const COMING_SOON_SERVICES = [
       "Lottery",
       "Ads Promotion",
@@ -721,7 +774,7 @@
     }
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v11") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v12") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -736,7 +789,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v11", JSON.stringify(state));
+      localStorage.setItem("ez_state_v12", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -841,6 +894,148 @@
       checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
+    }
+
+    // ======= PAY / WITHDRAW FLOW =======
+    let selectedWithdrawMethod = "bKash";
+
+    function openWithdrawModal() {
+      selectedWithdrawMethod = "bKash";
+      openCustomModal(
+        "Withdraw (Pay)",
+        `সর্বনিম্ন ৳${WITHDRAW_MIN} — সর্বোচ্চ ৳${WITHDRAW_MAX}। বর্তমান ব্যালেন্স: ৳${Number(state.mainBal).toFixed(2)}`,
+        `
+        <div class="withdraw-banner">যত টাকাই উঠান ৫ টাকা চার্জ কাটবে</div>
+        <div class="method-grid" id="withdrawMethods">
+          <button type="button" class="method-chip active" data-method="bKash" onclick="selectWithdrawMethod('bKash')">📱 বিকাশ</button>
+          <button type="button" class="method-chip" data-method="Nagad" onclick="selectWithdrawMethod('Nagad')">📲 নগদ</button>
+          <button type="button" class="method-chip" data-method="Binance" onclick="selectWithdrawMethod('Binance')">🟡 Binance</button>
+        </div>
+        <div class="form-group">
+          <label id="withdrawAccLabel">বিকাশ নাম্বার দিন 👇</label>
+          <input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>উইথড্র পরিমাণ (৳100 - ৳50,000) 👇</label>
+          <input type="number" id="withdrawAmount" placeholder="100" min="${WITHDRAW_MIN}" max="${WITHDRAW_MAX}" oninput="updateWithdrawSummary()" />
+        </div>
+        <div class="summary-box">
+          <div class="summary-row"><span>উইথড্র পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div>
+          <div class="summary-row"><span>চার্জ (ফিক্সড)</span><strong>৳${WITHDRAW_FEE}.00</strong></div>
+          <div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView" style="color:#fde047;">৳0.00</strong></div>
+        </div>
+        `,
+        `<button class="btn-success" onclick="verifyAndSubmitWithdraw()">চেক ও উইথড্র করুন ✅</button>`
+      );
+    }
+
+    function selectWithdrawMethod(method) {
+      selectedWithdrawMethod = method;
+      document.querySelectorAll("#withdrawMethods .method-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.method === method);
+      });
+      const label = document.getElementById("withdrawAccLabel");
+      const inp = document.getElementById("withdrawAccount");
+      if (!label || !inp) return;
+      if (method === "Binance") {
+        label.textContent = "Binance Pay ID / UID দিন 👇";
+        inp.placeholder = "যেমন: 987654321";
+      } else if (method === "Nagad") {
+        label.textContent = "নগদ নাম্বার দিন 👇";
+        inp.placeholder = "01XXXXXXXXX";
+      } else {
+        label.textContent = "বিকাশ নাম্বার দিন 👇";
+        inp.placeholder = "01XXXXXXXXX";
+      }
+    }
+
+    function updateWithdrawSummary() {
+      const amt = Number(document.getElementById("withdrawAmount")?.value || 0);
+      const amtEl = document.getElementById("wdAmtView");
+      const totEl = document.getElementById("wdTotalView");
+      if (!amtEl || !totEl) return;
+      amtEl.textContent = `৳${amt.toFixed(2)}`;
+      totEl.textContent = amt > 0 ? `৳${(amt + WITHDRAW_FEE).toFixed(2)}` : "৳0.00";
+    }
+
+    function validateWithdrawChecker(method, account, amount) {
+      const cleanAcc = String(account || "").trim();
+      if (!cleanAcc) return { ok: false, msg: "❌ চেকার ব্যর্থ: অ্যাকাউন্ট নম্বর বা ID দিন।" };
+
+      if (method === "Binance") {
+        if (!/^\d{6,15}$/.test(cleanAcc) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanAcc)) {
+          return { ok: false, msg: "❌ চেকার ব্যর্থ: বৈধ Binance Pay ID/UID (৬–১৫ সংখ্যা) বা ইমেইল দিন।" };
+        }
+      } else {
+        if (!/^01[3-9]\d{8}$/.test(cleanAcc)) {
+          return { ok: false, msg: "❌ চেকার ব্যর্থ: সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন (01XXXXXXXXX)।" };
+        }
+      }
+
+      if (!Number.isFinite(amount) || amount < WITHDRAW_MIN) {
+        return { ok: false, msg: `❌ চেকার ব্যর্থ: সর্বনিম্ন উইথড্র ৳${WITHDRAW_MIN} টাকা।` };
+      }
+      if (amount > WITHDRAW_MAX) {
+        return { ok: false, msg: `❌ চেকার ব্যর্থ: সর্বোচ্চ উইথড্র ৳${WITHDRAW_MAX} টাকা।` };
+      }
+
+      const totalDeduction = amount + WITHDRAW_FEE;
+      if (Number(state.mainBal) < totalDeduction) {
+        return {
+          ok: false,
+          msg: `❌ চেকার ব্যর্থ: অপর্যাপ্ত ব্যালেন্স! ৳${amount} + ৳${WITHDRAW_FEE} চার্জ = ৳${totalDeduction} প্রয়োজন।`
+        };
+      }
+
+      const fiveMinAgo = Date.now() - 5 * 60 * 1000;
+      const recentDup = state.orders.find(o =>
+        o.kind === "withdraw" &&
+        o.status === "Pending" &&
+        String(o.uid).toLowerCase() === cleanAcc.toLowerCase() &&
+        Number(o.id) > fiveMinAgo
+      );
+      if (recentDup) {
+        return { ok: false, msg: "❌ চেকার ব্যর্থ: এই অ্যাকাউন্টে ইতিমধ্যে একটি Pending উইথড্র আছে (৫ মিনিট অপেক্ষা করুন)।" };
+      }
+
+      return { ok: true, cleanAcc, totalDeduction };
+    }
+
+    function verifyAndSubmitWithdraw() {
+      const account = document.getElementById("withdrawAccount").value;
+      const amount = Number(document.getElementById("withdrawAmount").value);
+
+      showCheck("", "⏳ উইথড্র চেকার যাচাই করছে...");
+      setTimeout(() => {
+        const check = validateWithdrawChecker(selectedWithdrawMethod, account, amount);
+        if (!check.ok) {
+          return showCheck("err", check.msg);
+        }
+
+        // Hold balance + fee until admin approves/rejects
+        state.mainBal = Number((state.mainBal - check.totalDeduction).toFixed(2));
+        const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+
+        state.orders.unshift({
+          id: Date.now(),
+          kind: "withdraw",
+          method: selectedWithdrawMethod,
+          charge: WITHDRAW_FEE,
+          totalDeduction: check.totalDeduction,
+          type: `Withdraw (${selectedWithdrawMethod})`,
+          uid: check.cleanAcc,
+          password: "",
+          extra: `Method: ${selectedWithdrawMethod} | Account: ${check.cleanAcc} | Amount: ৳${amount} | Charge: ৳${WITHDRAW_FEE} | Total Hold: ৳${check.totalDeduction}`,
+          amount,
+          status: "Pending",
+          date: now
+        });
+
+        saveState();
+        renderMember();
+        showCheck("ok", `✅ চেকার সফল! ৳${amount} (+৳${WITHDRAW_FEE} চার্জ) হোল্ড করে এডমিনের কাছে পাঠানো হয়েছে।`);
+        setTimeout(closeModal, 1400);
+      }, 650);
     }
 
     // ======= COMING SOON FLOW =======
@@ -1333,6 +1528,7 @@
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       state.orders.unshift({
         id: Date.now(),
+        kind: "task",
         type,
         uid,
         password,
@@ -1354,6 +1550,9 @@
     // ======= RENDER MEMBER =======
     function formatNetworkType(typeText, netHint = "") {
       const lower = String(typeText).toLowerCase();
+      if (lower.includes("withdraw")) {
+        return `<span class="type-cell"><span class="net-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">৳</span>Withdraw</span>`;
+      }
       const isIg = netHint === "ig" || lower.includes("instagram");
       const badgeClass = isIg ? "net-ig" : "net-fb";
       const iconText = isIg ? "◎" : "f";
@@ -1452,12 +1651,7 @@
       openCustomModal("অ্যাকাউন্ট অ্যাক্টিভেট", "অ্যাক্টিভেশন রিকোয়েস্ট এডমিনের কাছে পাঠাতে চান?", "",
         `<button class="btn-active" onclick="submitGenericTask('Account Activation')">রিকোয়েস্ট পাঠান</button>`);
     };
-    document.getElementById("openDonate").onclick = () => {
-      openCustomModal("কুইক পে / ডিপোজিট", "ডিপোজিট বা পেমেন্ট করতে TrxID লিখে সাবমিট করুন।",
-        `<div class="form-group"><label>TrxID / Number</label><input id="genUid" placeholder="bKash/Nagad TrxID" /></div>
-         <div class="form-group"><label>Amount & Note</label><textarea id="genProof" placeholder="পরিমাণ লিখুন..."></textarea></div>`,
-        `<button class="btn-success" onclick="submitGenericTask('Payment')">সাবমিট করুন</button>`);
-    };
+    document.getElementById("openDonate").onclick = openWithdrawModal;
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.onclick = () => {
@@ -1485,6 +1679,7 @@
       } else {
         state.orders.forEach(o => {
           const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
+          const approveLabel = o.kind === "withdraw" ? "✅ Paid / Approve" : `✅ Approve (+৳${o.amount})`;
           const div = document.createElement("div");
           div.className = "sub-card";
           div.innerHTML = `
@@ -1493,14 +1688,14 @@
               <span class="${pillClass}">${o.status}</span>
             </div>
             <div style="margin-top:6px;color:var(--muted);">
-              ID/Email: <span style="color:#fff;">${o.uid}</span>
+              ID/Account: <span style="color:#fff;">${o.uid}</span>
               ${o.password ? ` | Pass: <span style="color:#fde047;">${o.password}</span>` : ""}
               | Date: ${o.date}
             </div>
             <div class="mono">${o.extra}</div>
             <div class="sub-actions">
               ${o.status === "Pending" ? `
-                <button class="btn-success" onclick="updateOrderStatus(${o.id}, 'Completed')">✅ Approve (+৳${o.amount})</button>
+                <button class="btn-success" onclick="updateOrderStatus(${o.id}, 'Completed')">${approveLabel}</button>
                 <button class="btn-danger" onclick="updateOrderStatus(${o.id}, 'Rejected')">❌ Reject</button>
               ` : ""}
               <button class="btn-secondary" style="padding:6px 10px;font-size:11px;" onclick="copyText('${String(o.extra).replace(/'/g, "\\'")}')">📋 Copy</button>
@@ -1529,10 +1724,17 @@
       const order = state.orders.find(o => o.id === id);
       if (!order || order.status !== "Pending") return;
       order.status = newStatus;
-      if (newStatus === "Completed") {
-        state.mainBal += Number(order.amount);
-        state.todayBal += Number(order.amount);
+
+      if (order.kind === "withdraw") {
+        if (newStatus === "Rejected") {
+          const refund = Number(order.totalDeduction || (Number(order.amount) + WITHDRAW_FEE));
+          state.mainBal = Number((state.mainBal + refund).toFixed(2));
+        }
+      } else if (newStatus === "Completed") {
+        state.mainBal = Number((state.mainBal + Number(order.amount)).toFixed(2));
+        state.todayBal = Number((state.todayBal + Number(order.amount)).toFixed(2));
       }
+
       saveState();
       renderAdmin();
     }
@@ -1556,8 +1758,8 @@
     function adminAddBalance() {
       const amt = Number(document.getElementById("adminAddBalInput").value);
       if (!amt || amt <= 0) return;
-      state.mainBal += amt;
-      state.todayBal += amt;
+      state.mainBal = Number((state.mainBal + amt).toFixed(2));
+      state.todayBal = Number((state.todayBal + amt).toFixed(2));
       saveState();
       document.getElementById("adminAddBalInput").value = "";
       alert(`✅ মেম্বার ব্যালেন্সে ৳${amt} যোগ করা হয়েছে!`);
