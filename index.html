@@ -239,6 +239,16 @@
     .choice-btn:active { transform: scale(0.97); }
 
     .inline-row { display: flex; gap: 8px; align-items: center; }
+    .coming-soon-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fde047;
+    }
     .task-channel-card {
       background: #081226;
       border: 1px solid var(--border);
@@ -589,6 +599,15 @@
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
+    const COMING_SOON_SERVICES = [
+      "Lottery",
+      "Ads Promotion",
+      "Business Tools",
+      "AI Tools",
+      "Digital Product",
+      "Premium",
+      "Freelance"
+    ];
     const TASK_CHANNELS = [
       { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/EARNING_ZONE_0_1" },
       { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/FB_IG_Account_Sale" }
@@ -632,7 +651,7 @@
     ];
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v7") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v8") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -658,7 +677,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v7", JSON.stringify(state));
+      localStorage.setItem("ez_state_v8", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -762,6 +781,15 @@
       checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
+    }
+
+    // ======= COMING SOON FLOW =======
+    function openComingSoonModal(serviceName) {
+      openCustomModal(
+        serviceName,
+        "এই সার্ভিসটি আপাতত আপডেটে আছে।",
+        `<div class="coming-soon-box">কাজ চলছে খুব তাড়াতাড়ি অন হবে</div>`
+      );
     }
 
     // ======= DAILY TASK CHANNELS FLOW =======
@@ -1293,6 +1321,7 @@
         if (name === "Instagram Job") rateLabel = `৳${state.rates["Instagram Cookies"]}/৳${state.rates["Instagram 2FA"]}`;
         if (name === "Referral Link") rateLabel = "Share";
         if (name === "Daily Task") rateLabel = "Join";
+        if (COMING_SOON_SERVICES.includes(name)) rateLabel = "Soon";
 
         const tile = document.createElement("div");
         tile.className = "tile";
@@ -1303,6 +1332,7 @@
           else if (name === "Gmail Job") openGmailJobModal();
           else if (name === "Referral Link") openReferralModal();
           else if (name === "Daily Task") openDailyTaskModal();
+          else if (COMING_SOON_SERVICES.includes(name)) openComingSoonModal(name);
           else openGenericTask(name);
         };
         gridEl.appendChild(tile);
