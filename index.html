@@ -84,6 +84,7 @@
       background: linear-gradient(135deg, #16a34a, #15803d);
       color: #fff; border: none; border-radius: 10px;
       padding: 9px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
     .btn-danger {
       background: linear-gradient(135deg, #ef4444, #b91c1c);
@@ -238,6 +239,28 @@
     .choice-btn:active { transform: scale(0.97); }
 
     .inline-row { display: flex; gap: 8px; align-items: center; }
+    .task-channel-card {
+      background: #081226;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .task-channel-msg {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .task-channel-url {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
     .ref-card {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18));
       border: 1px solid var(--border);
@@ -566,6 +589,10 @@
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
+    const TASK_CHANNELS = [
+      { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/EARNING_ZONE_0_1" },
+      { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/FB_IG_Account_Sale" }
+    ];
 
     // ======= DEFAULT STATE (PERSISTED IN LOCALSTORAGE) =======
     const DEFAULT_RATES = {
@@ -605,7 +632,7 @@
     ];
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v6") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v7") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -631,7 +658,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v6", JSON.stringify(state));
+      localStorage.setItem("ez_state_v7", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -735,6 +762,25 @@
       checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
+    }
+
+    // ======= DAILY TASK CHANNELS FLOW =======
+    function openDailyTaskModal() {
+      const cardsHtml = TASK_CHANNELS.map(ch => `
+        <div class="task-channel-card">
+          <div>
+            <div class="task-channel-msg">${ch.label}</div>
+            <div class="task-channel-url">${ch.url}</div>
+          </div>
+          <a class="btn-success" style="white-space:nowrap;" href="${ch.url}" target="_blank" rel="noopener noreferrer">জয়েন করুন ✅</a>
+        </div>
+      `).join("");
+
+      openCustomModal(
+        "Daily Task",
+        "নিচের ২টি টেলিগ্রাম চ্যানেলে জয়েন করুন।",
+        cardsHtml
+      );
     }
 
     // ======= REFERRAL LINK FLOW =======
@@ -1246,6 +1292,7 @@
         if (name === "Facebook Job") rateLabel = `৳${state.rates["Facebook Cookies"]}/৳${state.rates["Facebook 2FA"]}`;
         if (name === "Instagram Job") rateLabel = `৳${state.rates["Instagram Cookies"]}/৳${state.rates["Instagram 2FA"]}`;
         if (name === "Referral Link") rateLabel = "Share";
+        if (name === "Daily Task") rateLabel = "Join";
 
         const tile = document.createElement("div");
         tile.className = "tile";
@@ -1255,6 +1302,7 @@
           else if (name === "Instagram Job") openInstagramOptions();
           else if (name === "Gmail Job") openGmailJobModal();
           else if (name === "Referral Link") openReferralModal();
+          else if (name === "Daily Task") openDailyTaskModal();
           else openGenericTask(name);
         };
         gridEl.appendChild(tile);
