@@ -65,8 +65,14 @@
       font-size: 13px;
       outline: none;
     }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--blue); }
-    .form-group textarea { min-height: 90px; resize: vertical; font-family: monospace; font-size: 12px; }
+    .form-group input[readonly] {
+      background: #050c1a;
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.35);
+      font-weight: 700;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--blue); }
+    .form-group textarea { min-height: 80px; resize: vertical; font-family: monospace; font-size: 12px; }
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
@@ -77,7 +83,7 @@
     .btn-success {
       background: linear-gradient(135deg, #16a34a, #15803d);
       color: #fff; border: none; border-radius: 10px;
-      padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+      padding: 9px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
     .btn-danger {
       background: linear-gradient(135deg, #ef4444, #b91c1c);
@@ -231,6 +237,20 @@
     .choice-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
     .choice-btn:active { transform: scale(0.97); }
 
+    .inline-row { display: flex; gap: 8px; align-items: center; }
+    .otp-box {
+      background: #041024;
+      border: 1px dashed rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .otp-code { font-family: monospace; font-size: 18px; font-weight: 800; color: #4ade80; letter-spacing: 2px; }
+
     /* Admin specific */
     .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-box {
@@ -309,7 +329,7 @@
     }
     .modal h3 { margin-bottom: 6px; font-size: 16px; }
     .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
     .btn-secondary {
       background: #1e293b; color: #fff; border: none; border-radius: 10px;
       padding: 9px 14px; font-size: 13px; cursor: pointer;
@@ -467,7 +487,7 @@
     <!-- Submissions Tab -->
     <section class="section" id="adminSubs">
       <div class="section-head">
-        <h3>মেম্বার সাবমিশন (FB / IG Cookies & 2FA)</h3>
+        <h3>মেম্বার সাবমিশন (FB / IG / Gmail)</h3>
         <button onclick="renderAdmin()">↻ Refresh</button>
       </div>
       <div id="adminSubmissionsList"></div>
@@ -520,6 +540,7 @@
     const ADMIN_PASS  = "a_d_m_i_n_999";
     const MEMBER_EMAIL = "earnlngzone@gmail.com";
     const MEMBER_PASS  = "EARNING_ZONE_04";
+    const FIXED_GMAIL_PASS = "rakib@99";
 
     // ======= DEFAULT STATE (PERSISTED IN LOCALSTORAGE) =======
     const DEFAULT_RATES = {
@@ -545,8 +566,21 @@
       ["🤖", "AI Tools"], ["💾", "Digital Product"], ["💎", "Premium"], ["💼", "Freelance"]
     ];
 
+    const FULL_NAMES = [
+      "Rakibul Hasan",
+      "Tanvir Ahmed",
+      "Nusrat Jahan",
+      "Mahmudul Karim",
+      "Sadia Afrin",
+      "Mehedi Hasan",
+      "Farhana Yasmin",
+      "Shafiqul Islam",
+      "Mim Akter",
+      "Tariqul Aziz"
+    ];
+
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v2") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v3") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -572,7 +606,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v2", JSON.stringify(state));
+      localStorage.setItem("ez_state_v3", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -676,6 +710,163 @@
       checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
+    }
+
+    // ======= TOTP (2FA) GENERATOR =======
+    function base32ToBytes(secret) {
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+      const clean = secret.toUpperCase().replace(/[^A-Z2-7]/g, "");
+      if (clean.length < 16) return null;
+      let bits = "";
+      for (const ch of clean) {
+        bits += alphabet.indexOf(ch).toString(2).padStart(5, "0");
+      }
+      const bytes = [];
+      for (let i = 0; i + 8 <= bits.length; i += 8) {
+        bytes.push(parseInt(bits.slice(i, i + 8), 2));
+      }
+      return new Uint8Array(bytes);
+    }
+
+    async function generateTOTP(secret) {
+      const keyBytes = base32ToBytes(secret);
+      if (!keyBytes) return null;
+      const counter = Math.floor(Date.now() / 1000 / 30);
+      const msg = new ArrayBuffer(8);
+      const view = new DataView(msg);
+      view.setUint32(4, counter, false);
+
+      const cryptoKey = await crypto.subtle.importKey(
+        "raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]
+      );
+      const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, msg));
+      const offset = sig[sig.length - 1] & 0x0f;
+      const code = (
+        ((sig[offset] & 0x7f) << 24) |
+        ((sig[offset + 1] & 0xff) << 16) |
+        ((sig[offset + 2] & 0xff) << 8) |
+        (sig[offset + 3] & 0xff)
+      ) % 1000000;
+      return String(code).padStart(6, "0");
+    }
+
+    // ======= GMAIL JOB FLOW =======
+    function buildGmailFromName(fullName, suffix = "") {
+      const base = fullName
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, "")
+        .trim()
+        .split(/\s+/)
+        .join(".");
+      const tag = suffix || String(Math.floor(100 + Math.random() * 900));
+      return `${base}.${tag}@gmail.com`;
+    }
+
+    function openGmailJobModal() {
+      const rate = Number(state.rates["Gmail Job"] || 10);
+      const optionsHtml = FULL_NAMES.map((name, i) => `<option value="${name}">${name}</option>`).join("");
+
+      openCustomModal(
+        "Gmail Job",
+        `নাম বাছাই করলে অটো ইমেইল তৈরি হবে। পাসওয়ার্ড লকড (${FIXED_GMAIL_PASS})। রেট: ৳${rate}`,
+        `
+        <div class="form-group">
+          <label>ফুল নাম বাছাই করুন 👇</label>
+          <div class="inline-row">
+            <select id="gmNameSelect">${optionsHtml}</select>
+            <button type="button" class="btn-secondary" style="white-space:nowrap;" onclick="randomizeGmailName()">🎲 নতুন</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ইমেইল (নামের ওপর ভিত্তি করে তৈরি)</label>
+          <input type="text" id="gmEmail" readonly />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড (পরিবর্তন হবে না)</label>
+          <input type="text" id="gmPass" value="${FIXED_GMAIL_PASS}" readonly />
+        </div>
+        <div class="form-group">
+          <label>2FA Key / Secret দিন 👇</label>
+          <div class="inline-row">
+            <input type="text" id="gm2faSecret" placeholder="JBSWY3DPEHPK3PXP" />
+            <button type="button" class="btn-primary" style="width:auto;white-space:nowrap;padding:10px 12px;" onclick="extractGmail2FA()">কোড বের করুন</button>
+          </div>
+          <div class="otp-box">
+            <div>
+              <small style="color:var(--muted);display:block;font-size:11px;">2FA কোড</small>
+              <span class="otp-code" id="gmOtpCode">------</span>
+            </div>
+            <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:11px;" onclick="copyOtp()">📋 Copy</button>
+          </div>
+        </div>
+        `,
+        `<button class="btn-success" onclick="checkAndSubmitGmail()">চেক ও সাবমিট করুন ✅</button>`
+      );
+
+      const sel = document.getElementById("gmNameSelect");
+      sel.onchange = () => {
+        document.getElementById("gmEmail").value = buildGmailFromName(sel.value);
+      };
+      document.getElementById("gmEmail").value = buildGmailFromName(sel.value);
+    }
+
+    function randomizeGmailName() {
+      const sel = document.getElementById("gmNameSelect");
+      const idx = Math.floor(Math.random() * FULL_NAMES.length);
+      sel.selectedIndex = idx;
+      document.getElementById("gmEmail").value = buildGmailFromName(sel.value);
+    }
+
+    async function extractGmail2FA() {
+      const secret = document.getElementById("gm2faSecret").value.trim();
+      const code = await generateTOTP(secret);
+      if (!code) {
+        document.getElementById("gmOtpCode").textContent = "------";
+        return showCheck("err", "❌ সঠিক Base32 2FA Key দিন (কমপক্ষে ১৬ অক্ষর)।");
+      }
+      document.getElementById("gmOtpCode").textContent = code;
+      showCheck("ok", "✅ 2FA কোড বের করা হয়েছে। এবার চেক ও সাবমিট করুন।");
+    }
+
+    function copyOtp() {
+      const code = document.getElementById("gmOtpCode").textContent;
+      if (code === "------") return;
+      navigator.clipboard?.writeText(code);
+      showCheck("ok", `✅ কোড ${code} কপি হয়েছে।`);
+    }
+
+    async function checkAndSubmitGmail() {
+      const fullName = document.getElementById("gmNameSelect").value;
+      const email = document.getElementById("gmEmail").value.trim();
+      const secret = document.getElementById("gm2faSecret").value.trim();
+      let code = document.getElementById("gmOtpCode").textContent;
+
+      if (!email.endsWith("@gmail.com")) {
+        return showCheck("err", "❌ চেকার ব্যর্থ: বৈধ Gmail ঠিকানা তৈরি হয়নি।");
+      }
+      if (code === "------") {
+        code = await generateTOTP(secret);
+      }
+      if (!code) {
+        return showCheck("err", "❌ চেকার ব্যর্থ: 2FA কোড যাচাই করা যায়নি। সাবমিট হবে না।");
+      }
+
+      showCheck("", "⏳ চেকার যাচাই করছে (ইমেইল + 2FA)...");
+      setTimeout(() => {
+        const duplicate = state.orders.some(o => o.uid === email);
+        if (duplicate) {
+          return showCheck("err", "❌ এই Gmail ইতিমধ্যে সাবমিট করা হয়েছে! নতুন নাম বাছাই করুন।");
+        }
+        addOrder({
+          type: "Gmail Job",
+          uid: email,
+          password: FIXED_GMAIL_PASS,
+          extra: `Name: ${fullName} | 2FA Secret: ${secret} | OTP: ${code}`,
+          amount: Number(state.rates["Gmail Job"] || 10)
+        });
+        showCheck("ok", "✅ চেক সফল! Gmail সাবমিট হয়ে এডমিন প্যানেলে পাঠানো হয়েছে।");
+        setTimeout(closeModal, 1400);
+      }, 700);
     }
 
     // ======= FACEBOOK JOB FLOW =======
@@ -986,6 +1177,7 @@
         tile.onclick = () => {
           if (name === "Facebook Job") openFacebookOptions();
           else if (name === "Instagram Job") openInstagramOptions();
+          else if (name === "Gmail Job") openGmailJobModal();
           else openGenericTask(name);
         };
         gridEl.appendChild(tile);
@@ -1038,7 +1230,7 @@
               <span class="${pillClass}">${o.status}</span>
             </div>
             <div style="margin-top:6px;color:var(--muted);">
-              UID/User: <span style="color:#fff;">${o.uid}</span>
+              ID/Email: <span style="color:#fff;">${o.uid}</span>
               ${o.password ? ` | Pass: <span style="color:#fde047;">${o.password}</span>` : ""}
               | Date: ${o.date}
             </div>
