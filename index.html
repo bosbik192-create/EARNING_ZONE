@@ -565,7 +565,7 @@
     const MEMBER_EMAIL = "earnlngzone@gmail.com";
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
-    const MEMBER_ID = "110258";
+    const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
 
     // ======= DEFAULT STATE (PERSISTED IN LOCALSTORAGE) =======
     const DEFAULT_RATES = {
@@ -605,7 +605,7 @@
     ];
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v5") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v6") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -631,7 +631,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v5", JSON.stringify(state));
+      localStorage.setItem("ez_state_v6", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -739,8 +739,7 @@
 
     // ======= REFERRAL LINK FLOW =======
     function getReferralLink() {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return `${base}?ref=${MEMBER_ID}`;
+      return REFERRAL_URL;
     }
 
     function openReferralModal() {
