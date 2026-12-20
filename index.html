@@ -388,6 +388,89 @@
       cursor: pointer; white-space: nowrap;
     }
     .admin-tab.active { background: var(--blue); color: #04101f; }
+
+    /* Pending Category Buttons + Sheet Download + Bulk Actions */
+    .pending-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cat-btn {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+    }
+    .cat-btn.active {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+    }
+    .cat-badge {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fbbf24;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sheet-bar {
+      background: #071226;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sheet-bar span { font-size: 12px; color: var(--muted); }
+    .bulk-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-sheet {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .report-log-box {
+      background: #050c1a;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .report-item {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .report-item:last-child { border-bottom: none; }
+
     .rate-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -543,6 +626,14 @@
       </div>
     </section>
 
+    <!-- Member Auto Reports -->
+    <section class="section" id="memberReportsSection">
+      <div class="section-head">
+        <h3>অটো রিপোর্ট (Approve / Reject)</h3>
+      </div>
+      <div id="memberReportsList"></div>
+    </section>
+
     <!-- Services Grid -->
     <section class="section" id="servicesSection">
       <div class="section-head">
@@ -599,9 +690,21 @@
     <!-- Submissions Tab -->
     <section class="section" id="adminSubs">
       <div class="section-head">
-        <h3>মেম্বার সাবমিশন (FB / IG / Gmail / Withdraw)</h3>
+        <h3>কাজের পেন্ডিং ক্যাটাগরি</h3>
         <button onclick="renderAdmin()">↻ Refresh</button>
       </div>
+
+      <div class="pending-cat-grid" id="pendingCatGrid"></div>
+
+      <div class="sheet-bar" id="sheetDownloadBar"></div>
+
+      <div class="bulk-bar">
+        <button type="button" class="btn-success" onclick="openBulkActionModal('Completed')">✅ অ্যাপ্রোভ (বাল্ক)</button>
+        <button type="button" class="btn-danger" onclick="openBulkActionModal('Rejected')">❌ রিজেক্ট (বাল্ক)</button>
+      </div>
+
+      <div class="report-log-box" id="adminBulkReportBox"></div>
+
       <div id="adminSubmissionsList"></div>
     </section>
 
@@ -654,11 +757,24 @@
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
+    const STATE_KEY = "ez_state_v14";
 
     // ======= WITHDRAW CONFIG =======
     const WITHDRAW_MIN = 100;
     const WITHDRAW_MAX = 50000;
     const WITHDRAW_FEE = 5;
+
+    // ======= ADMIN CATEGORIES =======
+    const ADMIN_CATEGORIES = [
+      { key: "all", label: "সব সাবমিশন" },
+      { key: "fb_cookies", label: "ফেসবুক কুকিজ" },
+      { key: "fb_2fa", label: "ফেসবুক 2FA" },
+      { key: "ig_cookies", label: "ইনস্টাগ্রাম কুকিজ" },
+      { key: "ig_2fa", label: "ইনস্টাগ্রাম 2FA" },
+      { key: "gmail", label: "জিমেইল" },
+      { key: "withdraw", label: "উইথড্র" }
+    ];
+    let selectedAdminCat = "fb_cookies";
 
     const COMING_SOON_SERVICES = [
       "Lottery",
@@ -774,9 +890,11 @@
     }
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v12") || "null");
+      const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
+        saved.memberReports = Array.isArray(saved.memberReports) ? saved.memberReports : [];
+        saved.lastBulkSummary = saved.lastBulkSummary || null;
         return saved;
       }
       return {
@@ -784,16 +902,25 @@
         todayBal: 0,
         notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
         rates: { ...DEFAULT_RATES },
-        orders: []
+        orders: [],
+        memberReports: [],
+        lastBulkSummary: null
       };
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v12", JSON.stringify(state));
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
     }
 
     let state = loadState();
     initTickerRows();
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STATE_KEY) {
+        if (!adminApp.classList.contains("hidden")) renderAdmin();
+        if (!memberApp.classList.contains("hidden")) renderMember();
+      }
+    });
 
     // ======= LOGIN / LOGOUT =======
     const loginScreen = document.getElementById("loginScreen");
@@ -1012,12 +1139,12 @@
           return showCheck("err", check.msg);
         }
 
-        // Hold balance + fee until admin approves/rejects
         state.mainBal = Number((state.mainBal - check.totalDeduction).toFixed(2));
         const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
 
         state.orders.unshift({
           id: Date.now(),
+          memberId: "110258",
           kind: "withdraw",
           method: selectedWithdrawMethod,
           charge: WITHDRAW_FEE,
@@ -1528,6 +1655,7 @@
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       state.orders.unshift({
         id: Date.now(),
+        memberId: "110258",
         kind: "task",
         type,
         uid,
@@ -1605,6 +1733,28 @@
       });
     }
 
+    function renderMemberReports() {
+      const box = document.getElementById("memberReportsList");
+      if (!box) return;
+      const reports = state.memberReports || [];
+      if (!reports.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:12px;">এখনো কোনো রিপোর্ট আসেনি।</p>`;
+        return;
+      }
+      box.innerHTML = reports.slice(0, 12).map(r => {
+        const pillClass = r.status === "Completed" ? "pill-done" : "pill-reject";
+        return `
+          <div class="report-item">
+            <div>
+              <strong>${r.uid}</strong> • <span style="color:var(--muted);font-size:11px;">${r.type}</span>
+              <div style="font-size:11px;color:var(--muted);">${r.note} • ${r.time}</div>
+            </div>
+            <span class="${pillClass}">${r.status}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
     setInterval(() => {
       stepTickerRows();
       if (!memberApp.classList.contains("hidden")) {
@@ -1619,6 +1769,7 @@
       document.getElementById("memberNoticeTop").textContent = state.notice;
 
       renderOrdersTable();
+      renderMemberReports();
 
       const gridEl = document.getElementById("servicesGrid");
       gridEl.innerHTML = "";
@@ -1662,6 +1813,171 @@
       };
     });
 
+    // ======= ADMIN CATEGORY & GOOGLE SHEET (CSV) EXPORT =======
+    function getOrderCategory(order) {
+      const t = String(order.type || "").toLowerCase();
+      if (order.kind === "withdraw" || t.includes("withdraw")) return "withdraw";
+      if (t.includes("facebook") && t.includes("2fa")) return "fb_2fa";
+      if (t.includes("facebook")) return "fb_cookies";
+      if (t.includes("instagram") && t.includes("2fa")) return "ig_2fa";
+      if (t.includes("instagram")) return "ig_cookies";
+      if (t.includes("gmail")) return "gmail";
+      return "other";
+    }
+
+    function getOrdersForCategory(catKey) {
+      if (catKey === "all") return state.orders;
+      return state.orders.filter(o => getOrderCategory(o) === catKey);
+    }
+
+    function selectAdminCategory(catKey) {
+      selectedAdminCat = catKey;
+      renderAdmin();
+    }
+
+    function escapeCsvCell(val) {
+      const str = String(val ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function downloadCategorySheet(catKey) {
+      const catMeta = ADMIN_CATEGORIES.find(c => c.key === catKey) || { key: "all", label: "সব সাবমিশন" };
+      const rows = getOrdersForCategory(catKey);
+      const headers = ["ID", "Member ID", "Type", "UID / Account", "Password", "Amount (BDT)", "Status", "Date", "Details / Extra"];
+      const csvLines = [headers.map(escapeCsvCell).join(",")];
+
+      rows.forEach(o => {
+        csvLines.push([
+          o.id,
+          o.memberId || "110258",
+          o.type,
+          o.uid,
+          o.password || "",
+          o.amount,
+          o.status,
+          o.date,
+          o.extra || ""
+        ].map(escapeCsvCell).join(","));
+      });
+
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeLabel = catMeta.label.replace(/\s+/g, "_");
+      a.href = url;
+      a.download = `EARNING_ZONE_${safeLabel}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ======= BULK APPROVE / REJECT BY UID / USERNAME =======
+    function normalizeAccountKey(val) {
+      return String(val || "").trim().toLowerCase().replace(/^@/, "");
+    }
+
+    function parseBulkAccounts(rawText) {
+      const parts = String(rawText || "")
+        .split(/[\r\n,;|\s]+/)
+        .map(s => normalizeAccountKey(s))
+        .filter(Boolean);
+      return [...new Set(parts)];
+    }
+
+    function openBulkActionModal(targetStatus) {
+      const isApprove = targetStatus === "Completed";
+      const title = isApprove ? "অ্যাপ্রোভ (একাধিক অ্যাকাউন্ট)" : "রিজেক্ট (একাধিক অ্যাকাউন্ট)";
+      const desc = isApprove
+        ? "একাধিক UID / Username / Gmail পেস্ট করুন। যেগুলোর সাথে মিলবে অটো Approve ও মেম্বার রিপোর্টে যাবে।"
+        : "একাধিক UID / Username / Gmail পেস্ট করুন। যেগুলোর সাথে মিলবে অটো Reject ও মেম্বার রিপোর্টে যাবে।";
+      const btnClass = isApprove ? "btn-success" : "btn-danger";
+      const btnText = isApprove ? "✅ অটো অ্যাপ্রোভ করুন" : "❌ অটো রিজেক্ট করুন";
+
+      openCustomModal(
+        title,
+        desc,
+        `
+        <div class="form-group">
+          <label>ইউজার নেম / UID / Gmail (প্রতি লাইনে একটা বা কমা দিয়ে)</label>
+          <textarea id="bulkAccountsInput" placeholder="61597536824406&#10;@rakib_bd102&#10;rakibulhasan1234@gmail.com"></textarea>
+        </div>
+        `,
+        `<button type="button" class="${btnClass}" onclick="applyBulkStatus('${targetStatus}')">${btnText}</button>`
+      );
+    }
+
+    function applyBulkStatus(newStatus) {
+      const raw = document.getElementById("bulkAccountsInput")?.value || "";
+      const keys = parseBulkAccounts(raw);
+      if (!keys.length) {
+        return showCheck("err", "❌ অন্তত ১টি UID / Username / Gmail পেস্ট করুন।");
+      }
+
+      state = loadState();
+      const matched = [];
+      const notFound = [];
+      const nowTime = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+
+      keys.forEach(key => {
+        const order = state.orders.find(o =>
+          o.status === "Pending" && normalizeAccountKey(o.uid) === key
+        );
+        if (!order) {
+          notFound.push(key);
+          return;
+        }
+
+        order.status = newStatus;
+        if (order.kind === "withdraw") {
+          if (newStatus === "Rejected") {
+            const refund = Number(order.totalDeduction || (Number(order.amount) + WITHDRAW_FEE));
+            state.mainBal = Number((state.mainBal + refund).toFixed(2));
+          }
+        } else if (newStatus === "Completed") {
+          state.mainBal = Number((state.mainBal + Number(order.amount)).toFixed(2));
+          state.todayBal = Number((state.todayBal + Number(order.amount)).toFixed(2));
+        }
+
+        matched.push({
+          uid: order.uid,
+          type: order.type,
+          amount: Number(order.amount),
+          memberId: order.memberId || "110258"
+        });
+
+        state.memberReports.unshift({
+          id: Date.now() + Math.random(),
+          memberId: order.memberId || "110258",
+          uid: order.uid,
+          type: order.type,
+          status: newStatus,
+          note: newStatus === "Completed" ? `৳${order.amount} অ্যাপ্রোভ হয়েছে` : "রিজেক্ট করা হয়েছে",
+          time: nowTime
+        });
+      });
+
+      state.lastBulkSummary = {
+        action: newStatus,
+        matchedCount: matched.length,
+        notFound,
+        matched,
+        time: nowTime
+      };
+
+      saveState();
+      renderAdmin();
+
+      if (!matched.length) {
+        return showCheck("err", `❌ কোনো Pending অর্ডার মেলেনি। মেলেনি: ${notFound.join(", ")}`);
+      }
+
+      const nfText = notFound.length ? ` | মেলেনি: ${notFound.join(", ")}` : "";
+      showCheck("ok", `✅ ${matched.length}টি অ্যাকাউন্ট ${newStatus} হয়েছে ও রিপোর্ট পাঠানো হয়েছে${nfText}`);
+      setTimeout(closeModal, 1500);
+    }
+
     // ======= RENDER ADMIN =======
     function renderAdmin() {
       state = loadState();
@@ -1672,12 +1988,57 @@
       document.getElementById("statPending").textContent = pending;
       document.getElementById("statApproved").textContent = approved;
 
+      // Render category buttons with Pending count
+      const catGrid = document.getElementById("pendingCatGrid");
+      catGrid.innerHTML = ADMIN_CATEGORIES.map(cat => {
+        const list = getOrdersForCategory(cat.key);
+        const pendingCount = list.filter(o => o.status === "Pending").length;
+        const activeClass = selectedAdminCat === cat.key ? "active" : "";
+        return `
+          <button type="button" class="cat-btn ${activeClass}" onclick="selectAdminCategory('${cat.key}')">
+            <span>${cat.label}</span>
+            <span class="cat-badge">${pendingCount} Pending</span>
+          </button>
+        `;
+      }).join("");
+
+      // Render Google Sheet download bar directly under the category buttons
+      const activeMeta = ADMIN_CATEGORIES.find(c => c.key === selectedAdminCat) || ADMIN_CATEGORIES[0];
+      const filteredOrders = getOrdersForCategory(selectedAdminCat);
+      document.getElementById("sheetDownloadBar").innerHTML = `
+        <span><strong>${activeMeta.label}</strong> • মোট: ${filteredOrders.length} টি</span>
+        <button type="button" class="btn-sheet" onclick="downloadCategorySheet('${selectedAdminCat}')">📊 Google Sheet ডাউনলোড</button>
+      `;
+
+      // Render last bulk report summary
+      const bulkBox = document.getElementById("adminBulkReportBox");
+      if (!state.lastBulkSummary) {
+        bulkBox.innerHTML = `<span style="color:var(--muted);">বাল্ক অ্যাপ্রোভ/রিজেক্ট করলে এখানে অটো রিপোর্ট দেখাবে।</span>`;
+      } else {
+        const s = state.lastBulkSummary;
+        const label = s.action === "Completed" ? "অ্যাপ্রোভ রিপোর্ট" : "রিজেক্ট রিপোর্ট";
+        const itemsHtml = s.matched.map(m =>
+          `<div class="report-item"><span><strong>${m.uid}</strong> (ID: ${m.memberId})</span><span style="color:#4ade80;">${m.type} • ৳${m.amount}</span></div>`
+        ).join("");
+        const nfHtml = s.notFound?.length
+          ? `<div style="margin-top:6px;color:#f87171;font-size:11px;">পাওয়া যায়নি: ${s.notFound.join(", ")}</div>`
+          : "";
+        bulkBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <strong>📋 ${label} (${s.matchedCount}টি)</strong>
+            <span style="color:var(--muted);">${s.time}</span>
+          </div>
+          ${itemsHtml || `<div style="color:var(--muted);">কোনো ম্যাচ হয়নি</div>`}
+          ${nfHtml}
+        `;
+      }
+
       const list = document.getElementById("adminSubmissionsList");
       list.innerHTML = "";
-      if (!state.orders.length) {
-        list.innerHTML = `<p style="color:var(--muted);font-size:12px;">কোনো সাবমিশন পাওয়া যায়নি।</p>`;
+      if (!filteredOrders.length) {
+        list.innerHTML = `<p style="color:var(--muted);font-size:12px;">এই ক্যাটাগরিতে কোনো সাবমিশন পাওয়া যায়নি।</p>`;
       } else {
-        state.orders.forEach(o => {
+        filteredOrders.forEach(o => {
           const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
           const approveLabel = o.kind === "withdraw" ? "✅ Paid / Approve" : `✅ Approve (+৳${o.amount})`;
           const div = document.createElement("div");
@@ -1734,6 +2095,17 @@
         state.mainBal = Number((state.mainBal + Number(order.amount)).toFixed(2));
         state.todayBal = Number((state.todayBal + Number(order.amount)).toFixed(2));
       }
+
+      const nowTime = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      state.memberReports.unshift({
+        id: Date.now() + Math.random(),
+        memberId: order.memberId || "110258",
+        uid: order.uid,
+        type: order.type,
+        status: newStatus,
+        note: newStatus === "Completed" ? `৳${order.amount} অ্যাপ্রোভ হয়েছে` : "রিজেক্ট করা হয়েছে",
+        time: nowTime
+      });
 
       saveState();
       renderAdmin();
