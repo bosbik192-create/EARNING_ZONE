@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EARNING ZONE — Digital Dashboard</title>
+  <style>
+    :root {
+      --bg: #070d1b;
+      --card: #0f1b33;
+      --card-2: #142444;
+      --border: rgba(56, 189, 248, 0.25);
+      --text: #eef6ff;
+      --muted: #8ea5c4;
+      --blue: #38bdf8;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #102347 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 86px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: linear-gradient(135deg, #132952, #0b1529);
+      border: 1px solid var(--border);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid; place-items: center;
+      font-size: 24px; font-weight: 800; color: #fff;
+      position: relative; flex-shrink: 0;
+    }
+    .crown {
+      position: absolute; top: -10px; right: -4px;
+      background: var(--amber); color: #111; font-size: 12px;
+      padding: 2px 6px; border-radius: 999px; font-weight: 700;
+    }
+    .profile-meta h2 { font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-online {
+      font-size: 11px; background: rgba(22, 163, 74, 0.2);
+      color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .profile-meta p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* Activation Banner */
+    .activation {
+      background: var(--card);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .activation strong { display: block; font-size: 14px; }
+    .activation span { font-size: 12px; color: var(--muted); }
+    .btn-active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0b1120; border: none; border-radius: 12px;
+      padding: 10px 14px; font-weight: 800; font-size: 13px;
+      cursor: pointer; white-space: nowrap;
+    }
+
+    /* Wallets */
+    .wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .wallet {
+      border-radius: 16px; padding: 14px; position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .wallet.main { background: linear-gradient(135deg, #0f5132, #14532d); }
+    .wallet.today { background: linear-gradient(135deg, #7c2d12, #9a3412); }
+    .wallet small { font-size: 12px; opacity: 0.9; }
+    .wallet .amount { font-size: 24px; font-weight: 800; margin-top: 6px; }
+
+    /* Slider */
+    .slider {
+      background: linear-gradient(120deg, #1d4ed8, #7e22ce);
+      border-radius: 16px; padding: 18px; position: relative;
+    }
+    .slider h3 { font-size: 16px; margin-bottom: 4px; }
+    .slider p { font-size: 13px; opacity: 0.92; }
+    .dots { display: flex; gap: 6px; margin-top: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }
+    .dot.active { width: 22px; border-radius: 999px; background: #fff; }
+
+    /* Card Section */
+    .section {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 14px;
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .section-head h3 { font-size: 15px; }
+    .section-head button {
+      background: none; border: none; color: var(--blue); font-size: 12px; cursor: pointer;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; }
+    .pill-done {
+      background: rgba(34, 197, 94, 0.18); color: #4ade80;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+
+    /* Services Grid */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (min-width: 480px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+    .tile {
+      background: var(--card-2); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 12px 8px; text-align: center;
+      cursor: pointer; transition: transform 0.15s ease;
+    }
+    .tile:active { transform: scale(0.96); }
+    .tile .icon { font-size: 22px; margin-bottom: 6px; }
+    .tile span { font-size: 11px; font-weight: 600; display: block; }
+
+    /* Leaderboard */
+    .leader-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px;
+    }
+    .leader-row:last-child { border-bottom: none; }
+    .leader-amt { color: #4ade80; font-weight: 700; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(9, 17, 34, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 6px; z-index: 20;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--blue); font-weight: 700; }
+    .nav-donate {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff; border: none; border-radius: 50%;
+      width: 50px; height: 50px; font-size: 11px; font-weight: 800;
+      transform: translateY(-14px); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+      cursor: pointer;
+    }
+
+    /* Modal / Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      display: none; place-items: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.show { display: grid; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; width: 100%; max-width: 380px;
+    }
+    .modal h3 { margin-bottom: 8px; }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .btn-secondary {
+      background: #1e293b; color: #fff; border: none; border-radius: 10px;
+      padding: 8px 14px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Profile -->
+    <section class="profile-card">
+      <div class="avatar">
+        <span class="crown">VIP</span>
+        E
+      </div>
+      <div class="profile-meta">
+        <h2>EARNING ZONE <span class="badge-online">Online</span></h2>
+        <p>ID: 110258 • Member Since: 20 Dec 2026</p>
+        <p>ডিজিটাল টাস্ক ও সার্ভিস প্যানেল</p>
+      </div>
+    </section>
+
+    <!-- Activation -->
+    <section class="activation">
+      <div>
+        <strong>অ্যাকাউন্ট অ্যাক্টিভ করুন</strong>
+        <span>টাস্ক ও উইথড্র সুবিধা চালু করতে অ্যাক্টিভ করুন</span>
+      </div>
+      <button class="btn-active" id="openActivate">⚡ Active</button>
+    </section>
+
+    <!-- Wallets -->
+    <section class="wallets">
+      <div class="wallet main">
+        <small>Main Wallet</small>
+        <div class="amount" id="mainBalance">৳0</div>
+      </div>
+      <div class="wallet today">
+        <small>Today's Earning</small>
+        <div class="amount" id="todayBalance">৳0.00</div>
+      </div>
+    </section>
+
+    <!-- Promo Slider -->
+    <section class="slider">
+      <h3 id="slideTitle">EARNING ZONE-এ স্বাগতম</h3>
+      <p id="slideDesc">সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।</p>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- Recent Orders -->
+    <section class="section" id="ordersSection">
+      <div class="section-head">
+        <h3>Recent Orders</h3>
+        <button id="addDemoOrder">+ Test Task</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Details</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+            <tr>
+              <td>Task</td>
+              <td>Job #1</td>
+              <td>৳10.00</td>
+              <td><span class="pill-done">Completed</span></td>
+              <td>21 Dec</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="section" id="servicesSection">
+      <div class="section-head">
+        <h3>Our Services</h3>
+      </div>
+      <div class="grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="section" id="leaderSection">
+      <div class="section-head">
+        <h3>Top Earners</h3>
+      </div>
+      <div class="leader-row"><span>🥇 Rakib Ahmed</span><span class="leader-amt">৳4,850</span></div>
+      <div class="leader-row"><span>🥈 Sumon Mia</span><span class="leader-amt">৳3,620</span></div>
+      <div class="leader-row"><span>🥉 Nusrat Jahan</span><span class="leader-amt">৳2,910</span></div>
+    </section>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="ordersSection">🏠<span>Home</span></button>
+    <button class="nav-btn" data-target="servicesSection">👑<span>VIP</span></button>
+    <button class="nav-donate" id="openDonate">Pay</button>
+    <button class="nav-btn" data-target="servicesSection">📦<span>Product</span></button>
+    <button class="nav-btn" data-target="leaderSection">👤<span>Account</span></button>
+  </nav>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">অ্যাক্টিভেশন</h3>
+      <p id="modalText">আপনার অ্যাকাউন্টে ডেমো বোনাস যুক্ত করতে চান?</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closeModal">বন্ধ করুন</button>
+        <button class="btn-active" id="confirmModal">নিশ্চিত করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      { title: "EARNING ZONE-এ স্বাগতম", desc: "সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।" },
+      { title: "Facebook & IG Job Promo", desc: "নির্বাচিত টাস্কে দ্রুত ভেরিফিকেশন ও ইনস্ট্যান্ট ক্রেডিট।" },
+      { title: "Referral Program", desc: "বন্ধুকে যুক্ত করে ৬০% / ২০% পর্যন্ত কমিশন উপভোগ করুন।" }
+    ];
+
+    const services = [
+      ["📘", "Facebook Job"], ["📸", "Instagram Job"], ["✉️", "Gmail Job"], ["✅", "Daily Task"],
+      ["🎟️", "Lottery"], ["🔗", "Referral Link"], ["📣", "Ads Promotion"], ["🛠️", "Business Tools"],
+      ["🤖", "AI Tools"], ["💾", "Digital Product"], ["💎", "Premium"], ["💼", "Freelance"]
+    ];
+
+    let slideIdx = 0;
+    let mainBal = 0;
+    let todayBal = 0;
+
+    const dotsEl = document.getElementById("dots");
+    const slideTitle = document.getElementById("slideTitle");
+    const slideDesc = document.getElementById("slideDesc");
+
+    function renderSlides() {
+      dotsEl.innerHTML = "";
+      slides.forEach((s, i) => {
+        const d = document.createElement("div");
+        d.className = "dot" + (i === slideIdx ? " active" : "");
+        d.onclick = () => { slideIdx = i; updateSlider(); };
+        dotsEl.appendChild(d);
+      });
+      updateSlider();
+    }
+
+    function updateSlider() {
+      slideTitle.textContent = slides[slideIdx].title;
+      slideDesc.textContent = slides[slideIdx].desc;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+
+    setInterval(() => {
+      slideIdx = (slideIdx + 1) % slides.length;
+      updateSlider();
+    }, 3500);
+
+    const gridEl = document.getElementById("servicesGrid");
+    services.forEach(([icon, name]) => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span>`;
+      tile.onclick = () => openModal(name, `${name} সেকশনটি এখন ডেমো মোডে আছে। এখান থেকে টাস্ক বা অর্ডার যুক্ত করতে পারবেন।`, false);
+      gridEl.appendChild(tile);
+    });
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const confirmModal = document.getElementById("confirmModal");
+    let modalMode = "activate";
+
+    function openModal(title, text, showConfirm = true, mode = "activate") {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modalMode = mode;
+      confirmModal.style.display = showConfirm ? "inline-block" : "none";
+      modalBackdrop.classList.add("show");
+    }
+
+    document.getElementById("closeModal").onclick = () => modalBackdrop.classList.remove("show");
+    document.getElementById("openActivate").onclick = () =>
+      openModal("অ্যাকাউন্ট অ্যাক্টিভেট", "ডেমো ব্যালেন্স হিসেবে ৳50 যোগ করতে চান?", true, "activate");
+    document.getElementById("openDonate").onclick = () =>
+      openModal("কুইক ডিপোজিট / পে", "ডেমো ওয়ালেটে ৳100 যুক্ত করতে চান?", true, "pay");
+
+    confirmModal.onclick = () => {
+      const add = modalMode === "pay" ? 100 : 50;
+      mainBal += add;
+      todayBal += add;
+      document.getElementById("mainBalance").textContent = `৳${mainBal}`;
+      document.getElementById("todayBalance").textContent = `৳${todayBal.toFixed(2)}`;
+      modalBackdrop.classList.remove("show");
+    };
+
+    document.getElementById("addDemoOrder").onclick = () => {
+      const tbody = document.getElementById("ordersBody");
+      const count = tbody.children.length + 1;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>Task</td>
+        <td>Job #${count}</td>
+        <td>৳15.00</td>
+        <td><span class="pill-done">Completed</span></td>
+        <td>Today</td>
+      `;
+      tbody.prepend(tr);
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+
+    renderSlides();
+  </script>
+</body>
+</html>
