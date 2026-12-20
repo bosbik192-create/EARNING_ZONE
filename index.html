@@ -621,7 +621,7 @@
       { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/FB_IG_Account_Sale" }
     ];
 
-    // Live ticker items (Facebook & Instagram only, rotates every 2s)
+    // Live ticker items (Facebook & Instagram only, rotates every 2s, unique UID/username)
     const LIVE_FEED_POOL = [
       { net: "fb", type: "Facebook", uid: "61597993224810", amount: 5, status: "Pending", date: "21 Dec 2026" },
       { net: "ig", type: "Instagram", uid: "@nusrat_jahan49", amount: 12, status: "Pending", date: "21 Dec 2026" },
@@ -672,7 +672,7 @@
     ];
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v9") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v10") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -687,7 +687,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v9", JSON.stringify(state));
+      localStorage.setItem("ez_state_v10", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -1316,21 +1316,35 @@
       if (!tbody) return;
       tbody.innerHTML = "";
 
-      const rotatingRows = [];
-      for (let i = 0; i < 4; i++) {
-        rotatingRows.push(LIVE_FEED_POOL[(liveFeedOffset + i) % LIVE_FEED_POOL.length]);
-      }
+      const usedIds = new Set();
+      const rowsToRender = [];
 
       const realRows = state.orders.map(o => ({
         net: o.type.toLowerCase().includes("instagram") ? "ig" : "fb",
         type: o.type,
-        uid: o.uid,
+        uid: String(o.uid).trim(),
         amount: Number(o.amount),
         status: o.status,
         date: o.date
       }));
 
-      const rowsToRender = [...rotatingRows, ...realRows];
+      for (const row of realRows) {
+        const key = row.uid.toLowerCase();
+        if (!key || usedIds.has(key)) continue;
+        usedIds.add(key);
+        rowsToRender.push(row);
+      }
+
+      let addedFeed = 0;
+      for (let i = 0; i < LIVE_FEED_POOL.length && addedFeed < 4; i++) {
+        const item = LIVE_FEED_POOL[(liveFeedOffset + i) % LIVE_FEED_POOL.length];
+        const key = String(item.uid).trim().toLowerCase();
+        if (!key || usedIds.has(key)) continue;
+        usedIds.add(key);
+        rowsToRender.push(item);
+        addedFeed++;
+      }
+
       rowsToRender.forEach(o => {
         const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
         const tr = document.createElement("tr");
