@@ -238,6 +238,30 @@
     .choice-btn:active { transform: scale(0.97); }
 
     .inline-row { display: flex; gap: 8px; align-items: center; }
+    .ref-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .ref-card .ref-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 6px;
+    }
+    .ref-link-box {
+      background: #050c1a;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #7dd3fc;
+      word-break: break-all;
+      margin: 8px 0;
+    }
     .otp-box {
       background: #041024;
       border: 1px dashed rgba(56, 189, 248, 0.55);
@@ -541,6 +565,7 @@
     const MEMBER_EMAIL = "earnlngzone@gmail.com";
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
+    const MEMBER_ID = "110258";
 
     // ======= DEFAULT STATE (PERSISTED IN LOCALSTORAGE) =======
     const DEFAULT_RATES = {
@@ -580,7 +605,7 @@
     ];
 
     function loadState() {
-      const saved = JSON.parse(localStorage.getItem("ez_state_v4") || "null");
+      const saved = JSON.parse(localStorage.getItem("ez_state_v5") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
         return saved;
@@ -606,7 +631,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("ez_state_v4", JSON.stringify(state));
+      localStorage.setItem("ez_state_v5", JSON.stringify(state));
     }
 
     let state = loadState();
@@ -710,6 +735,57 @@
       checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
+    }
+
+    // ======= REFERRAL LINK FLOW =======
+    function getReferralLink() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?ref=${MEMBER_ID}`;
+    }
+
+    function openReferralModal() {
+      const refLink = getReferralLink();
+      openCustomModal(
+        "Referral Link",
+        "বন্ধুদের সাথে লিংক শেয়ার করে কমিশন আয় করুন।",
+        `
+        <div class="ref-card">
+          <div class="ref-heading">রেফার করুন ইনকাম করুন</div>
+          <div style="font-size:12px;color:var(--muted);">রেফার লিংক</div>
+          <div class="ref-link-box" id="refLinkText">${refLink}</div>
+          <div class="inline-row" style="margin-top:10px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="copyReferralLink()">📋 Copy Link</button>
+            <button type="button" class="btn-success" style="flex:1;" onclick="shareReferralLink()">বেশি বেশি শেয়ার করুন ✅</button>
+          </div>
+        </div>
+        `
+      );
+    }
+
+    function copyReferralLink() {
+      const link = document.getElementById("refLinkText")?.textContent || getReferralLink();
+      navigator.clipboard?.writeText(link);
+      showCheck("ok", "✅ রেফার লিংক কপি হয়েছে!");
+    }
+
+    async function shareReferralLink() {
+      const link = document.getElementById("refLinkText")?.textContent || getReferralLink();
+      const shareText = `রেফার করুন ইনকাম করুন — EARNING ZONE রেফার লিংক: ${link}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "EARNING ZONE — রেফার লিংক",
+            text: shareText,
+            url: link
+          });
+          showCheck("ok", "✅ রেফার লিংক শেয়ার করা হয়েছে!");
+          return;
+        } catch (err) {
+          if (err?.name === "AbortError") return;
+        }
+      }
+      navigator.clipboard?.writeText(link);
+      showCheck("ok", "✅ শেয়ার মেনু না থাকায় রেফার লিংক কপি হয়েছে। বেশি বেশি শেয়ার করুন!");
     }
 
     // ======= TOTP (2FA) GENERATOR =======
@@ -1170,6 +1246,7 @@
         let rateLabel = `৳${state.rates[name] || 10}`;
         if (name === "Facebook Job") rateLabel = `৳${state.rates["Facebook Cookies"]}/৳${state.rates["Facebook 2FA"]}`;
         if (name === "Instagram Job") rateLabel = `৳${state.rates["Instagram Cookies"]}/৳${state.rates["Instagram 2FA"]}`;
+        if (name === "Referral Link") rateLabel = "Share";
 
         const tile = document.createElement("div");
         tile.className = "tile";
@@ -1178,6 +1255,7 @@
           if (name === "Facebook Job") openFacebookOptions();
           else if (name === "Instagram Job") openInstagramOptions();
           else if (name === "Gmail Job") openGmailJobModal();
+          else if (name === "Referral Link") openReferralModal();
           else openGenericTask(name);
         };
         gridEl.appendChild(tile);
