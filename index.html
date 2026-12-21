@@ -385,7 +385,6 @@
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .choice-btn { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 16px 10px; text-align: center; cursor: pointer; font-weight: 700; font-size: 13px; }
     .choice-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
-    .inline-row { display: flex; gap: 8px; align-items: center; }
     .coming-soon-box { background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.14)); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 14px; padding: 18px 14px; text-align: center; font-size: 15px; font-weight: 800; color: #fde047; }
     .task-channel-card { background: #081226; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .task-channel-msg { font-size: 13px; font-weight: 700; color: var(--text); }
@@ -393,8 +392,11 @@
     .ref-card { background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18)); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .ref-card .ref-heading { font-size: 16px; font-weight: 800; color: #fde047; margin-bottom: 6px; }
     .ref-link-box { background: #050c1a; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px; color: #7dd3fc; word-break: break-all; margin: 8px 0; }
-    .otp-box { background: #041024; border: 1px dashed rgba(56, 189, 248, 0.55); border-radius: 12px; padding: 10px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .otp-code { font-family: monospace; font-size: 18px; font-weight: 800; color: #4ade80; letter-spacing: 2px; }
+    .ref-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .ref-stat { background: #071226; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px; text-align: center; }
+    .ref-stat small { display: block; font-size: 10px; color: var(--muted); }
+    .ref-stat strong { display: block; font-size: 15px; color: #4ade80; margin-top: 2px; }
+    .ref-user-row { background: #061022; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .withdraw-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.14)); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #fde047; font-weight: 700; text-align: center; }
     .method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -406,10 +408,10 @@
     .summary-row strong { color: var(--text); }
 
     /* Admin */
-    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat-box small { font-size: 11px; color: var(--muted); display: block; }
-    .stat-box strong { font-size: 18px; color: var(--blue); }
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 9px 6px; text-align: center; }
+    .stat-box small { font-size: 10px; color: var(--muted); display: block; }
+    .stat-box strong { font-size: 16px; color: var(--blue); }
     .sub-card { background: #09142b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 12px; }
     .sub-card .mono { background: #040a16; padding: 6px 8px; border-radius: 8px; font-family: monospace; font-size: 11px; word-break: break-all; margin: 6px 0; color: #bae6fd; max-height: 75px; overflow-y: auto; }
     .sub-card img.verify-ss { width: 100%; max-height: 200px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(56,189,248,0.3); margin-top: 8px; background: #040a16; }
@@ -426,10 +428,10 @@
     .bulk-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .btn-sheet { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .report-log-box { background: #050c1a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
-    .report-item { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; gap: 8px; }
-    .report-item:last-child { border-bottom: none; }
     .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px; }
     .rate-row input { width: 90px; background: #081226; border: 1px solid rgba(255,255,255,0.15); color: var(--text); border-radius: 8px; padding: 6px 8px; text-align: right; }
+    .user-pill-live { font-size: 10px; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.45); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .user-pill-off { font-size: 10px; background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
 
     /* Leaderboard */
     .leader-list { display: flex; flex-direction: column; gap: 10px; }
@@ -503,6 +505,10 @@
         <div class="form-group">
           <label>Password</label>
           <input type="password" id="signupPass" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" />
+        </div>
+        <div class="form-group">
+          <label>Referral ID (ঐচ্ছিক)</label>
+          <input type="text" id="signupRefId" placeholder="যেমন: 110258" />
         </div>
         <button class="btn-success" style="width:100%;padding:11px 16px;font-size:14px;" id="signupBtn">নতুন অ্যাকাউন্ট তৈরি করুন</button>
       </div>
@@ -608,20 +614,22 @@
         <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div>
         <div class="profile-meta">
           <h2>ADMIN PANEL <span class="badge-online">Live</span></h2>
-          <p>admin@gmail.com • <a href="https://earningzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker URL</a></p>
+          <p>admin@gmail.com • <span id="presenceSourceLabel">Local Mode</span></p>
         </div>
       </div>
       <button class="btn-logout" onclick="logout()">Logout</button>
     </section>
 
     <div class="admin-stats">
-      <div class="stat-box"><small>Total Orders</small><strong id="statTotal">0</strong></div>
+      <div class="stat-box"><small>Online</small><strong id="statOnline" style="color:#4ade80;">0</strong></div>
+      <div class="stat-box"><small>Logins</small><strong id="statLogins" style="color:#fde047;">0</strong></div>
       <div class="stat-box"><small>Pending</small><strong id="statPending" style="color:#fbbf24;">0</strong></div>
       <div class="stat-box"><small>Verify Req</small><strong id="statVerify" style="color:#38bdf8;">0</strong></div>
     </div>
 
     <div class="admin-tabs">
       <button class="admin-tab active" data-admintab="adminSubs">📥 Submissions</button>
+      <button class="admin-tab" data-admintab="adminUsers">👥 Users & Logins</button>
       <button class="admin-tab" data-admintab="adminVerify">🔐 Account Verify</button>
       <button class="admin-tab" data-admintab="adminRates">⚙️ Service Rates</button>
       <button class="admin-tab" data-admintab="adminNotice">📢 Notice & Settings</button>
@@ -637,6 +645,14 @@
       </div>
       <div class="report-log-box" id="adminBulkReportBox"></div>
       <div id="adminSubmissionsList"></div>
+    </section>
+
+    <section class="section hidden" id="adminUsers">
+      <div class="section-head"><h3>লগইন ও অনলাইন ইউজার</h3><button onclick="syncUsersFromWorker(true)">↻ Sync</button></div>
+      <div class="report-log-box" id="usersSyncNote">
+        সার্ভার (Worker) থেকে লাইভ লিস্ট পাওয়া গেলে ক্রস-ডিভাইস অনলাইন দেখাবে; না পেলে এই ব্রাউজারের লগ দেখাবে।
+      </div>
+      <div id="adminUsersList"></div>
     </section>
 
     <section class="section hidden" id="adminVerify">
@@ -687,14 +703,17 @@
     const MEMBER_EMAIL = "earnlngzone@gmail.com";
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
-    const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
-    const STATE_KEY = "ez_state_v18";
+    const STATE_KEY = "ez_state_v19";
     const USERS_KEY = "ez_users_v1";
+    const LOGIN_LOGS_KEY = "ez_login_logs_v1";
 
     const WITHDRAW_MIN = 100;
     const WITHDRAW_MAX = 50000;
     const WITHDRAW_FEE = 5;
     const VERIFY_FEE = 30;
+    const REFERRAL_BONUS_AMOUNT = 50;
+    const REFERRAL_TASK_GOAL = 50;
+    const ONLINE_WINDOW_MS = 5 * 60 * 1000;
 
     const DEFAULT_PAYMENT_NUMBERS = { bKash: "01337026799", Nagad: "01337026799", Upay: "01337026799", Binance: "941520834" };
     const ADMIN_CATEGORIES = [
@@ -709,6 +728,7 @@
     let selectedAdminCat = "fb_cookies";
     let selectedVerifyMethod = "bKash";
     let verifyScreenshotDataUrl = "";
+    let remoteUsersData = null;
 
     const COMING_SOON_SERVICES = ["Lottery", "Ads Promotion", "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"];
     const TASK_CHANNELS = [
@@ -717,7 +737,7 @@
     ];
     const DEFAULT_RATES = {
       "Facebook Cookies": 4.80, "Facebook 2FA": 6, "Instagram Cookies": 4, "Instagram 2FA": 4,
-      "Gmail Job": 15, "Daily Task": 5, "Lottery": 50, "Referral Link": 25, "Ads Promotion": 30,
+      "Gmail Job": 15, "Daily Task": 5, "Lottery": 50, "Referral Link": 50, "Ads Promotion": 30,
       "Business Tools": 20, "AI Tools": 20, "Digital Product": 100, "Premium": 150, "Freelance": 50
     };
     const SERVICES = [
@@ -731,6 +751,67 @@
 
     function loadUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
     function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+    function loadLoginLogs() { return JSON.parse(localStorage.getItem(LOGIN_LOGS_KEY) || "[]"); }
+    function saveLoginLogs(logs) { localStorage.setItem(LOGIN_LOGS_KEY, JSON.stringify(logs)); }
+
+    function recordLoginEvent(user, role, eventType = "login") {
+      const now = Date.now();
+      const logs = loadLoginLogs();
+      logs.unshift({
+        id: user.id || "110258",
+        name: user.name || (role === "admin" ? "Admin" : "Member"),
+        email: user.email || "",
+        role,
+        eventType,
+        lastSeen: now,
+        timeText: new Date(now).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+      });
+      saveLoginLogs(logs.slice(0, 100));
+      sendPresencePing(user, role, eventType);
+    }
+
+    async function sendPresencePing(user, role, eventType = "ping") {
+      try {
+        await fetch(`${WORKER_API_URL}/presence/ping`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: user.id || "110258", name: user.name || "", email: user.email || "", role, eventType, ts: Date.now() })
+        });
+      } catch (_) {}
+    }
+
+    async function syncUsersFromWorker(showAlert = false) {
+      try {
+        const res = await fetch(`${WORKER_API_URL}/admin/users`);
+        if (!res.ok) throw new Error("no-worker");
+        const data = await res.json();
+        if (Array.isArray(data.users)) {
+          remoteUsersData = data.users;
+          if (showAlert) alert("✅ সার্ভার থেকে ইউজার তালিকা সিঙ্ক হয়েছে!");
+          renderAdmin();
+          return;
+        }
+      } catch (_) {}
+      remoteUsersData = null;
+      if (showAlert) alert("ℹ️ সার্ভার রেসপন্স পাওয়া যায়নি, লোকাল লগ দেখানো হচ্ছে।");
+      renderAdmin();
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE","id":"110258","email":"earnlngzone@gmail.com"}');
+    }
+
+    function buildReferralLink(userId) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?ref=${encodeURIComponent(userId || "110258")}`;
+    }
+
+    const urlRefParam = new URLSearchParams(window.location.search).get("ref")?.trim() || "";
+    if (urlRefParam) {
+      sessionStorage.setItem("ez_pending_ref", urlRefParam);
+      const refInput = document.getElementById("signupRefId");
+      if (refInput) refInput.value = urlRefParam;
+    }
 
     function switchAuthTab(mode) {
       const isSignup = mode === "signup";
@@ -743,6 +824,11 @@
         : "লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন";
       document.getElementById("loginError").textContent = "";
       document.getElementById("authSuccess").textContent = "";
+      if (isSignup) {
+        const pendingRef = sessionStorage.getItem("ez_pending_ref") || "";
+        const refInput = document.getElementById("signupRefId");
+        if (refInput && pendingRef && !refInput.value) refInput.value = pendingRef;
+      }
     }
 
     function getPayLogoHtml(method) {
@@ -783,6 +869,8 @@
         saved.paymentNumbers = { ...DEFAULT_PAYMENT_NUMBERS, ...(saved.paymentNumbers || {}) };
         saved.memberReports = Array.isArray(saved.memberReports) ? saved.memberReports : [];
         saved.verifyRequests = Array.isArray(saved.verifyRequests) ? saved.verifyRequests : [];
+        saved.referrals = Array.isArray(saved.referrals) ? saved.referrals : [];
+        saved.referralBonusClaimed = Number(saved.referralBonusClaimed || 0);
         saved.isVerified = Boolean(saved.isVerified);
         saved.lastBulkSummary = saved.lastBulkSummary || null;
         return saved;
@@ -790,7 +878,8 @@
       return {
         mainBal: 0, todayBal: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
         isVerified: false, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS },
-        verifyRequests: [], rates: { ...DEFAULT_RATES }, orders: [], memberReports: [], lastBulkSummary: null
+        verifyRequests: [], rates: { ...DEFAULT_RATES }, orders: [], memberReports: [],
+        referrals: [], referralBonusClaimed: 0, lastBulkSummary: null
       };
     }
     function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
@@ -814,6 +903,7 @@
       if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
         sessionStorage.setItem("ez_role", "admin");
         sessionStorage.removeItem("ez_user");
+        recordLoginEvent({ id: "ADMIN", name: "Admin", email }, "admin", "login");
         showApp("admin");
         return;
       }
@@ -821,6 +911,7 @@
         const user = { name: "EARNING ZONE", email, id: "110258" };
         sessionStorage.setItem("ez_role", "member");
         sessionStorage.setItem("ez_user", JSON.stringify(user));
+        recordLoginEvent(user, "member", "login");
         showApp("member");
         return;
       }
@@ -829,6 +920,7 @@
       if (found) {
         sessionStorage.setItem("ez_role", "member");
         sessionStorage.setItem("ez_user", JSON.stringify(found));
+        recordLoginEvent(found, "member", "login");
         showApp("member");
         return;
       }
@@ -839,6 +931,7 @@
       const name = document.getElementById("signupName").value.trim();
       const email = document.getElementById("signupEmail").value.trim().toLowerCase();
       const password = document.getElementById("signupPass").value;
+      const referredBy = (document.getElementById("signupRefId").value || sessionStorage.getItem("ez_pending_ref") || "").trim();
       loginError.textContent = "";
       authSuccess.textContent = "";
 
@@ -851,17 +944,38 @@
         loginError.textContent = "❌ এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে।";
         return;
       }
-      const newUser = { name, email, password, id: String(Math.floor(100000 + Math.random() * 899999)) };
+      const newId = String(Math.floor(100000 + Math.random() * 899999));
+      const newUser = { name, email, password, id: newId, referredBy };
       users.push(newUser);
       saveUsers(users);
 
+      if (referredBy) {
+        state = loadState();
+        state.referrals.unshift({
+          id: Date.now(),
+          referrerId: referredBy,
+          referredUserId: newId,
+          referredName: name,
+          referredEmail: email,
+          completedTasks: 0,
+          bonusPaid: false,
+          createdAt: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" })
+        });
+        saveState();
+      }
+
+      sessionStorage.removeItem("ez_pending_ref");
       sessionStorage.setItem("ez_role", "member");
       sessionStorage.setItem("ez_user", JSON.stringify(newUser));
+      recordLoginEvent(newUser, "member", "signup");
       authSuccess.textContent = "✅ অ্যাকাউন্ট তৈরি হয়েছে!";
       showApp("member");
     };
 
     function logout() {
+      const role = sessionStorage.getItem("ez_role") || "member";
+      const user = getCurrentUser();
+      recordLoginEvent(user, role, "logout");
       sessionStorage.removeItem("ez_role");
       sessionStorage.removeItem("ez_user");
       loginScreen.classList.remove("hidden");
@@ -877,6 +991,7 @@
         memberApp.classList.add("hidden");
         memberNav.classList.add("hidden");
         adminApp.classList.remove("hidden");
+        syncUsersFromWorker(false);
         renderAdmin();
       } else {
         adminApp.classList.add("hidden");
@@ -889,10 +1004,20 @@
     const savedRole = sessionStorage.getItem("ez_role");
     if (savedRole) showApp(savedRole);
 
+    setInterval(() => {
+      const role = sessionStorage.getItem("ez_role");
+      if (role === "member") {
+        const user = getCurrentUser();
+        recordLoginEvent(user, "member", "ping");
+      } else if (role === "admin") {
+        syncUsersFromWorker(false);
+      }
+    }, 60000);
+
     const slides = [
       { title: "EARNING ZONE-এ স্বাগতম", desc: "সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।" },
       { title: "Facebook & IG Job Promo", desc: "নির্বাচিত টাস্কে দ্রুত ভেরিফিকেশন ও ইনস্ট্যান্ট ক্রেডিট।" },
-      { title: "Referral Program", desc: "বন্ধুকে যুক্ত করে ৬০% / ২০% পর্যন্ত কমিশন উপভোগ করুন।" }
+      { title: "Referral Program", desc: "রেফার করা ইউজারের ৫০টি কাজ সম্পন্ন হলে ৳50 বোনাস!" }
     ];
     let slideIdx = 0;
     const dotsEl = document.getElementById("dots");
@@ -937,6 +1062,62 @@
       checkStatus.textContent = msg;
     }
 
+    function copyReferralLink(link) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showCheck("ok", "✅ রেফার লিংক কপি হয়েছে!")).catch(() => fallbackCopy(link));
+      } else {
+        fallbackCopy(link);
+      }
+    }
+    function fallbackCopy(link) {
+      const ta = document.createElement("textarea");
+      ta.value = link;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showCheck("ok", "✅ রেফার লিংক কপি হয়েছে!");
+    }
+
+    function openReferralModal() {
+      state = loadState();
+      const user = getCurrentUser();
+      const myRefLink = buildReferralLink(user.id);
+      const myReferrals = state.referrals.filter(r => String(r.referrerId) === String(user.id));
+      const qualifiedCount = myReferrals.filter(r => Number(r.completedTasks || 0) >= REFERRAL_TASK_GOAL).length;
+      const earnedBonus = qualifiedCount * REFERRAL_BONUS_AMOUNT;
+
+      const listHtml = myReferrals.length
+        ? myReferrals.map(r => `
+            <div class="ref-user-row">
+              <div>
+                <strong>${r.referredName}</strong> <span style="color:var(--muted);font-size:10px;">(ID: ${r.referredUserId})</span>
+              </div>
+              <span style="color:${Number(r.completedTasks || 0) >= REFERRAL_TASK_GOAL ? '#4ade80' : '#fbbf24'};font-weight:700;">
+                ${Number(r.completedTasks || 0)}/${REFERRAL_TASK_GOAL} কাজ
+              </span>
+            </div>
+          `).join("")
+        : `<p style="font-size:12px;color:var(--muted);margin-top:8px;">এখনও কোনো রেফার যুক্ত হয়নি।</p>`;
+
+      openCustomModal(
+        "Referral Link",
+        `রেফার করা ইউজারের ${REFERRAL_TASK_GOAL}টি কাজ সম্পন্ন হলে আপনি পাবেন ৳${REFERRAL_BONUS_AMOUNT} বোনাস।`,
+        `<div class="ref-card">
+          <div class="ref-heading">আপনার রেফার লিংক</div>
+          <div class="ref-link-box" id="myReferralLinkText">${myRefLink}</div>
+          <button type="button" class="btn-primary" onclick="copyReferralLink('${myRefLink.replace(/'/g, "\\'")}')">📋 রেফার লিংক কপি করুন</button>
+          <div class="ref-stats">
+            <div class="ref-stat"><small>মোট রেফার</small><strong>${myReferrals.length}</strong></div>
+            <div class="ref-stat"><small>৫০+ কাজ পূর্ণ</small><strong>${qualifiedCount}</strong></div>
+            <div class="ref-stat"><small>রেফার বোনাস</small><strong>৳${earnedBonus}</strong></div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:#bae6fd;">রেফার তালিকা</div>
+        ${listHtml}`
+      );
+    }
+
     function openVerifyModal() {
       if (state.isVerified) return openCustomModal("অ্যাকাউন্ট ভেরিফাইড", "", `<div class="coming-soon-box" style="color:#4ade80;">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</div>`);
       selectedVerifyMethod = "bKash"; verifyScreenshotDataUrl = "";
@@ -973,7 +1154,7 @@
       const sender = document.getElementById("verifySenderNum").value.trim();
       const trxId = document.getElementById("verifyTrxId").value.trim();
       if (!sender || !trxId || !verifyScreenshotDataUrl) return showCheck("err", "❌ সব তথ্য ও স্ক্রিনশট দিন।");
-      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const activeUser = getCurrentUser();
       const now = new Date().toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
       state.verifyRequests.unshift({ id: Date.now(), memberId: activeUser.id || "110258", method: selectedVerifyMethod, fee: VERIFY_FEE, sender, trxId, screenshot: verifyScreenshotDataUrl, status: "Pending", time: now });
       saveState(); showCheck("ok", "✅ রিকোয়েস্ট পাঠানো হয়েছে!"); setTimeout(closeModal, 1400);
@@ -1013,15 +1194,15 @@
       if (!acc || amt < WITHDRAW_MIN || amt > WITHDRAW_MAX) return showCheck("err", "❌ সঠিক তথ্য ও পরিমাণ দিন।");
       const total = amt + WITHDRAW_FEE;
       if (state.mainBal < total) return showCheck("err", "❌ অপর্যাপ্ত ব্যালেন্স!");
+      const user = getCurrentUser();
       state.mainBal = Number((state.mainBal - total).toFixed(2));
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-      state.orders.unshift({ id: Date.now(), memberId: "110258", kind: "withdraw", method: selectedWithdrawMethod, charge: WITHDRAW_FEE, totalDeduction: total, type: `Withdraw (${selectedWithdrawMethod})`, uid: acc, password: "", extra: `Amount: ৳${amt} | Charge: ৳${WITHDRAW_FEE}`, amount: amt, status: "Pending", date: now });
+      state.orders.unshift({ id: Date.now(), memberId: user.id || "110258", kind: "withdraw", method: selectedWithdrawMethod, charge: WITHDRAW_FEE, totalDeduction: total, type: `Withdraw (${selectedWithdrawMethod})`, uid: acc, password: "", extra: `Amount: ৳${amt} | Charge: ৳${WITHDRAW_FEE}`, amount: amt, status: "Pending", date: now });
       saveState(); renderMember(); showCheck("ok", "✅ উইথড্র রিকোয়েস্ট জমা হয়েছে!"); setTimeout(closeModal, 1200);
     }
 
     function openComingSoonModal(name) { openCustomModal(name, "", `<div class="coming-soon-box">কাজ চলছে খুব তাড়াতাড়ি অন হবে</div>`); }
     function openDailyTaskModal() { openCustomModal("Daily Task", "", TASK_CHANNELS.map(ch => `<div class="task-channel-card"><div><div class="task-channel-msg">${ch.label}</div><div class="task-channel-url">${ch.url}</div></div><a class="btn-success" href="${ch.url}" target="_blank">জয়েন</a></div>`).join("")); }
-    function openReferralModal() { openCustomModal("Referral Link", "", `<div class="ref-card"><div class="ref-heading">রেফার করুন ইনকাম করুন</div><div class="ref-link-box">${REFERRAL_URL}</div></div>`); }
     function openFacebookOptions() { openCustomModal("Facebook Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Facebook Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Facebook 2FA')"><span>🔐</span>2FA</button></div>`); }
     function openInstagramOptions() { openCustomModal("Instagram Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Instagram Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Instagram 2FA')"><span>🔐</span>2FA</button></div>`); }
     function openGmailJobModal() { openGenericTask("Gmail Job"); }
@@ -1034,13 +1215,15 @@
       const uid = document.getElementById("genUid").value.trim();
       const proof = document.getElementById("genProof").value.trim();
       if (!uid) return showCheck("err", "❌ আইডি দিন।");
+      const user = getCurrentUser();
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-      state.orders.unshift({ id: Date.now(), memberId: "110258", kind: "task", type: serviceName, uid, password: FIXED_GMAIL_PASS, extra: proof || "-", amount: Number(state.rates[serviceName] || 10), status: "Pending", date: now });
+      state.orders.unshift({ id: Date.now(), memberId: user.id || "110258", kind: "task", type: serviceName, uid, password: FIXED_GMAIL_PASS, extra: proof || "-", amount: Number(state.rates[serviceName] || 10), status: "Pending", date: now });
       saveState(); renderMember(); showCheck("ok", "✅ সাবমিট সম্পন্ন!"); setTimeout(closeModal, 1100);
     }
 
     function formatNetworkType(typeText, netHint = "") {
       const lower = String(typeText).toLowerCase();
+      if (lower.includes("referral bonus")) return `<span class="type-cell"><span class="net-badge" style="background:linear-gradient(135deg,#16a34a,#0ea5e9);">R</span>Bonus</span>`;
       if (lower.includes("withdraw")) return `<span class="type-cell"><span class="net-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">৳</span>Withdraw</span>`;
       const isIg = netHint === "ig" || lower.includes("instagram");
       return `<span class="type-cell"><span class="net-badge ${isIg ? "net-ig" : "net-fb"}">${isIg ? "◎" : "f"}</span>${isIg ? "Instagram" : "Facebook"}</span>`;
@@ -1071,7 +1254,7 @@
 
     function renderMember() {
       state = loadState();
-      const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE","id":"110258"}');
+      const user = getCurrentUser();
       document.getElementById("memberDisplayName").textContent = user.name || "EARNING ZONE";
       document.getElementById("memberAvatarLetter").textContent = (user.name || "E").charAt(0).toUpperCase();
       document.getElementById("memberDisplayId").textContent = `ID: ${user.id || "110258"}`;
@@ -1102,13 +1285,17 @@
       SERVICES.forEach(([icon, name]) => {
         const tile = document.createElement("div");
         tile.className = "tile" + (state.isVerified ? "" : " locked");
-        tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>৳${state.rates[name] || 10}</small>`;
+        const rateLabel = name === "Referral Link" ? `৳${REFERRAL_BONUS_AMOUNT}` : `৳${state.rates[name] || 10}`;
+        tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>${rateLabel}</small>`;
         tile.onclick = () => {
+          if (name === "Referral Link") {
+            openReferralModal();
+            return;
+          }
           if (!requireVerifiedOrAlert()) return;
           if (name === "Facebook Job") openFacebookOptions();
           else if (name === "Instagram Job") openInstagramOptions();
           else if (name === "Gmail Job") openGmailJobModal();
-          else if (name === "Referral Link") openReferralModal();
           else if (name === "Daily Task") openDailyTaskModal();
           else if (COMING_SOON_SERVICES.includes(name)) openComingSoonModal(name);
           else openGenericTask(name);
@@ -1124,7 +1311,36 @@
       btn.onclick = () => document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" });
     });
 
-    // Admin
+    function evaluateReferralBonuses(memberId) {
+      const users = loadUsers();
+      const member = users.find(u => String(u.id) === String(memberId));
+      const refId = member?.referredBy;
+      if (!refId) return;
+
+      const refRecord = state.referrals.find(r => String(r.referredUserId) === String(memberId));
+      if (!refRecord) return;
+
+      refRecord.completedTasks = Number(refRecord.completedTasks || 0) + 1;
+      if (refRecord.completedTasks >= REFERRAL_TASK_GOAL && !refRecord.bonusPaid) {
+        refRecord.bonusPaid = true;
+        state.mainBal = Number((state.mainBal + REFERRAL_BONUS_AMOUNT).toFixed(2));
+        state.todayBal = Number((state.todayBal + REFERRAL_BONUS_AMOUNT).toFixed(2));
+        state.referralBonusClaimed = Number(state.referralBonusClaimed || 0) + 1;
+        state.orders.unshift({
+          id: Date.now() + Math.floor(Math.random() * 99),
+          memberId: refId,
+          kind: "bonus",
+          type: "Referral Bonus",
+          uid: `REF-${memberId}`,
+          password: "",
+          extra: `50 tasks completed by ${refRecord.referredName}`,
+          amount: REFERRAL_BONUS_AMOUNT,
+          status: "Completed",
+          date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" })
+        });
+      }
+    }
+
     function getOrderCategory(o) {
       const t = String(o.type || "").toLowerCase();
       if (o.kind === "withdraw" || t.includes("withdraw")) return "withdraw";
@@ -1135,9 +1351,44 @@
       if (t.includes("gmail")) return "gmail";
       return "other";
     }
+
+    function buildUserPresenceList() {
+      const now = Date.now();
+      if (Array.isArray(remoteUsersData)) {
+        return remoteUsersData.map(u => ({
+          id: u.id || "-",
+          name: u.name || "Member",
+          email: u.email || "",
+          role: u.role || "member",
+          lastSeen: Number(u.lastSeen || 0),
+          isOnline: (now - Number(u.lastSeen || 0)) <= ONLINE_WINDOW_MS,
+          timeText: u.lastSeen ? new Date(Number(u.lastSeen)).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"
+        }));
+      }
+      const logs = loadLoginLogs();
+      const map = new Map();
+      logs.forEach(entry => {
+        const key = entry.email || entry.id;
+        if (!map.has(key)) {
+          map.set(key, {
+            ...entry,
+            isOnline: entry.eventType !== "logout" && (now - Number(entry.lastSeen || 0)) <= ONLINE_WINDOW_MS
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
     function renderAdmin() {
       state = loadState();
-      document.getElementById("statTotal").textContent = state.orders.length;
+      const logs = loadLoginLogs();
+      const presenceList = buildUserPresenceList();
+      const onlineCount = presenceList.filter(u => u.isOnline).length;
+      const loginCount = logs.filter(l => l.eventType === "login").length;
+
+      document.getElementById("presenceSourceLabel").textContent = remoteUsersData ? "Worker Live" : "Local Mode";
+      document.getElementById("statOnline").textContent = onlineCount;
+      document.getElementById("statLogins").textContent = loginCount;
       document.getElementById("statPending").textContent = state.orders.filter(o => o.status === "Pending").length;
       document.getElementById("statVerify").textContent = state.verifyRequests.filter(r => r.status === "Pending").length;
 
@@ -1146,6 +1397,9 @@
         return `<button type="button" class="cat-btn ${selectedAdminCat === cat.key ? "active" : ""}" onclick="selectedAdminCat='${cat.key}';renderAdmin();"><span>${cat.label}</span><span class="cat-badge">${cnt} Pending</span></button>`;
       }).join("");
 
+      const refBox = document.getElementById("adminBulkReportBox");
+      refBox.innerHTML = `<strong>রেফার ট্র্যাকার:</strong> মোট রেফার ${state.referrals.length} জন • ৫০+ কাজ পূর্ণ বোনাস দেওয়া হয়েছে ${state.referralBonusClaimed || 0} বার (৳${(state.referralBonusClaimed || 0) * REFERRAL_BONUS_AMOUNT})`;
+
       const filtered = selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat);
       document.getElementById("adminSubmissionsList").innerHTML = filtered.map(o => `
         <div class="sub-card">
@@ -1153,6 +1407,15 @@
           <div class="mono">${o.uid} — ${o.extra}</div>
           ${o.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div>` : ""}
         </div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো সাবমিশন নেই।</p>`;
+
+      document.getElementById("adminUsersList").innerHTML = presenceList.map(u => `
+        <div class="sub-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div><strong>${u.name}</strong> <span style="color:var(--muted);font-size:11px;">(${u.role})</span></div>
+            <span class="${u.isOnline ? "user-pill-live" : "user-pill-off"}">${u.isOnline ? "● Online" : "Offline"}</span>
+          </div>
+          <div class="mono">${u.email || "-"} • ID: ${u.id} • Last: ${u.timeText}</div>
+        </div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো লগইন রেকর্ড নেই।</p>`;
 
       document.getElementById("adminVerifyList").innerHTML = state.verifyRequests.map(r => `
         <div class="sub-card">
@@ -1168,12 +1431,19 @@
       document.getElementById("payNumUpay").value = state.paymentNumbers.Upay;
       document.getElementById("payNumBinance").value = state.paymentNumbers.Binance;
     }
+
     function updateOrderStatus(id, st) {
       const o = state.orders.find(x => x.id === id);
       if (!o || o.status !== "Pending") return;
       o.status = st;
-      if (st === "Completed" && o.kind !== "withdraw") { state.mainBal += Number(o.amount); state.todayBal += Number(o.amount); }
-      if (st === "Rejected" && o.kind === "withdraw") { state.mainBal += Number(o.totalDeduction || o.amount); }
+      if (st === "Completed" && o.kind !== "withdraw") {
+        state.mainBal = Number((state.mainBal + Number(o.amount)).toFixed(2));
+        state.todayBal = Number((state.todayBal + Number(o.amount)).toFixed(2));
+        if (o.kind === "task") evaluateReferralBonuses(o.memberId);
+      }
+      if (st === "Rejected" && o.kind === "withdraw") {
+        state.mainBal = Number((state.mainBal + Number(o.totalDeduction || o.amount)).toFixed(2));
+      }
       saveState(); renderAdmin();
     }
     function updateVerifyStatus(id, st) {
@@ -1197,7 +1467,7 @@
       btn.onclick = () => {
         document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        ["adminSubs", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
+        ["adminSubs", "adminUsers", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
       };
     });
   </script>
