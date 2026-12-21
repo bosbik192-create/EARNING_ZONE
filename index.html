@@ -149,12 +149,17 @@
       font-size: 24px; font-weight: 800; color: #fff;
       position: relative; flex-shrink: 0;
       box-shadow: 0 0 18px rgba(14, 165, 233, 0.35);
+      overflow: visible;
+    }
+    .avatar img.avatar-img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
     }
     .crown {
       position: absolute; top: -10px; right: -4px;
       background: linear-gradient(135deg, #facc15, #f59e0b);
       color: #111; font-size: 10px;
       padding: 2px 6px; border-radius: 999px; font-weight: 800;
+      z-index: 2;
     }
     .profile-meta h2 { font-size: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .badge-online {
@@ -276,6 +281,58 @@
     .section-head button {
       background: none; border: none; color: var(--blue); font-size: 12px; cursor: pointer;
     }
+
+    /* Account Hub Section */
+    .acc-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .acc-stat-card {
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .acc-stat-card small { font-size: 11px; color: var(--muted); display: block; margin-bottom: 5px; }
+    .acc-stat-card strong { font-size: 16px; font-weight: 800; color: #fff; }
+    .acc-approved-box {
+      background: #081226;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .acc-approved-title { font-size: 12px; font-weight: 700; color: #bae6fd; margin-bottom: 9px; }
+    .acc-id-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .acc-id-card {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .acc-id-card span { font-size: 11px; color: var(--muted); display: block; }
+    .acc-id-card strong { font-size: 19px; color: #4ade80; display: block; margin-top: 3px; }
+    .acc-actions { display: flex; flex-direction: column; gap: 8px; }
+    .acc-action-btn {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .acc-action-btn:hover { border-color: var(--blue); }
+    .acc-action-btn span.arr { color: var(--muted); font-size: 16px; }
 
     /* Table */
     .table-wrap { overflow-x: auto; }
@@ -497,7 +554,7 @@
     /* Bottom Nav */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9, 17, 34, 0.96); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-around; align-items: center; padding: 8px 6px; z-index: 20; }
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-btn.active { font-weight: 700; }
+    .nav-btn.active { color: var(--blue); font-weight: 700; }
     .nav-donate { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 11px; font-weight: 800; transform: translateY(-14px); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4); cursor: pointer; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; place-items: center; padding: 16px; z-index: 50; }
@@ -565,6 +622,7 @@
         <div class="avatar">
           <span class="crown">VIP</span>
           <span id="memberAvatarLetter">E</span>
+          <img id="memberAvatarImg" class="avatar-img hidden" alt="Profile" />
         </div>
         <div class="profile-meta">
           <h2><span id="memberDisplayName">EARNING ZONE</span> <span class="badge-online">Online</span> <span class="badge-verified hidden" id="verifiedProfileBadge">✔ Verified</span></h2>
@@ -629,6 +687,49 @@
       <div class="grid" id="servicesGrid"></div>
     </section>
 
+    <section class="section" id="accountSection">
+      <div class="section-head">
+        <h3>Account Overview</h3>
+        <span style="font-size:11px;color:#7dd3fc;font-weight:700;">👤 Profile & Stats</span>
+      </div>
+
+      <div class="acc-stats-grid">
+        <div class="acc-stat-card">
+          <small>আজকের ইনকাম</small>
+          <strong id="accTodayIncome">৳0.00</strong>
+        </div>
+        <div class="acc-stat-card">
+          <small>আগামী দিনের ইনকাম</small>
+          <strong id="accTomorrowIncome">৳0.00</strong>
+        </div>
+        <div class="acc-stat-card">
+          <small>মোট উইথড্র</small>
+          <strong id="accTotalWithdraw">৳0.00</strong>
+        </div>
+      </div>
+
+      <div class="acc-approved-box">
+        <div class="acc-approved-title">যত গুলো আইডি অ্যাপ্রুভ হচ্ছে</div>
+        <div class="acc-id-grid">
+          <div class="acc-id-card"><span>ফেসবুক</span><strong id="accFbApproved">0</strong></div>
+          <div class="acc-id-card"><span>জিমেইল</span><strong id="accGmailApproved">0</strong></div>
+          <div class="acc-id-card"><span>ইনস্টাগ্রাম</span><strong id="accIgApproved">0</strong></div>
+        </div>
+      </div>
+
+      <div class="acc-actions">
+        <button type="button" class="acc-action-btn" onclick="openProfilePhotoModal()">
+          <span>🖼️ প্রোফাইল ছবি সেট করা</span><span class="arr">›</span>
+        </button>
+        <button type="button" class="acc-action-btn" onclick="openChangeNameModal()">
+          <span>✏️ নাম চেঞ্জ</span><span class="arr">›</span>
+        </button>
+        <button type="button" class="acc-action-btn" onclick="openChangePasswordModal()">
+          <span>🔑 পাসওয়ার্ড চেঞ্জ</span><span class="arr">›</span>
+        </button>
+      </div>
+    </section>
+
     <section class="section" id="leaderSection">
       <div class="section-head"><h3>Top Earners</h3><span style="font-size:11px;color:#fde047;font-weight:700;">👑 VIP Ranking</span></div>
       <div class="leader-list">
@@ -644,7 +745,7 @@
     <button class="nav-btn" data-target="servicesSection">👑<span>VIP</span></button>
     <button class="nav-donate" id="openDonate">Pay</button>
     <button class="nav-btn" data-target="servicesSection">📦<span>Product</span></button>
-    <button class="nav-btn" data-target="leaderSection">👤<span>Account</span></button>
+    <button class="nav-btn" data-target="accountSection">👤<span>Account</span></button>
   </nav>
 
   <!-- ================= ADMIN PANEL ================= -->
@@ -768,6 +869,7 @@
     let selectedAdminCat = "fb_cookies";
     let selectedVerifyMethod = "bKash";
     let verifyScreenshotDataUrl = "";
+    let pendingProfilePhotoDataUrl = "";
     let onlineUsersCache = [];
     let presenceTimer = null;
     let adminPollTimer = null;
@@ -779,7 +881,6 @@
       { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/FB_IG_Account_Sale" }
     ];
 
-    // এডমিন প্যানেলে যে রেট সেট হবে, সেটাই সরাসরি সার্ভিস গ্রিড ও মোডালে দেখাবে
     const DEFAULT_RATES = {
       "Facebook Job": 4.80,
       "Instagram Job": 4,
@@ -1092,12 +1193,18 @@
         saved.isVerified = Boolean(saved.isVerified);
         saved.lastBulkSummary = saved.lastBulkSummary || null;
         saved.enabledServices = saved.enabledServices || {};
+        saved.approvedCounts = saved.approvedCounts || { facebook: 0, gmail: 0, instagram: 0 };
+        saved.totalWithdrawn = Number(saved.totalWithdrawn || 0);
+        saved.profileAvatar = saved.profileAvatar || "";
         return saved;
       }
       return {
-        mainBal: 0, todayBal: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
+        mainBal: 0, todayBal: 0, totalWithdrawn: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
         isVerified: false, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS },
-        verifyRequests: [], rates: { ...DEFAULT_RATES, ...(overrideRates || {}) }, orders: [], memberReports: [], lastBulkSummary: null, enabledServices: {}
+        verifyRequests: [], rates: { ...DEFAULT_RATES, ...(overrideRates || {}) }, orders: [], memberReports: [],
+        lastBulkSummary: null, enabledServices: {},
+        approvedCounts: { facebook: 0, gmail: 0, instagram: 0 },
+        profileAvatar: ""
       };
     }
     function saveState() {
@@ -1136,8 +1243,9 @@
         showApp("admin");
         return;
       }
-      if (email === MEMBER_EMAIL && pass === MEMBER_PASS) {
-        const user = { name: "EARNING ZONE", email, id: "110258" };
+      const savedMemberPass = localStorage.getItem("ez_demo_member_pass") || MEMBER_PASS;
+      if (email === MEMBER_EMAIL && pass === savedMemberPass) {
+        const user = { name: localStorage.getItem("ez_demo_member_name") || "EARNING ZONE", email, id: "110258" };
         sessionStorage.setItem("ez_role", "member");
         sessionStorage.setItem("ez_user", JSON.stringify(user));
         showApp("member");
@@ -1286,6 +1394,94 @@
       if (!text) return showCheck("err", "❌ কপি করার মতো কিছু নেই।");
       navigator.clipboard?.writeText(text).catch(() => {});
       showCheck("ok", `✅ ${label}: ${text}`);
+    }
+
+    /* ================= ACCOUNT SETTINGS MODALS ================= */
+    function openProfilePhotoModal() {
+      pendingProfilePhotoDataUrl = state.profileAvatar || "";
+      openCustomModal(
+        "প্রোফাইল ছবি সেট করা",
+        "আপনার ডিভাইস থেকে একটি ছবি নির্বাচন করুন।",
+        `<div class="form-group">
+          <input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhotoPick(event)" />
+          <img id="profilePhotoPreview" class="ss-preview" src="${pendingProfilePhotoDataUrl}" style="${pendingProfilePhotoDataUrl ? "display:block;" : ""}" />
+        </div>`,
+        `<button type="button" class="btn-success" onclick="saveProfilePhoto()">সেভ করুন ✅</button>`
+      );
+    }
+    function handleProfilePhotoPick(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingProfilePhotoDataUrl = reader.result;
+        const img = document.getElementById("profilePhotoPreview");
+        if (img) { img.src = pendingProfilePhotoDataUrl; img.style.display = "block"; }
+      };
+      reader.readAsDataURL(file);
+    }
+    function saveProfilePhoto() {
+      if (!pendingProfilePhotoDataUrl) return showCheck("err", "❌ আগে একটি ছবি নির্বাচন করুন।");
+      state.profileAvatar = pendingProfilePhotoDataUrl;
+      saveState();
+      renderMember();
+      showCheck("ok", "✅ প্রোফাইল ছবি আপডেট হয়েছে!");
+      setTimeout(closeModal, 900);
+    }
+
+    function openChangeNameModal() {
+      const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE"}');
+      openCustomModal(
+        "নাম চেঞ্জ",
+        "আপনার নতুন প্রোফাইল নাম লিখুন।",
+        `<div class="form-group"><label>নতুন নাম</label><input type="text" id="newProfileNameInput" value="${user.name || ""}" placeholder="নতুন নাম লিখুন" /></div>`,
+        `<button type="button" class="btn-success" onclick="saveChangedName()">সেভ করুন ✅</button>`
+      );
+    }
+    function saveChangedName() {
+      const newName = document.getElementById("newProfileNameInput").value.trim();
+      if (!newName) return showCheck("err", "❌ সঠিক নাম লিখুন।");
+      const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      user.name = newName;
+      sessionStorage.setItem("ez_user", JSON.stringify(user));
+      if (user.email === MEMBER_EMAIL) localStorage.setItem("ez_demo_member_name", newName);
+      const users = loadUsers();
+      const idx = users.findIndex(u => u.email === user.email);
+      if (idx !== -1) { users[idx].name = newName; saveUsers(users); }
+      renderMember();
+      sendPresencePing(true);
+      showCheck("ok", "✅ নাম পরিবর্তন হয়েছে!");
+      setTimeout(closeModal, 900);
+    }
+
+    function openChangePasswordModal() {
+      openCustomModal(
+        "পাসওয়ার্ড চেঞ্জ",
+        "বর্তমান পাসওয়ার্ড যাচাই করে নতুন পাসওয়ার্ড সেট করুন।",
+        `<div class="form-group"><label>বর্তমান পাসওয়ার্ড</label><input type="password" id="oldProfilePassInput" placeholder="বর্তমান পাসওয়ার্ড" /></div>
+        <div class="form-group"><label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input type="password" id="newProfilePassInput" placeholder="নতুন পাসওয়ার্ড" /></div>`,
+        `<button type="button" class="btn-success" onclick="saveChangedPassword()">আপডেট করুন ✅</button>`
+      );
+    }
+    function saveChangedPassword() {
+      const oldPass = document.getElementById("oldProfilePassInput").value;
+      const newPass = document.getElementById("newProfilePassInput").value;
+      if (!oldPass || newPass.length < 6) return showCheck("err", "❌ বর্তমান ও অন্তত ৬ অক্ষরের নতুন পাসওয়ার্ড দিন।");
+
+      const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      if (user.email === MEMBER_EMAIL) {
+        const currentDemoPass = localStorage.getItem("ez_demo_member_pass") || MEMBER_PASS;
+        if (oldPass !== currentDemoPass) return showCheck("err", "❌ বর্তমান পাসওয়ার্ড ভুল!");
+        localStorage.setItem("ez_demo_member_pass", newPass);
+      } else {
+        const users = loadUsers();
+        const idx = users.findIndex(u => u.email === user.email);
+        if (idx === -1 || users[idx].password !== oldPass) return showCheck("err", "❌ বর্তমান পাসওয়ার্ড ভুল!");
+        users[idx].password = newPass;
+        saveUsers(users);
+      }
+      showCheck("ok", "✅ পাসওয়ার্ড পরিবর্তন হয়েছে!");
+      setTimeout(closeModal, 900);
     }
 
     function openVerifyModal() {
@@ -1818,12 +2014,36 @@
     setInterval(updateBangladeshClock, 1000);
     setInterval(() => { stepTickerRows(); if (!memberApp.classList.contains("hidden")) renderOrdersTable(); }, 2000);
 
+    function renderAccountSection() {
+      const pendingTasks = state.orders.filter(o => o.kind !== "withdraw" && o.status === "Pending");
+      const projectedNextDay = pendingTasks.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+      const approved = state.approvedCounts || { facebook: 0, gmail: 0, instagram: 0 };
+
+      document.getElementById("accTodayIncome").textContent = `৳${Number(state.todayBal || 0).toFixed(2)}`;
+      document.getElementById("accTomorrowIncome").textContent = `৳${projectedNextDay.toFixed(2)}`;
+      document.getElementById("accTotalWithdraw").textContent = `৳${Number(state.totalWithdrawn || 0).toFixed(2)}`;
+      document.getElementById("accFbApproved").textContent = String(approved.facebook || 0);
+      document.getElementById("accGmailApproved").textContent = String(approved.gmail || 0);
+      document.getElementById("accIgApproved").textContent = String(approved.instagram || 0);
+    }
+
     function renderMember() {
       state = loadState();
       const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE","id":"110258"}');
       document.getElementById("memberDisplayName").textContent = user.name || "EARNING ZONE";
-      document.getElementById("memberAvatarLetter").textContent = (user.name || "E").charAt(0).toUpperCase();
       document.getElementById("memberDisplayId").textContent = `ID: ${user.id || "110258"}`;
+
+      const avatarImg = document.getElementById("memberAvatarImg");
+      const avatarLetter = document.getElementById("memberAvatarLetter");
+      if (state.profileAvatar) {
+        avatarImg.src = state.profileAvatar;
+        avatarImg.classList.remove("hidden");
+        avatarLetter.classList.add("hidden");
+      } else {
+        avatarImg.classList.add("hidden");
+        avatarLetter.classList.remove("hidden");
+        avatarLetter.textContent = (user.name || "E").charAt(0).toUpperCase();
+      }
 
       document.getElementById("mainBalance").textContent = `৳${state.mainBal}`;
       document.getElementById("todayBalance").textContent = `৳${state.todayBal.toFixed(2)}`;
@@ -1846,6 +2066,8 @@
       }
 
       renderOrdersTable();
+      renderAccountSection();
+
       const gridEl = document.getElementById("servicesGrid");
       gridEl.innerHTML = "";
       SERVICES.forEach(([icon, name]) => {
@@ -1873,7 +2095,11 @@
     document.getElementById("openActivate").onclick = openVerifyModal;
     document.getElementById("openDonate").onclick = openWithdrawModal;
     document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.onclick = () => document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" });
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" });
+      };
     });
 
     function getOrderCategory(o) {
@@ -2036,8 +2262,23 @@
       const o = state.orders[idx];
       if (o.status !== "Pending") return;
       o.status = st;
-      if (st === "Completed" && o.kind !== "withdraw") { state.mainBal += Number(o.amount); state.todayBal += Number(o.amount); }
-      if (st === "Rejected" && o.kind === "withdraw") { state.mainBal += Number(o.totalDeduction || o.amount); }
+
+      if (!state.approvedCounts) state.approvedCounts = { facebook: 0, gmail: 0, instagram: 0 };
+      if (st === "Completed" && o.kind !== "withdraw") {
+        state.mainBal += Number(o.amount);
+        state.todayBal += Number(o.amount);
+        const cat = getOrderCategory(o);
+        if (cat === "fb_cookies" || cat === "fb_2fa") state.approvedCounts.facebook += 1;
+        else if (cat === "gmail") state.approvedCounts.gmail += 1;
+        else if (cat === "ig_cookies" || cat === "ig_2fa") state.approvedCounts.instagram += 1;
+      }
+      if (st === "Completed" && o.kind === "withdraw") {
+        state.totalWithdrawn = Number((Number(state.totalWithdrawn || 0) + Number(o.amount || 0)).toFixed(2));
+      }
+      if (st === "Rejected" && o.kind === "withdraw") {
+        state.mainBal += Number(o.totalDeduction || o.amount);
+      }
+
       state.orders.splice(idx, 1);
       if (shouldSave) { saveState(); renderAdmin(false); }
       ezWorkerApi("/api/orders/decide", "POST", { id, status: st });
