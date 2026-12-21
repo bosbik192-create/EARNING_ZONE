@@ -911,16 +911,10 @@
       return out;
     }
 
-    async function ezWorkerApi(path, method = "GET", body = null) {
-      try {
-        const opts = { method, headers: { "Content-Type": "application/json" } };
-        if (body !== null) opts.body = JSON.stringify(body);
-        const res = await fetch(`${WORKER_API_URL}${path}`, opts);
-        if (!res.ok) return null;
-        return await res.json().catch(() => null);
-      } catch (_) {
-        return null;
-      }
+    const DEMO_USED_KEYS = new Set();
+
+    async function ezWorkerApi() {
+      return null;
     }
 
     function normalizeLastSeenMs(val, fallbackNow) {
@@ -1108,14 +1102,20 @@
       const isIg = Math.random() >= 0.5;
       let uid = "";
       let guard = 0;
-      while (guard < 200) {
+      while (guard < 250) {
         guard++;
         uid = isIg
           ? `@${IG_HANDLES_BASE[Math.floor(Math.random() * IG_HANDLES_BASE.length)]}${Math.floor(100 + Math.random() * 9899)}`
           : `615${Math.floor(100000000 + Math.random() * 899999999)}`;
         const key = normalizeAccountKey(uid);
-        if (!seenTickerIds.has(key) && !state.orders.some(o => normalizeAccountKey(o.uid) === key)) {
+        if (
+          key &&
+          !DEMO_USED_KEYS.has(key) &&
+          !seenTickerIds.has(key) &&
+          !state.orders.some(o => normalizeAccountKey(o.uid) === key)
+        ) {
           seenTickerIds.add(key);
+          DEMO_USED_KEYS.add(key);
           break;
         }
       }
