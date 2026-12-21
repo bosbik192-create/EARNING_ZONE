@@ -29,172 +29,373 @@
     .hidden { display: none !important; }
 
     /* Login & Create Account Screen */
-    .login-screen { min-height: 100vh; display: grid; place-items: center; padding: 18px; }
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
     .login-box {
-      width: 100%; max-width: 410px; background: var(--card);
-      border: 1px solid var(--border); border-radius: 22px;
-      padding: 26px 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
     }
     .login-logo {
       width: 68px; height: 68px; border-radius: 50%;
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      display: grid; place-items: center; font-size: 30px; font-weight: 800; color: #fff;
-      margin: 0 auto 12px; box-shadow: 0 0 24px rgba(14, 165, 233, 0.45);
+      display: grid; place-items: center;
+      font-size: 30px; font-weight: 800; color: #fff;
+      margin: 0 auto 12px;
+      box-shadow: 0 0 24px rgba(14, 165, 233, 0.45);
     }
-    .login-box h2 { text-align: center; font-size: 21px; margin-bottom: 4px; }
+    .login-box h2 { text-align: center; font-size: 21px; margin-bottom: 4px; letter-spacing: 0.5px; }
     .login-box p.sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
     .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: #071124; padding: 5px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #071124;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
     }
     .auth-tab {
-      background: transparent; color: var(--muted); border: none;
-      border-radius: 9px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .auth-tab.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .auth-tab.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+    }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; color: var(--text); margin-bottom: 5px; font-weight: 600; }
     .form-group input, .form-group textarea, .form-group select {
-      width: 100%; background: #071124; border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 13px; outline: none;
+      width: 100%;
+      background: #071124;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .form-group input[readonly] {
+      background: #050c1a;
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.35);
+      font-weight: 700;
     }
     .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--blue); }
     .form-group textarea { min-height: 80px; resize: vertical; font-family: monospace; font-size: 12px; }
     .btn-primary {
-      width: 100%; background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff; border: none; border-radius: 12px; padding: 11px 16px;
-      font-weight: 700; font-size: 14px; cursor: pointer;
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff; border: none; border-radius: 12px;
+      padding: 11px 16px; font-weight: 700; font-size: 14px;
+      cursor: pointer;
     }
     .btn-success {
-      background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: none;
-      border-radius: 10px; padding: 9px 12px; font-weight: 700; font-size: 12px;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 9px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
     .btn-danger {
-      background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; border: none;
-      border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
     .error-msg { color: #f87171; font-size: 12px; margin-top: 8px; text-align: center; }
     .ok-msg { color: #4ade80; font-size: 12px; margin-top: 8px; text-align: center; }
 
     /* App Layout */
-    .app { max-width: 520px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
     /* Profile Card */
     .profile-card {
-      background: linear-gradient(135deg, #142c5a, #0a1428); border: 1px solid var(--border);
-      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.14); border-radius: 18px;
-      padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(135deg, #142c5a, #0a1428);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.14);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
     .profile-left { display: flex; align-items: center; gap: 14px; }
     .avatar {
       width: 56px; height: 56px; border-radius: 50%;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1); display: grid; place-items: center;
-      font-size: 24px; font-weight: 800; color: #fff; position: relative; flex-shrink: 0;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid; place-items: center;
+      font-size: 24px; font-weight: 800; color: #fff;
+      position: relative; flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.35);
     }
     .crown {
       position: absolute; top: -10px; right: -4px;
-      background: linear-gradient(135deg, #facc15, #f59e0b); color: #111;
-      font-size: 10px; padding: 2px 6px; border-radius: 999px; font-weight: 800;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #111; font-size: 10px;
+      padding: 2px 6px; border-radius: 999px; font-weight: 800;
     }
     .profile-meta h2 { font-size: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .badge-online { font-size: 10px; background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); padding: 2px 7px; border-radius: 999px; }
-    .badge-verified { font-size: 10px; background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .badge-online {
+      font-size: 10px; background: rgba(22, 163, 74, 0.2);
+      color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .badge-verified {
+      font-size: 10px; background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 2px 7px; border-radius: 999px; font-weight: 700;
+    }
     .profile-meta p { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .profile-meta a { color: #7dd3fc; text-decoration: none; }
-    .btn-logout { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
 
     /* Activation Banner */
     .activation {
-      background: linear-gradient(135deg, #132240, #0d182e); border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 16px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(135deg, #132240, #0d182e);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.1);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .activation.verified { border-color: rgba(34, 197, 94, 0.5); background: linear-gradient(135deg, rgba(20, 83, 45, 0.45), rgba(13, 24, 46, 0.95)); }
+    .activation.verified {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.45), rgba(13, 24, 46, 0.95));
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.14);
+    }
     .activation strong { display: block; font-size: 14px; }
     .activation span { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
-    .btn-active { background: linear-gradient(135deg, #facc15, #f59e0b); color: #0b1120; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    .verified-pill { background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(74, 222, 128, 0.45); color: #4ade80; padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .btn-active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0b1120; border: none; border-radius: 12px;
+      padding: 10px 14px; font-weight: 800; font-size: 13px;
+      cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .verified-pill {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #4ade80;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
 
-    /* Wallets */
+    /* Premium Digital Wallets */
     .wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .wallet { border-radius: 18px; padding: 16px 14px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); }
-    .wallet.main { background: linear-gradient(135deg, #065f46 0%, #064e3b 60%, #022c22 100%); }
-    .wallet.today { background: linear-gradient(135deg, #9a3412 0%, #7c2d12 60%, #431407 100%); }
+    .wallet {
+      border-radius: 18px;
+      padding: 16px 14px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+    }
+    .wallet::after {
+      content: "";
+      position: absolute;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      right: -25px; top: -25px;
+      background: rgba(255,255,255,0.08);
+    }
+    .wallet.main {
+      background: linear-gradient(135deg, #065f46 0%, #064e3b 60%, #022c22 100%);
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
+    }
+    .wallet.today {
+      background: linear-gradient(135deg, #9a3412 0%, #7c2d12 60%, #431407 100%);
+      border-color: rgba(251, 146, 60, 0.45);
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.18);
+    }
     .wallet-top { display: flex; justify-content: space-between; align-items: center; }
-    .wallet-label { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: 0.9; }
-    .wallet-icon { width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,0.14); display: grid; place-items: center; font-size: 14px; }
-    .wallet .amount { font-size: 26px; font-weight: 800; margin-top: 8px; }
+    .wallet-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; }
+    .wallet-icon {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: rgba(255,255,255,0.14);
+      display: grid; place-items: center; font-size: 14px;
+    }
+    .wallet .amount { font-size: 26px; font-weight: 800; margin-top: 8px; letter-spacing: 0.3px; }
     .wallet-sub { font-size: 10px; opacity: 0.78; margin-top: 4px; display: block; }
 
     /* Slider */
-    .slider { background: linear-gradient(120deg, #1d4ed8, #7e22ce); border-radius: 18px; padding: 18px; }
+    .slider {
+      background: linear-gradient(120deg, #1d4ed8, #7e22ce);
+      border-radius: 18px; padding: 18px; position: relative;
+      box-shadow: 0 8px 24px rgba(126, 34, 206, 0.25);
+    }
     .slider h3 { font-size: 16px; margin-bottom: 4px; }
     .slider p { font-size: 13px; opacity: 0.92; }
     .dots { display: flex; gap: 6px; margin-top: 12px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }
     .dot.active { width: 22px; border-radius: 999px; background: #fff; }
 
-    /* Sections & Tables */
-    .section { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 14px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    /* Card Section */
+    .section {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 14px;
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
     .section-head h3 { font-size: 15px; }
-    .section-head button { background: none; border: none; color: var(--blue); font-size: 12px; cursor: pointer; }
+    .section-head button {
+      background: none; border: none; color: var(--blue); font-size: 12px; cursor: pointer;
+    }
+
+    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); white-space: nowrap; }
     th { color: var(--muted); font-weight: 600; }
     .type-cell { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-    .net-badge { width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; }
+    .net-badge {
+      width: 18px; height: 18px; border-radius: 5px;
+      display: inline-grid; place-items: center;
+      font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
     .net-fb { background: linear-gradient(135deg, #1877f2, #0b4da1); }
     .net-ig { background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); }
-    .pill-done { background: rgba(34, 197, 94, 0.18); color: #4ade80; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
-    .pill-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
-    .pill-reject { background: rgba(239, 68, 68, 0.18); color: #f87171; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .pill-done {
+      background: rgba(34, 197, 94, 0.18); color: #4ade80;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .pill-pending {
+      background: rgba(245, 158, 11, 0.18); color: #fbbf24;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .pill-reject {
+      background: rgba(239, 68, 68, 0.18); color: #f87171;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
 
-    /* BD Clock */
-    .bd-clock-card { background: linear-gradient(145deg, #0b1c3a, #102a56 55%, #091429); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px; padding: 20px 16px; text-align: center; }
-    .bd-clock-day { display: inline-flex; font-size: 13px; font-weight: 800; color: #fde047; background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.35); padding: 4px 14px; border-radius: 999px; margin-bottom: 12px; }
-    .bd-clock-time { font-family: ui-monospace, monospace; font-size: clamp(36px, 9vw, 52px); font-weight: 900; line-height: 1.08; color: #f8fafc; }
-    .bd-clock-ampm { font-size: 16px; font-weight: 800; color: #38bdf8; margin-left: 6px; }
+    /* Bangladesh Live Clock */
+    .bd-clock-card {
+      background: linear-gradient(145deg, #0b1c3a, #102a56 55%, #091429);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(2, 8, 23, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.08);
+    }
+    .bd-clock-day {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .bd-clock-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(36px, 9vw, 52px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 1.5px;
+      color: #f8fafc;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+    }
+    .bd-clock-ampm {
+      font-size: 16px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
     .bd-clock-date { margin-top: 10px; font-size: 15px; font-weight: 700; color: #bae6fd; }
     .bd-clock-zone { margin-top: 6px; font-size: 11px; color: var(--muted); }
 
     /* Services Grid */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (min-width: 480px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-    .tile { background: linear-gradient(145deg, #16284d, #0f1c38); border: 1px solid rgba(56, 189, 248, 0.16); border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; position: relative; }
-    .tile.locked::after { content: "🔒"; position: absolute; top: 5px; right: 6px; font-size: 10px; }
+    .tile {
+      background: linear-gradient(145deg, #16284d, #0f1c38);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 14px; padding: 12px 8px; text-align: center;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+      position: relative; overflow: hidden;
+    }
+    .tile:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .tile:active { transform: scale(0.96); }
+    .tile.locked::after { content: "🔒"; position: absolute; top: 5px; right: 6px; font-size: 10px; opacity: 0.85; }
     .tile .icon { font-size: 22px; margin-bottom: 6px; height: 30px; display: flex; align-items: center; justify-content: center; }
-    .tile .icon svg { width: 28px; height: 28px; }
+    .tile .icon svg { width: 28px; height: 28px; display: block; }
     .tile span { font-size: 11px; font-weight: 600; display: block; }
     .tile small { font-size: 10px; color: #4ade80; display: block; margin-top: 3px; }
 
-    /* Payment & Modals */
-    .pay-info-box { background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.14)); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: center; }
-    .pay-fee-tag { display: inline-block; background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
-    .pay-num { font-family: monospace; font-size: 18px; font-weight: 800; color: #fde047; margin: 6px 0; }
+    /* Payment Number Box & Logos */
+    .pay-info-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: center;
+    }
+    .pay-fee-tag {
+      display: inline-block; background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047;
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .pay-num { font-family: monospace; font-size: 18px; font-weight: 800; color: #fde047; margin: 6px 0; letter-spacing: 0.8px; word-break: break-all; }
     .ss-preview { width: 100%; max-height: 150px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); margin-top: 8px; display: none; background: #040914; }
-    .pay-logo { width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center; font-size: 10px; font-weight: 900; color: #fff; }
+    .pay-logo { width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center; font-size: 10px; font-weight: 900; color: #fff; flex-shrink: 0; }
     .pay-logo.bkash { background: linear-gradient(135deg, #e2136e, #9d0b4b); }
     .pay-logo.nagad { background: linear-gradient(135deg, #f97316, #dc2626); }
     .pay-logo.upay { background: linear-gradient(135deg, #facc15, #2563eb); color: #0b1120; }
     .pay-logo.binance { background: rgba(240, 185, 11, 0.16); border: 1px solid rgba(240, 185, 11, 0.5); }
+
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .choice-btn { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 16px 10px; text-align: center; cursor: pointer; font-weight: 700; font-size: 13px; }
     .choice-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
+    .inline-row { display: flex; gap: 8px; align-items: center; }
     .coming-soon-box { background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.14)); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 14px; padding: 18px 14px; text-align: center; font-size: 15px; font-weight: 800; color: #fde047; }
     .task-channel-card { background: #081226; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .task-channel-msg { font-size: 13px; font-weight: 700; }
-    .task-channel-url { font-size: 11px; color: var(--muted); word-break: break-all; }
+    .task-channel-msg { font-size: 13px; font-weight: 700; color: var(--text); }
+    .task-channel-url { font-size: 11px; color: var(--muted); margin-top: 2px; word-break: break-all; }
     .ref-card { background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18)); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .ref-card .ref-heading { font-size: 16px; font-weight: 800; color: #fde047; margin-bottom: 6px; }
     .ref-link-box { background: #050c1a; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px; color: #7dd3fc; word-break: break-all; margin: 8px 0; }
-    .ref-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .ref-stat { background: #071226; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px; text-align: center; }
-    .ref-stat small { display: block; font-size: 10px; color: var(--muted); }
-    .ref-stat strong { display: block; font-size: 15px; color: #4ade80; margin-top: 2px; }
-    .ref-user-row { background: #061022; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .otp-box { background: #041024; border: 1px dashed rgba(56, 189, 248, 0.55); border-radius: 12px; padding: 10px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .otp-code { font-family: monospace; font-size: 18px; font-weight: 800; color: #4ade80; letter-spacing: 2px; }
+
     .withdraw-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.14)); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #fde047; font-weight: 700; text-align: center; }
     .method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .method-grid.three { grid-template-columns: repeat(3, 1fr); }
@@ -205,10 +406,10 @@
     .summary-row strong { color: var(--text); }
 
     /* Admin */
-    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 9px 6px; text-align: center; }
-    .stat-box small { font-size: 10px; color: var(--muted); display: block; }
-    .stat-box strong { font-size: 16px; color: var(--blue); }
+    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-box small { font-size: 11px; color: var(--muted); display: block; }
+    .stat-box strong { font-size: 18px; color: var(--blue); }
     .sub-card { background: #09142b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 12px; }
     .sub-card .mono { background: #040a16; padding: 6px 8px; border-radius: 8px; font-family: monospace; font-size: 11px; word-break: break-all; margin: 6px 0; color: #bae6fd; max-height: 75px; overflow-y: auto; }
     .sub-card img.verify-ss { width: 100%; max-height: 200px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(56,189,248,0.3); margin-top: 8px; background: #040a16; }
@@ -219,36 +420,37 @@
     .pending-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     .cat-btn { background: var(--card-2); border: 1px solid rgba(255,255,255,0.12); color: var(--text); border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 6px; text-align: left; }
     .cat-btn.active { border-color: var(--blue); background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
-    .cat-badge { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; }
-    .sheet-bar { background: #071226; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .cat-badge { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; flex-shrink: 0; }
+    .sheet-bar { background: #071226; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sheet-bar span { font-size: 12px; color: var(--muted); }
     .bulk-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .btn-sheet { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .report-log-box { background: #050c1a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
+    .report-item { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; gap: 8px; }
+    .report-item:last-child { border-bottom: none; }
     .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px; }
     .rate-row input { width: 90px; background: #081226; border: 1px solid rgba(255,255,255,0.15); color: var(--text); border-radius: 8px; padding: 6px 8px; text-align: right; }
-    .user-pill-live { font-size: 10px; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.45); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
-    .user-pill-off { font-size: 10px; background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
 
     /* Leaderboard */
     .leader-list { display: flex; flex-direction: column; gap: 10px; }
     .leader-card { background: linear-gradient(135deg, rgba(20, 36, 68, 0.95), rgba(11, 21, 41, 0.95)); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 14px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .leader-card.rank-1 { border-color: rgba(250, 204, 21, 0.65); }
+    .leader-card.rank-1 { border-color: rgba(250, 204, 21, 0.65); box-shadow: 0 0 18px rgba(250, 204, 21, 0.14); }
     .leader-card.rank-2 { border-color: rgba(148, 163, 184, 0.55); }
     .leader-card.rank-3 { border-color: rgba(249, 115, 22, 0.5); }
     .leader-left { display: flex; align-items: center; gap: 12px; }
-    .leader-rank-pill { font-size: 12px; font-weight: 800; width: 32px; text-align: center; color: #fde047; }
-    .leader-avatar-wrap { position: relative; }
+    .leader-rank-pill { font-size: 12px; font-weight: 800; width: 32px; text-align: center; color: #fde047; flex-shrink: 0; }
+    .leader-avatar-wrap { position: relative; flex-shrink: 0; }
     .leader-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: 800; color: #fff; border: 2px solid rgba(255,255,255,0.2); }
-    .leader-vip-badge { position: absolute; top: -7px; right: -6px; background: linear-gradient(135deg, #facc15, #f59e0b); color: #0b1120; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
-    .leader-info strong { display: block; font-size: 13px; }
+    .leader-vip-badge { position: absolute; top: -7px; right: -6px; background: linear-gradient(135deg, #facc15, #f59e0b); color: #0b1120; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; border: 1px solid #0b1120; }
+    .leader-info strong { display: block; font-size: 13px; color: var(--text); }
     .leader-info small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
     .leader-amt { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(74, 222, 128, 0.35); color: #4ade80; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 10px; white-space: nowrap; }
 
     /* Bottom Nav */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9, 17, 34, 0.96); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-around; align-items: center; padding: 8px 6px; z-index: 20; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9, 17, 34, 0.96); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-around; align-items: center; padding: 8px 6px; z-index: 20; }
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-btn.active { font-weight: 700; color: var(--blue); }
-    .nav-donate { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 11px; font-weight: 800; transform: translateY(-14px); cursor: pointer; }
+    .nav-btn.active { font-weight: 700; }
+    .nav-donate { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 11px; font-weight: 800; transform: translateY(-14px); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4); cursor: pointer; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; place-items: center; padding: 16px; z-index: 50; }
     .modal-backdrop.show { display: grid; }
@@ -263,36 +465,61 @@
   </style>
 </head>
 <body>
+  <!-- ================= LOGIN & CREATE ACCOUNT SCREEN ================= -->
   <div class="login-screen" id="loginScreen">
     <div class="login-box">
       <div class="login-logo">E</div>
       <h2>EARNING ZONE</h2>
       <p class="sub" id="authSubtitle">লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন</p>
+
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
         <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
       </div>
+
+      <!-- Login Form -->
       <div id="loginForm">
-        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="Enter email" /></div>
-        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password" /></div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="Enter email" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Enter password" />
+        </div>
         <button class="btn-primary" id="loginBtn">লগইন করুন</button>
       </div>
+
+      <!-- Create Account Form -->
       <div id="signupForm" class="hidden">
-        <div class="form-group"><label>Full Name</label><input type="text" id="signupName" placeholder="আপনার পূর্ণ নাম" /></div>
-        <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="example@gmail.com" /></div>
-        <div class="form-group"><label>Password</label><input type="password" id="signupPass" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" /></div>
-        <div class="form-group"><label>Referral ID (ঐচ্ছিক)</label><input type="text" id="signupRefId" placeholder="যেমন: 110258" /></div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="আপনার পূর্ণ নাম" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="example@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPass" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" />
+        </div>
         <button class="btn-success" style="width:100%;padding:11px 16px;font-size:14px;" id="signupBtn">নতুন অ্যাকাউন্ট তৈরি করুন</button>
       </div>
+
       <div class="error-msg" id="loginError"></div>
       <div class="ok-msg" id="authSuccess"></div>
     </div>
   </div>
 
+  <!-- ================= MEMBER APP ================= -->
   <div class="app hidden" id="memberApp">
     <section class="profile-card">
       <div class="profile-left">
-        <div class="avatar"><span class="crown">VIP</span><span id="memberAvatarLetter">E</span></div>
+        <div class="avatar">
+          <span class="crown">VIP</span>
+          <span id="memberAvatarLetter">E</span>
+        </div>
         <div class="profile-meta">
           <h2><span id="memberDisplayName">EARNING ZONE</span> <span class="badge-online">Online</span> <span class="badge-verified hidden" id="verifiedProfileBadge">✔ Verified</span></h2>
           <p><span id="memberDisplayId">ID: 110258</span> • <a href="https://earningzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker Live</a></p>
@@ -311,8 +538,16 @@
     </section>
 
     <section class="wallets">
-      <div class="wallet main"><div class="wallet-top"><span class="wallet-label">Main Wallet</span><span class="wallet-icon">💳</span></div><div class="amount" id="mainBalance">৳0</div><span class="wallet-sub">Available for withdraw</span></div>
-      <div class="wallet today"><div class="wallet-top"><span class="wallet-label">Today's Earning</span><span class="wallet-icon">⚡</span></div><div class="amount" id="todayBalance">৳0.00</div><span class="wallet-sub">Live task revenue</span></div>
+      <div class="wallet main">
+        <div class="wallet-top"><span class="wallet-label">Main Wallet</span><span class="wallet-icon">💳</span></div>
+        <div class="amount" id="mainBalance">৳0</div>
+        <span class="wallet-sub">Available for withdraw</span>
+      </div>
+      <div class="wallet today">
+        <div class="wallet-top"><span class="wallet-label">Today's Earning</span><span class="wallet-icon">⚡</span></div>
+        <div class="amount" id="todayBalance">৳0.00</div>
+        <span class="wallet-sub">Live task revenue</span>
+      </div>
     </section>
 
     <section class="slider">
@@ -341,7 +576,10 @@
     </section>
 
     <section class="section" id="servicesSection">
-      <div class="section-head"><h3>Our Services</h3><span id="serviceLockStatus" style="font-size:11px;color:#fbbf24;font-weight:700;">🔒 ভেরিফাই প্রয়োজন</span></div>
+      <div class="section-head">
+        <h3>Our Services</h3>
+        <span id="serviceLockStatus" style="font-size:11px;color:#fbbf24;font-weight:700;">🔒 ভেরিফাই প্রয়োজন</span>
+      </div>
       <div class="grid" id="servicesGrid"></div>
     </section>
 
@@ -363,28 +601,27 @@
     <button class="nav-btn" data-target="leaderSection">👤<span>Account</span></button>
   </nav>
 
+  <!-- ================= ADMIN PANEL ================= -->
   <div class="app hidden" id="adminApp">
     <section class="profile-card">
       <div class="profile-left">
         <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div>
         <div class="profile-meta">
           <h2>ADMIN PANEL <span class="badge-online">Live</span></h2>
-          <p>admin@gmail.com • <span id="presenceSourceLabel">Local Mode</span></p>
+          <p>admin@gmail.com • <a href="https://earningzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker URL</a></p>
         </div>
       </div>
       <button class="btn-logout" onclick="logout()">Logout</button>
     </section>
 
     <div class="admin-stats">
-      <div class="stat-box"><small>Online</small><strong id="statOnline" style="color:#4ade80;">0</strong></div>
-      <div class="stat-box"><small>Logins</small><strong id="statLogins" style="color:#fde047;">0</strong></div>
+      <div class="stat-box"><small>Total Orders</small><strong id="statTotal">0</strong></div>
       <div class="stat-box"><small>Pending</small><strong id="statPending" style="color:#fbbf24;">0</strong></div>
       <div class="stat-box"><small>Verify Req</small><strong id="statVerify" style="color:#38bdf8;">0</strong></div>
     </div>
 
     <div class="admin-tabs">
       <button class="admin-tab active" data-admintab="adminSubs">📥 Submissions</button>
-      <button class="admin-tab" data-admintab="adminUsers">👥 Users & Logins</button>
       <button class="admin-tab" data-admintab="adminVerify">🔐 Account Verify</button>
       <button class="admin-tab" data-admintab="adminRates">⚙️ Service Rates</button>
       <button class="admin-tab" data-admintab="adminNotice">📢 Notice & Settings</button>
@@ -400,12 +637,6 @@
       </div>
       <div class="report-log-box" id="adminBulkReportBox"></div>
       <div id="adminSubmissionsList"></div>
-    </section>
-
-    <section class="section hidden" id="adminUsers">
-      <div class="section-head"><h3>লগইন ও অনলাইন ইউজার</h3><button onclick="syncUsersFromWorker(true)">↻ Sync</button></div>
-      <div class="report-log-box" id="usersSyncNote">সার্ভার (Worker) থেকে লাইভ লিস্ট পাওয়া গেলে ক্রস-ডিভাইস অনলাইন দেখাবে; না পেলে এই ব্রাউজারের লগ দেখাবে।</div>
-      <div id="adminUsersList"></div>
     </section>
 
     <section class="section hidden" id="adminVerify">
@@ -438,6 +669,7 @@
     </section>
   </div>
 
+  <!-- ================= MODAL ================= -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" id="modalBox">
       <h3 id="modalTitle">Modal</h3>
@@ -455,13 +687,14 @@
     const MEMBER_EMAIL = "earnlngzone@gmail.com";
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
-    const STATE_KEY = "ez_state_v19";
+    const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
+    const STATE_KEY = "ez_state_v18";
     const USERS_KEY = "ez_users_v1";
-    const LOGIN_LOGS_KEY = "ez_login_logs_v1";
 
-    const WITHDRAW_MIN = 100, WITHDRAW_MAX = 50000, WITHDRAW_FEE = 5;
-    const VERIFY_FEE = 30, REFERRAL_BONUS_AMOUNT = 50, REFERRAL_TASK_GOAL = 50;
-    const ONLINE_WINDOW_MS = 5 * 60 * 1000;
+    const WITHDRAW_MIN = 100;
+    const WITHDRAW_MAX = 50000;
+    const WITHDRAW_FEE = 5;
+    const VERIFY_FEE = 30;
 
     const DEFAULT_PAYMENT_NUMBERS = { bKash: "01337026799", Nagad: "01337026799", Upay: "01337026799", Binance: "941520834" };
     const ADMIN_CATEGORIES = [
@@ -476,7 +709,6 @@
     let selectedAdminCat = "fb_cookies";
     let selectedVerifyMethod = "bKash";
     let verifyScreenshotDataUrl = "";
-    let remoteUsersData = null;
 
     const COMING_SOON_SERVICES = ["Lottery", "Ads Promotion", "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"];
     const TASK_CHANNELS = [
@@ -485,342 +717,270 @@
     ];
     const DEFAULT_RATES = {
       "Facebook Cookies": 4.80, "Facebook 2FA": 6, "Instagram Cookies": 4, "Instagram 2FA": 4,
-      "Gmail Job": 15, "Daily Task": 5, "Lottery": 50, "Referral Link": 50, "Ads Promotion": 30,
+      "Gmail Job": 15, "Daily Task": 5, "Lottery": 50, "Referral Link": 25, "Ads Promotion": 30,
       "Business Tools": 20, "AI Tools": 20, "Digital Product": 100, "Premium": 150, "Freelance": 50
     };
     const SERVICES = [
       [`<svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`, "Facebook Job"],
-      [`<svg viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.85-.15 3.227-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>`, "Instagram Job"],
-      [`<svg viewBox="0 0 24 24" fill="#EA4335"><path d="M24 5.457v13.509c0 1.574-1.288 2.859-2.859 2.859H2.859C1.288 21.825 0 20.54 0 18.966V5.457c0-1.574 1.288-2.859 2.859-2.859h18.282C22.712 2.598 24 3.883 24 5.457z"/></svg>`, "Gmail Job"],
+      [`<svg viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.85-.15 3.227-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`, "Instagram Job"],
+      [`<svg viewBox="0 0 24 24" fill="#EA4335"><path d="M24 5.457v13.509c0 1.574-1.288 2.859-2.859 2.859H2.859C1.288 21.825 0 20.54 0 18.966V5.457c0-1.574 1.288-2.859 2.859-2.859h18.282C22.712 2.598 24 3.883 24 5.457zM12 12.639L4.417 7.78C4.088 7.568 3.593 7.64 3.38 7.971c-.266.425-.133.978.291 1.242l8.25 5.342c.453.293 1.056.293 1.509 0l8.25-5.342c.424-.264.557-.817.291-1.242-.213-.331-.708-.403-1.037-.191L12 12.639z"/></svg>`, "Gmail Job"],
       ["✅", "Daily Task"], ["🎟️", "Lottery"], ["🔗", "Referral Link"], ["📣", "Ads Promotion"],
       ["🛠️", "Business Tools"], ["🤖", "AI Tools"], ["💾", "Digital Product"], ["💎", "Premium"], ["💼", "Freelance"]
     ];
     const IG_HANDLES_BASE = ["rakib_bd", "nusrat_j", "tanvir_m", "sadia_a", "mehedi_h", "farhana_y", "shafiq_i", "mim_akt", "tariq_z", "arafat_r"];
 
-    const loadUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
-    const saveUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
-    const loadLoginLogs = () => JSON.parse(localStorage.getItem(LOGIN_LOGS_KEY) || "[]");
-    const saveLoginLogs = (l) => localStorage.setItem(LOGIN_LOGS_KEY, JSON.stringify(l));
-    const getCurrentUser = () => JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE","id":"110258","email":"earnlngzone@gmail.com"}');
-    const buildReferralLink = (id) => `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(id || "110258")}`;
-
-    /* ================= WORKER KV API BRIDGE ================= */
-    async function ezApi(path, method = "GET", body = null) {
-      const opts = { method, headers: { "Content-Type": "application/json" } };
-      if (body !== null) opts.body = JSON.stringify(body);
-      const res = await fetch(`${WORKER_API_URL}${path}`, opts);
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      return data;
-    }
-
-    async function syncMemberFromWorker() {
-      const user = getCurrentUser();
-      if (!user?.email) return;
+    /* ADDED: Safe Worker KV API helper (never wipes local state on empty/error response) */
+    async function ezWorkerApi(path, method = "GET", body = null) {
       try {
-        const [st, ordersRes, cfgRes] = await Promise.all([
-          ezApi(`/api/user/status?email=${encodeURIComponent(user.email)}`),
-          ezApi(`/api/orders/list?email=${encodeURIComponent(user.email)}`),
-          ezApi(`/api/config`)
-        ]);
-        if (st.ok) {
-          state.isVerified = Boolean(st.isVerified);
-          state.mainBal = Number(st.balance || 0);
-          state.todayBal = Number(st.todayEarnings || 0);
-        }
-        if (Array.isArray(ordersRes.items)) state.orders = ordersRes.items;
-        if (cfgRes.config) {
-          state.notice = cfgRes.config.notice || state.notice;
-          state.rates = { ...state.rates, ...(cfgRes.config.rates || {}) };
-          state.paymentNumbers = { ...state.paymentNumbers, ...(cfgRes.config.paymentNumbers || {}) };
-        }
-        saveState();
-        renderMember();
-      } catch (_) {}
-    }
-
-    async function submitOrderToWorker(payload) {
-      const user = getCurrentUser();
-      try {
-        const res = await ezApi("/api/orders/submit", "POST", {
-          memberId: user.id || "110258",
-          memberEmail: user.email || "",
-          ...payload
-        });
-        if (res.order) {
-          state.orders.unshift(res.order);
-          saveState();
-          await syncMemberFromWorker();
-          return true;
-        }
-      } catch (_) {}
-      return false;
-    }
-
-    async function decideOrderViaWorker(id, status, reason = "") {
-      try {
-        await ezApi("/api/orders/decide", "POST", { id, status, reason });
-        return true;
-      } catch (_) {
-        return false;
-      }
-    }
-
-    async function bulkDecideViaWorker(status, category, identifiers, reason = "") {
-      try {
-        return await ezApi("/api/orders/bulk-decide", "POST", {
-          status,
-          category,
-          identifiers,
-          reason
-        });
+        const opts = { method, headers: { "Content-Type": "application/json" } };
+        if (body !== null) opts.body = JSON.stringify(body);
+        const res = await fetch(`${WORKER_API_URL}${path}`, opts);
+        if (!res.ok) return null;
+        return await res.json().catch(() => null);
       } catch (_) {
         return null;
       }
     }
 
-    async function saveConfigToWorker() {
-      try {
-        await ezApi("/admin/config", "POST", {
-          notice: state.notice,
-          rates: state.rates,
-          paymentNumbers: state.paymentNumbers
-        });
-        return true;
-      } catch (_) {
-        return false;
+    async function syncWorkerConfigAndOrdersSafe() {
+      const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const [cfgRes, ordersRes, statusRes] = await Promise.all([
+        ezWorkerApi("/api/config"),
+        user.email ? ezWorkerApi(`/api/orders/list?email=${encodeURIComponent(user.email)}`) : Promise.resolve(null),
+        user.email ? ezWorkerApi(`/api/user/status?email=${encodeURIComponent(user.email)}`) : Promise.resolve(null)
+      ]);
+
+      let changed = false;
+      if (cfgRes?.config) {
+        if (cfgRes.config.notice) { state.notice = cfgRes.config.notice; changed = true; }
+        if (cfgRes.config.rates) { state.rates = { ...state.rates, ...cfgRes.config.rates }; changed = true; }
+        if (cfgRes.config.paymentNumbers) { state.paymentNumbers = { ...state.paymentNumbers, ...cfgRes.config.paymentNumbers }; changed = true; }
+      }
+      if (Array.isArray(ordersRes?.items) && ordersRes.items.length > 0) {
+        const map = new Map(state.orders.map(o => [String(o.id), o]));
+        ordersRes.items.forEach(o => map.set(String(o.id), { ...map.get(String(o.id)), ...o }));
+        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+        changed = true;
+      }
+      if (statusRes?.ok) {
+        if (typeof statusRes.isVerified === "boolean" && statusRes.isVerified) { state.isVerified = true; changed = true; }
+        if (Number(statusRes.balance) > state.mainBal) { state.mainBal = Number(statusRes.balance); changed = true; }
+        if (Number(statusRes.todayEarnings) > state.todayBal) { state.todayBal = Number(statusRes.todayEarnings); changed = true; }
+      }
+      if (changed) {
+        saveState();
+        if (!memberApp.classList.contains("hidden")) renderMember();
       }
     }
 
-    function recordLoginEvent(user, role, eventType = "login") {
-      const now = Date.now();
-      const logs = loadLoginLogs();
-      logs.unshift({
-        id: user.id || "110258", name: user.name || (role === "admin" ? "Admin" : "Member"),
-        email: user.email || "", role, eventType, lastSeen: now,
-        timeText: new Date(now).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
-      });
-      saveLoginLogs(logs.slice(0, 100));
-      fetch(`${WORKER_API_URL}/presence/ping`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: user.id || "110258", name: user.name || "", email: user.email || "", role, eventType, ts: now })
-      }).catch(() => {});
-    }
-
-    async function syncUsersFromWorker(showAlert = false) {
-      try {
-        const res = await fetch(`${WORKER_API_URL}/admin/users`);
-        if (!res.ok) throw new Error("no-worker");
-        const data = await res.json();
-        if (Array.isArray(data.users)) {
-          remoteUsersData = data.users;
-          if (showAlert) alert("✅ সার্ভার থেকে ইউজার তালিকা সিঙ্ক হয়েছে!");
-          renderAdmin();
-          return;
-        }
-      } catch (_) {}
-      remoteUsersData = null;
-      if (showAlert) alert("ℹ️ সার্ভার রেসপন্স পাওয়া যায়নি, লোকাল লগ দেখানো হচ্ছে।");
-      renderAdmin();
-    }
-
-    const urlRefParam = new URLSearchParams(window.location.search).get("ref")?.trim() || "";
-    if (urlRefParam) {
-      sessionStorage.setItem("ez_pending_ref", urlRefParam);
-      const refInput = document.getElementById("signupRefId");
-      if (refInput) refInput.value = urlRefParam;
-    }
+    function loadUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+    function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
 
     function switchAuthTab(mode) {
       const isSignup = mode === "signup";
-      tabLogin.classList.toggle("active", !isSignup);
-      tabSignup.classList.toggle("active", isSignup);
-      loginForm.classList.toggle("hidden", isSignup);
-      signupForm.classList.toggle("hidden", !isSignup);
-      authSubtitle.textContent = isSignup ? "নতুন অ্যাকাউন্ট তৈরি করতে আপনার তথ্য দিন" : "লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন";
-      loginError.textContent = ""; authSuccess.textContent = "";
+      document.getElementById("tabLogin").classList.toggle("active", !isSignup);
+      document.getElementById("tabSignup").classList.toggle("active", isSignup);
+      document.getElementById("loginForm").classList.toggle("hidden", isSignup);
+      document.getElementById("signupForm").classList.toggle("hidden", !isSignup);
+      document.getElementById("authSubtitle").textContent = isSignup
+        ? "নতুন অ্যাকাউন্ট তৈরি করতে আপনার তথ্য দিন"
+        : "লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন";
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("authSuccess").textContent = "";
     }
 
     function getPayLogoHtml(method) {
       if (method === "bKash") return `<span class="pay-logo bkash">bK</span>`;
       if (method === "Nagad") return `<span class="pay-logo nagad">N</span>`;
       if (method === "Upay") return `<span class="pay-logo upay">u</span>`;
-      return `<span class="pay-logo binance">B</span>`;
+      return `<span class="pay-logo binance"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F0B90B"><path d="M12 2L6.5 7.5l2.1 2.1L12 6.2l3.4 3.4 2.1-2.1L12 2zm-7.5 7.5L2.4 11.6 4.5 13.7l2.1-2.1-2.1-2.1zm15 0l-2.1 2.1 2.1 2.1 2.1-2.1-2.1-2.1zM12 9.9l-2.1 2.1L12 14.1l2.1-2.1L12 9.9zm-5.5 4.4l-2.1 2.1L12 24l7.6-7.6-2.1-2.1L12 19.8l-5.5-5.5z"/></svg></span>`;
     }
 
     const seenTickerIds = new Set();
-    let activeTickerRows = [], tickerSeq = 1000;
+    let activeTickerRows = [];
+    let tickerSeq = 1000;
 
     function createUniqueTickerRow() {
       const isIg = Math.random() >= 0.5;
-      let uid = "", guard = 0;
+      let uid = "";
+      let guard = 0;
       while (guard < 200) {
         guard++;
-        uid = isIg ? `@${IG_HANDLES_BASE[Math.floor(Math.random() * IG_HANDLES_BASE.length)]}${Math.floor(100 + Math.random() * 9899)}` : `615${Math.floor(100000000 + Math.random() * 899999999)}`;
+        uid = isIg
+          ? `@${IG_HANDLES_BASE[Math.floor(Math.random() * IG_HANDLES_BASE.length)]}${Math.floor(100 + Math.random() * 9899)}`
+          : `615${Math.floor(100000000 + Math.random() * 899999999)}`;
         const key = uid.toLowerCase();
-        if (!seenTickerIds.has(key) && !state.orders.some(o => String(o.uid).trim().toLowerCase() === key)) { seenTickerIds.add(key); break; }
+        if (!seenTickerIds.has(key) && !state.orders.some(o => String(o.uid).trim().toLowerCase() === key)) {
+          seenTickerIds.add(key);
+          break;
+        }
       }
       return { id: ++tickerSeq, net: isIg ? "ig" : "fb", type: isIg ? "Instagram" : "Facebook", uid, amount: isIg ? 4 : 4.80, status: Math.random() < 0.72 ? "Pending" : "Completed", date: "21 Dec" };
     }
-    const initTickerRows = () => { activeTickerRows = Array.from({ length: 4 }, createUniqueTickerRow); };
-    const stepTickerRows = () => { activeTickerRows.pop(); activeTickerRows.unshift(createUniqueTickerRow()); };
+    function initTickerRows() { activeTickerRows = Array.from({ length: 4 }, createUniqueTickerRow); }
+    function stepTickerRows() { activeTickerRows.pop(); activeTickerRows.unshift(createUniqueTickerRow()); }
 
     function loadState() {
       const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
       if (saved) {
-        return {
-          mainBal: Number(saved.mainBal || 0),
-          todayBal: Number(saved.todayBal || 0),
-          notice: saved.notice || "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
-          isVerified: Boolean(saved.isVerified),
-          paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS, ...(saved.paymentNumbers || {}) },
-          verifyRequests: Array.isArray(saved.verifyRequests) ? saved.verifyRequests : [],
-          rates: { ...DEFAULT_RATES, ...(saved.rates || {}) },
-          orders: Array.isArray(saved.orders) ? saved.orders : [],
-          memberReports: Array.isArray(saved.memberReports) ? saved.memberReports : [],
-          referrals: Array.isArray(saved.referrals) ? saved.referrals : [],
-          referralBonusClaimed: Number(saved.referralBonusClaimed || 0),
-          lastBulkSummary: saved.lastBulkSummary || null
-        };
+        saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}) };
+        saved.paymentNumbers = { ...DEFAULT_PAYMENT_NUMBERS, ...(saved.paymentNumbers || {}) };
+        saved.memberReports = Array.isArray(saved.memberReports) ? saved.memberReports : [];
+        saved.verifyRequests = Array.isArray(saved.verifyRequests) ? saved.verifyRequests : [];
+        saved.isVerified = Boolean(saved.isVerified);
+        saved.lastBulkSummary = saved.lastBulkSummary || null;
+        return saved;
       }
       return {
-        mainBal: 0, todayBal: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল", isVerified: false,
-        paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS }, verifyRequests: [], rates: { ...DEFAULT_RATES },
-        orders: [], memberReports: [], referrals: [], referralBonusClaimed: 0, lastBulkSummary: null
+        mainBal: 0, todayBal: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
+        isVerified: false, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS },
+        verifyRequests: [], rates: { ...DEFAULT_RATES }, orders: [], memberReports: [], lastBulkSummary: null
       };
     }
-    const saveState = () => localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
 
     let state = loadState();
     initTickerRows();
 
-    loginBtn.onclick = () => {
-      const email = loginEmail.value.trim().toLowerCase(), pass = loginPass.value;
-      loginError.textContent = ""; authSuccess.textContent = "";
+    const loginScreen = document.getElementById("loginScreen");
+    const memberApp = document.getElementById("memberApp");
+    const memberNav = document.getElementById("memberNav");
+    const adminApp = document.getElementById("adminApp");
+    const loginError = document.getElementById("loginError");
+    const authSuccess = document.getElementById("authSuccess");
+
+    document.getElementById("loginBtn").onclick = () => {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+      loginError.textContent = "";
+      authSuccess.textContent = "";
+
       if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-        sessionStorage.setItem("ez_role", "admin"); sessionStorage.removeItem("ez_user");
-        recordLoginEvent({ id: "ADMIN", name: "Admin", email }, "admin", "login");
-        return showApp("admin");
+        sessionStorage.setItem("ez_role", "admin");
+        sessionStorage.removeItem("ez_user");
+        showApp("admin");
+        return;
       }
       if (email === MEMBER_EMAIL && pass === MEMBER_PASS) {
         const user = { name: "EARNING ZONE", email, id: "110258" };
-        sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(user));
-        recordLoginEvent(user, "member", "login");
-        return showApp("member");
+        sessionStorage.setItem("ez_role", "member");
+        sessionStorage.setItem("ez_user", JSON.stringify(user));
+        showApp("member");
+        return;
       }
-      const found = loadUsers().find(u => u.email === email && u.password === pass);
+      const users = loadUsers();
+      const found = users.find(u => u.email === email && u.password === pass);
       if (found) {
-        sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(found));
-        recordLoginEvent(found, "member", "login");
-        return showApp("member");
+        sessionStorage.setItem("ez_role", "member");
+        sessionStorage.setItem("ez_user", JSON.stringify(found));
+        showApp("member");
+        return;
       }
       loginError.textContent = "❌ ইমেইল অথবা পাসওয়ার্ড ভুল হয়েছে!";
     };
 
-    signupBtn.onclick = () => {
-      const name = signupName.value.trim(), email = signupEmail.value.trim().toLowerCase(), password = signupPass.value;
-      const referredBy = (signupRefId.value || sessionStorage.getItem("ez_pending_ref") || "").trim();
-      loginError.textContent = ""; authSuccess.textContent = "";
-      if (!name || !email || password.length < 6) return (loginError.textContent = "❌ নাম, বৈধ ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");
-      const users = loadUsers();
-      if (email === ADMIN_EMAIL || email === MEMBER_EMAIL || users.some(u => u.email === email)) return (loginError.textContent = "❌ এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে।");
-      const newId = String(Math.floor(100000 + Math.random() * 899999));
-      const newUser = { name, email, password, id: newId, referredBy };
-      users.push(newUser); saveUsers(users);
-      if (referredBy) {
-        state = loadState();
-        state.referrals.unshift({ id: Date.now(), referrerId: referredBy, referredUserId: newId, referredName: name, referredEmail: email, completedTasks: 0, bonusPaid: false, createdAt: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) });
-        saveState();
+    document.getElementById("signupBtn").onclick = () => {
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signupPass").value;
+      loginError.textContent = "";
+      authSuccess.textContent = "";
+
+      if (!name || !email || password.length < 6) {
+        loginError.textContent = "❌ নাম, বৈধ ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
+        return;
       }
-      sessionStorage.removeItem("ez_pending_ref");
-      sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(newUser));
-      recordLoginEvent(newUser, "member", "signup");
+      const users = loadUsers();
+      if (email === ADMIN_EMAIL || email === MEMBER_EMAIL || users.some(u => u.email === email)) {
+        loginError.textContent = "❌ এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে।";
+        return;
+      }
+      const newUser = { name, email, password, id: String(Math.floor(100000 + Math.random() * 899999)) };
+      users.push(newUser);
+      saveUsers(users);
+
+      sessionStorage.setItem("ez_role", "member");
+      sessionStorage.setItem("ez_user", JSON.stringify(newUser));
       authSuccess.textContent = "✅ অ্যাকাউন্ট তৈরি হয়েছে!";
       showApp("member");
     };
 
     function logout() {
-      recordLoginEvent(getCurrentUser(), sessionStorage.getItem("ez_role") || "member", "logout");
-      sessionStorage.clear();
-      loginScreen.classList.remove("hidden"); memberApp.classList.add("hidden"); memberNav.classList.add("hidden"); adminApp.classList.add("hidden");
-      loginPass.value = "";
+      sessionStorage.removeItem("ez_role");
+      sessionStorage.removeItem("ez_user");
+      loginScreen.classList.remove("hidden");
+      memberApp.classList.add("hidden");
+      memberNav.classList.add("hidden");
+      adminApp.classList.add("hidden");
+      document.getElementById("loginPass").value = "";
     }
 
     function showApp(role) {
       loginScreen.classList.add("hidden");
       if (role === "admin") {
-        memberApp.classList.add("hidden"); memberNav.classList.add("hidden"); adminApp.classList.remove("hidden");
-        syncUsersFromWorker(false); renderAdmin();
+        memberApp.classList.add("hidden");
+        memberNav.classList.add("hidden");
+        adminApp.classList.remove("hidden");
+        renderAdmin();
+        syncWorkerConfigAndOrdersSafe();
       } else {
-        adminApp.classList.add("hidden"); memberApp.classList.remove("hidden"); memberNav.classList.remove("hidden");
+        adminApp.classList.add("hidden");
+        memberApp.classList.remove("hidden");
+        memberNav.classList.remove("hidden");
         renderMember();
-        syncMemberFromWorker();
+        syncWorkerConfigAndOrdersSafe();
       }
     }
 
     const savedRole = sessionStorage.getItem("ez_role");
     if (savedRole) showApp(savedRole);
 
-    setInterval(() => {
-      const role = sessionStorage.getItem("ez_role");
-      if (role === "member") {
-        recordLoginEvent(getCurrentUser(), "member", "ping");
-        syncMemberFromWorker();
-      } else if (role === "admin") {
-        syncUsersFromWorker(false);
-      }
-    }, 60000);
-
     const slides = [
       { title: "EARNING ZONE-এ স্বাগতম", desc: "সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।" },
       { title: "Facebook & IG Job Promo", desc: "নির্বাচিত টাস্কে দ্রুত ভেরিফিকেশন ও ইনস্ট্যান্ট ক্রেডিট।" },
-      { title: "Referral Program", desc: "রেফার করা ইউজারের ৫০টি কাজ সম্পন্ন হলে ৳50 বোনাস!" }
+      { title: "Referral Program", desc: "বন্ধুকে যুক্ত করে ৬০% / ২০% পর্যন্ত কমিশন উপভোগ করুন।" }
     ];
     let slideIdx = 0;
+    const dotsEl = document.getElementById("dots");
     function renderSlides() {
-      dots.innerHTML = "";
-      slides.forEach((_, i) => {
+      dotsEl.innerHTML = "";
+      slides.forEach((s, i) => {
         const d = document.createElement("div");
         d.className = "dot" + (i === slideIdx ? " active" : "");
         d.onclick = () => { slideIdx = i; updateSlider(); };
-        dots.appendChild(d);
+        dotsEl.appendChild(d);
       });
+      updateSlider();
     }
     function updateSlider() {
-      slideTitle.textContent = slides[slideIdx].title;
-      slideDesc.textContent = slides[slideIdx].desc;
-      [...dots.children].forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+      document.getElementById("slideTitle").textContent = slides[slideIdx].title;
+      document.getElementById("slideDesc").textContent = slides[slideIdx].desc;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle("active", i === slideIdx));
     }
     setInterval(() => { slideIdx = (slideIdx + 1) % slides.length; updateSlider(); }, 3500);
-    renderSlides(); updateSlider();
+    renderSlides();
 
-    const closeModal = () => { modalBackdrop.classList.remove("show"); checkStatus.style.display = "none"; };
-    closeModal.onclick = closeModal;
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalBody = document.getElementById("modalBody");
+    const modalActions = document.getElementById("modalActions");
+    const checkStatus = document.getElementById("checkStatus");
+
+    function closeModal() { modalBackdrop.classList.remove("show"); checkStatus.style.display = "none"; }
+    document.getElementById("closeModal").onclick = closeModal;
+
     function openCustomModal(title, text, bodyHtml, extraButtonsHtml = "") {
       modalTitle.textContent = title; modalText.textContent = text; modalBody.innerHTML = bodyHtml;
       checkStatus.style.display = "none"; checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
     }
-    function showCheck(type, msg) { checkStatus.style.display = "block"; checkStatus.className = "check-status " + type; checkStatus.textContent = msg; }
 
-    function copyReferralLink(link) {
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(link).then(() => showCheck("ok", "✅ রেফার লিংক কপি হয়েছে!")).catch(() => fallbackCopy(link));
-      else fallbackCopy(link);
-    }
-    function fallbackCopy(link) {
-      const ta = document.createElement("textarea"); ta.value = link; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
-      showCheck("ok", "✅ রেফার লিংক কপি হয়েছে!");
-    }
-
-    function openReferralModal() {
-      state = loadState();
-      const user = getCurrentUser(), myRefLink = buildReferralLink(user.id);
-      const myReferrals = state.referrals.filter(r => String(r.referrerId) === String(user.id));
-      const qualifiedCount = myReferrals.filter(r => Number(r.completedTasks || 0) >= REFERRAL_TASK_GOAL).length;
-      const listHtml = myReferrals.length ? myReferrals.map(r => `<div class="ref-user-row"><div><strong>${r.referredName}</strong> <span style="color:var(--muted);font-size:10px;">(ID: ${r.referredUserId})</span></div><span style="color:${Number(r.completedTasks || 0) >= REFERRAL_TASK_GOAL ? '#4ade80' : '#fbbf24'};font-weight:700;">${Number(r.completedTasks || 0)}/${REFERRAL_TASK_GOAL} কাজ</span></div>`).join("") : `<p style="font-size:12px;color:var(--muted);margin-top:8px;">এখনও কোনো রেফার যুক্ত হয়নি।</p>`;
-      openCustomModal("Referral Link", `রেফার করা ইউজারের ${REFERRAL_TASK_GOAL}টি কাজ সম্পন্ন হলে ৳${REFERRAL_BONUS_AMOUNT} বোনাস।`,
-        `<div class="ref-card"><div class="ref-heading">আপনার রেফার লিংক</div><div class="ref-link-box">${myRefLink}</div><button type="button" class="btn-primary" onclick="copyReferralLink('${myRefLink.replace(/'/g, "\\'")}')">📋 রেফার লিংক কপি করুন</button><div class="ref-stats"><div class="ref-stat"><small>মোট রেফার</small><strong>${myReferrals.length}</strong></div><div class="ref-stat"><small>৫০+ কাজ পূর্ণ</small><strong>${qualifiedCount}</strong></div><div class="ref-stat"><small>রেফার বোনাস</small><strong>৳${qualifiedCount * REFERRAL_BONUS_AMOUNT}</strong></div></div></div>${listHtml}`);
+    function showCheck(type, msg) {
+      checkStatus.style.display = "block";
+      checkStatus.className = "check-status " + type;
+      checkStatus.textContent = msg;
     }
 
     function openVerifyModal() {
@@ -838,29 +998,41 @@
         <div class="form-group"><label>Sender Number / ID</label><input type="text" id="verifySenderNum" placeholder="017XXXXXXXX" /></div>
         <div class="form-group"><label>TrxID</label><input type="text" id="verifyTrxId" placeholder="TrxID লিখুন" /></div>
         <div class="form-group"><label>Screenshot</label><input type="file" id="verifyScreenshotInput" accept="image/*" onchange="handleVerifyScreenshot(event)" /><img id="verifySsPreview" class="ss-preview" /></div>`,
-        `<button type="button" class="btn-success" onclick="submitVerifyRequest()">ভেরিফাই রিকোয়েস্ট জমা দিন ✅</button>`);
+        `<button type="button" class="btn-success" onclick="submitVerifyRequest()">ভেরিফাই রিকোয়েস্ট জমা দিন ✅</button>`
+      );
     }
-    function selectVerifyMethod(m) {
-      selectedVerifyMethod = m; const nums = state.paymentNumbers || DEFAULT_PAYMENT_NUMBERS;
-      document.querySelectorAll("#verifyMethodGrid .method-chip").forEach(b => b.classList.toggle("active", b.dataset.vmethod === m));
-      verifyPayNumber.textContent = m === "Binance" ? nums.Binance : nums[m];
+    function selectVerifyMethod(method) {
+      selectedVerifyMethod = method;
+      const nums = state.paymentNumbers || DEFAULT_PAYMENT_NUMBERS;
+      document.querySelectorAll("#verifyMethodGrid .method-chip").forEach(btn => btn.classList.toggle("active", btn.dataset.vmethod === method));
+      const el = document.getElementById("verifyPayNumber");
+      if (el) el.textContent = method === "Binance" ? nums.Binance : nums[method];
     }
     function handleVerifyScreenshot(e) {
-      const file = e.target.files?.[0]; if (!file) return;
-      const r = new FileReader(); r.onload = () => { verifyScreenshotDataUrl = r.result; verifySsPreview.src = verifyScreenshotDataUrl; verifySsPreview.style.display = "block"; }; r.readAsDataURL(file);
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { verifyScreenshotDataUrl = reader.result; const img = document.getElementById("verifySsPreview"); if (img) { img.src = verifyScreenshotDataUrl; img.style.display = "block"; } };
+      reader.readAsDataURL(file);
     }
-    async function submitVerifyRequest() {
-      const sender = verifySenderNum.value.trim(), trxId = verifyTrxId.value.trim();
+    function submitVerifyRequest() {
+      const sender = document.getElementById("verifySenderNum").value.trim();
+      const trxId = document.getElementById("verifyTrxId").value.trim();
       if (!sender || !trxId || !verifyScreenshotDataUrl) return showCheck("err", "❌ সব তথ্য ও স্ক্রিনশট দিন।");
+      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const now = new Date().toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-      const reqPayload = { id: Date.now(), memberId: getCurrentUser().id || "110258", memberEmail: getCurrentUser().email || "", method: selectedVerifyMethod, fee: VERIFY_FEE, sender, trxId, screenshot: verifyScreenshotDataUrl, status: "Pending", time: now };
-      state.verifyRequests.unshift(reqPayload);
+      const reqObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", method: selectedVerifyMethod, fee: VERIFY_FEE, sender, trxId, screenshot: verifyScreenshotDataUrl, status: "Pending", time: now };
+      state.verifyRequests.unshift(reqObj);
       saveState();
-      ezApi("/api/verify/submit", "POST", reqPayload).catch(() => {});
+      ezWorkerApi("/api/verify/submit", "POST", reqObj);
       showCheck("ok", "✅ রিকোয়েস্ট পাঠানো হয়েছে!"); setTimeout(closeModal, 1400);
     }
 
-    const requireVerifiedOrAlert = () => state.isVerified || (openCustomModal("🔒 অ্যাকাউন্ট লকড", "", `<div class="coming-soon-box">আগে অ্যাকাউন্ট ভেরিফাই করুন (ফি ৳${VERIFY_FEE})।</div>`, `<button type="button" class="btn-active" onclick="openVerifyModal()">⚡ এখনই ভেরিফাই করুন</button>`), false);
+    function requireVerifiedOrAlert() {
+      if (state.isVerified) return true;
+      openCustomModal("🔒 অ্যাকাউন্ট লকড", "", `<div class="coming-soon-box">আগে অ্যাকাউন্ট ভেরিফাই করুন (ফি ৳${VERIFY_FEE})।</div>`, `<button type="button" class="btn-active" onclick="openVerifyModal()">⚡ এখনই ভেরিফাই করুন</button>`);
+      return false;
+    }
 
     let selectedWithdrawMethod = "bKash";
     function openWithdrawModal() {
@@ -875,135 +1047,141 @@
         <div class="form-group"><label>Account / ID</label><input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" /></div>
         <div class="form-group"><label>Amount (৳)</label><input type="number" id="withdrawAmount" placeholder="100" oninput="updateWithdrawSummary()" /></div>
         <div class="summary-box"><div class="summary-row"><span>পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div><div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView">৳0.00</strong></div></div>`,
-        `<button class="btn-success" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button>`);
+        `<button class="btn-success" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button>`
+      );
     }
     function selectWithdrawMethod(m) { selectedWithdrawMethod = m; document.querySelectorAll("#withdrawMethods .method-chip").forEach(b => b.classList.toggle("active", b.dataset.method === m)); }
     function updateWithdrawSummary() {
-      const amt = Number(withdrawAmount?.value || 0);
-      wdAmtView.textContent = `৳${amt.toFixed(2)}`; wdTotalView.textContent = amt > 0 ? `৳${(amt + WITHDRAW_FEE).toFixed(2)}` : "৳0.00";
+      const amt = Number(document.getElementById("withdrawAmount")?.value || 0);
+      document.getElementById("wdAmtView").textContent = `৳${amt.toFixed(2)}`;
+      document.getElementById("wdTotalView").textContent = amt > 0 ? `৳${(amt + WITHDRAW_FEE).toFixed(2)}` : "৳0.00";
     }
-    async function verifyAndSubmitWithdraw() {
-      const acc = withdrawAccount.value.trim(), amt = Number(withdrawAmount.value);
+    function verifyAndSubmitWithdraw() {
+      const acc = document.getElementById("withdrawAccount").value.trim();
+      const amt = Number(document.getElementById("withdrawAmount").value);
       if (!acc || amt < WITHDRAW_MIN || amt > WITHDRAW_MAX) return showCheck("err", "❌ সঠিক তথ্য ও পরিমাণ দিন।");
       const total = amt + WITHDRAW_FEE;
       if (state.mainBal < total) return showCheck("err", "❌ অপর্যাপ্ত ব্যালেন্স!");
+      state.mainBal = Number((state.mainBal - total).toFixed(2));
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-      const payload = { kind: "withdraw", method: selectedWithdrawMethod, charge: WITHDRAW_FEE, totalDeduction: total, type: `Withdraw (${selectedWithdrawMethod})`, uid: acc, password: "", extra: `Amount: ৳${amt} | Charge: ৳${WITHDRAW_FEE}`, amount: amt, status: "Pending", date: now };
-      const sent = await submitOrderToWorker(payload);
-      if (!sent) {
-        state.mainBal = Number((state.mainBal - total).toFixed(2));
-        state.orders.unshift({ id: Date.now(), memberId: getCurrentUser().id || "110258", ...payload });
-        saveState();
-        renderMember();
-      }
+      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "withdraw", method: selectedWithdrawMethod, charge: WITHDRAW_FEE, totalDeduction: total, type: `Withdraw (${selectedWithdrawMethod})`, uid: acc, password: "", extra: `Amount: ৳${amt} | Charge: ৳${WITHDRAW_FEE}`, amount: amt, status: "Pending", date: now };
+      state.orders.unshift(orderObj);
+      saveState(); renderMember();
+      ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", "✅ উইথড্র রিকোয়েস্ট জমা হয়েছে!"); setTimeout(closeModal, 1200);
     }
 
-    const openComingSoonModal = (n) => openCustomModal(n, "", `<div class="coming-soon-box">কাজ চলছে খুব তাড়াতাড়ি অন হবে</div>`);
-    const openDailyTaskModal = () => openCustomModal("Daily Task", "", TASK_CHANNELS.map(ch => `<div class="task-channel-card"><div><div class="task-channel-msg">${ch.label}</div><div class="task-channel-url">${ch.url}</div></div><a class="btn-success" href="${ch.url}" target="_blank">জয়েন</a></div>`).join(""));
-    const openFacebookOptions = () => openCustomModal("Facebook Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Facebook Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Facebook 2FA')"><span>🔐</span>2FA</button></div>`);
-    const openInstagramOptions = () => openCustomModal("Instagram Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Instagram Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Instagram 2FA')"><span>🔐</span>2FA</button></div>`);
+    function openComingSoonModal(name) { openCustomModal(name, "", `<div class="coming-soon-box">কাজ চলছে খুব তাড়াতাড়ি অন হবে</div>`); }
+    function openDailyTaskModal() { openCustomModal("Daily Task", "", TASK_CHANNELS.map(ch => `<div class="task-channel-card"><div><div class="task-channel-msg">${ch.label}</div><div class="task-channel-url">${ch.url}</div></div><a class="btn-success" href="${ch.url}" target="_blank">জয়েন</a></div>`).join("")); }
+    function openReferralModal() { openCustomModal("Referral Link", "", `<div class="ref-card"><div class="ref-heading">রেফার করুন ইনকাম করুন</div><div class="ref-link-box">${REFERRAL_URL}</div></div>`); }
+    function openFacebookOptions() { openCustomModal("Facebook Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Facebook Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Facebook 2FA')"><span>🔐</span>2FA</button></div>`); }
+    function openInstagramOptions() { openCustomModal("Instagram Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Instagram Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Instagram 2FA')"><span>🔐</span>2FA</button></div>`); }
+    function openGmailJobModal() { openGenericTask("Gmail Job"); }
     function openGenericTask(serviceName) {
       openCustomModal(serviceName, `রেট: ৳${state.rates[serviceName] || 10}`,
         `<div class="form-group"><label>আইডি / ইউজারনেম</label><input type="text" id="genUid" /></div><div class="form-group"><label>প্রুফ / কুকিজ / 2FA</label><textarea id="genProof"></textarea></div>`,
         `<button class="btn-success" onclick="submitGenericTask('${serviceName}')">সাবমিট করুন ✅</button>`);
     }
-    async function submitGenericTask(serviceName) {
-      const uid = genUid.value.trim(), proof = genProof.value.trim();
+    function submitGenericTask(serviceName) {
+      const uid = document.getElementById("genUid").value.trim();
+      const proof = document.getElementById("genProof").value.trim();
       if (!uid) return showCheck("err", "❌ আইডি দিন।");
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-      const amount = Number(state.rates[serviceName] || 10);
-      const payload = { kind: "task", type: serviceName, uid, password: FIXED_GMAIL_PASS, extra: proof || "-", proof: proof || "-", amount, status: "Pending", date: now };
-      const sent = await submitOrderToWorker(payload);
-      if (!sent) {
-        state.orders.unshift({ id: Date.now(), memberId: getCurrentUser().id || "110258", ...payload });
-        saveState();
-        renderMember();
-      }
+      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", type: serviceName, uid, password: FIXED_GMAIL_PASS, extra: proof || "-", amount: Number(state.rates[serviceName] || 10), status: "Pending", date: now };
+      state.orders.unshift(orderObj);
+      saveState(); renderMember();
+      ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", "✅ সাবমিট সম্পন্ন!"); setTimeout(closeModal, 1100);
     }
 
     function formatNetworkType(typeText, netHint = "") {
       const lower = String(typeText).toLowerCase();
-      if (lower.includes("referral bonus")) return `<span class="type-cell"><span class="net-badge" style="background:linear-gradient(135deg,#16a34a,#0ea5e9);">R</span>Bonus</span>`;
       if (lower.includes("withdraw")) return `<span class="type-cell"><span class="net-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">৳</span>Withdraw</span>`;
       const isIg = netHint === "ig" || lower.includes("instagram");
       return `<span class="type-cell"><span class="net-badge ${isIg ? "net-ig" : "net-fb"}">${isIg ? "◎" : "f"}</span>${isIg ? "Instagram" : "Facebook"}</span>`;
     }
     function renderOrdersTable() {
-      ordersBody.innerHTML = "";
-      [...state.orders, ...activeTickerRows].slice(0, 10).forEach(o => {
+      const tbody = document.getElementById("ordersBody");
+      tbody.innerHTML = "";
+      const rows = [...state.orders, ...activeTickerRows];
+      rows.slice(0, 10).forEach(o => {
         const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
-        ordersBody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${o.uid}</td><td>৳${Number(o.amount).toFixed(2)}</td><td><span class="${pillClass}">${o.status}</span></td><td>${o.date}</td></tr>`;
+        tbody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${o.uid}</td><td>৳${Number(o.amount).toFixed(2)}</td><td><span class="${pillClass}">${o.status}</span></td><td>${o.date}</td></tr>`;
       });
     }
 
     function updateBangladeshClock() {
-      const now = new Date(), tz = "Asia/Dhaka";
-      bdClockDay.textContent = new Intl.DateTimeFormat("bn-BD", { timeZone: tz, weekday: "long" }).format(now);
-      bdClockDate.textContent = new Intl.DateTimeFormat("bn-BD", { timeZone: tz, day: "numeric", month: "long", year: "numeric" }).format(now);
+      const now = new Date();
+      const tz = "Asia/Dhaka";
+      document.getElementById("bdClockDay").textContent = new Intl.DateTimeFormat("bn-BD", { timeZone: tz, weekday: "long" }).format(now);
+      document.getElementById("bdClockDate").textContent = new Intl.DateTimeFormat("bn-BD", { timeZone: tz, day: "numeric", month: "long", year: "numeric" }).format(now);
       const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).formatToParts(now);
       const get = t => parts.find(p => p.type === t)?.value || "";
-      bdClockTime.textContent = `${get("hour")}:${get("minute")}:${get("second")}`;
-      bdClockAmPm.textContent = get("dayPeriod");
+      document.getElementById("bdClockTime").textContent = `${get("hour")}:${get("minute")}:${get("second")}`;
+      document.getElementById("bdClockAmPm").textContent = get("dayPeriod");
     }
-    updateBangladeshClock(); setInterval(updateBangladeshClock, 1000);
+    updateBangladeshClock();
+    setInterval(updateBangladeshClock, 1000);
     setInterval(() => { stepTickerRows(); if (!memberApp.classList.contains("hidden")) renderOrdersTable(); }, 2000);
 
     function renderMember() {
-      state = loadState(); const user = getCurrentUser();
-      memberDisplayName.textContent = user.name || "EARNING ZONE"; memberAvatarLetter.textContent = (user.name || "E").charAt(0).toUpperCase();
-      memberDisplayId.textContent = `ID: ${user.id || "110258"}`; mainBalance.textContent = `৳${state.mainBal}`;
-      todayBalance.textContent = `৳${state.todayBal.toFixed(2)}`; memberNoticeTop.textContent = state.notice;
+      state = loadState();
+      const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE","id":"110258"}');
+      document.getElementById("memberDisplayName").textContent = user.name || "EARNING ZONE";
+      document.getElementById("memberAvatarLetter").textContent = (user.name || "E").charAt(0).toUpperCase();
+      document.getElementById("memberDisplayId").textContent = `ID: ${user.id || "110258"}`;
+
+      document.getElementById("mainBalance").textContent = `৳${state.mainBal}`;
+      document.getElementById("todayBalance").textContent = `৳${state.todayBal.toFixed(2)}`;
+      document.getElementById("memberNoticeTop").textContent = state.notice;
+
+      const banner = document.getElementById("activationBanner");
+      const btn = document.getElementById("openActivate");
       if (state.isVerified) {
-        activationBanner.classList.add("verified"); activationTitle.textContent = "✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে";
-        openActivate.textContent = "✔ Verified"; openActivate.className = "verified-pill";
-        verifiedProfileBadge.classList.remove("hidden"); serviceLockStatus.textContent = "🔓 আনলকড";
+        banner.classList.add("verified");
+        document.getElementById("activationTitle").textContent = "✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে";
+        btn.textContent = "✔ Verified"; btn.className = "verified-pill";
+        document.getElementById("verifiedProfileBadge").classList.remove("hidden");
+        document.getElementById("serviceLockStatus").textContent = "🔓 আনলকড";
       } else {
-        activationBanner.classList.remove("verified"); activationTitle.textContent = "অ্যাকাউন্ট অ্যাক্টিভ করুন";
-        openActivate.textContent = "⚡ Active"; openActivate.className = "btn-active";
-        verifiedProfileBadge.classList.add("hidden"); serviceLockStatus.textContent = "🔒 ভেরিফাই প্রয়োজন";
+        banner.classList.remove("verified");
+        document.getElementById("activationTitle").textContent = "অ্যাকাউন্ট অ্যাক্টিভ করুন";
+        btn.textContent = "⚡ Active"; btn.className = "btn-active";
+        document.getElementById("verifiedProfileBadge").classList.add("hidden");
+        document.getElementById("serviceLockStatus").textContent = "🔒 ভেরিফাই প্রয়োজন";
       }
+
       renderOrdersTable();
-      servicesGrid.innerHTML = "";
+      const gridEl = document.getElementById("servicesGrid");
+      gridEl.innerHTML = "";
       SERVICES.forEach(([icon, name]) => {
         const tile = document.createElement("div");
         tile.className = "tile" + (state.isVerified ? "" : " locked");
-        tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>৳${name === "Referral Link" ? REFERRAL_BONUS_AMOUNT : (state.rates[name] || 10)}</small>`;
+        tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>৳${state.rates[name] || 10}</small>`;
         tile.onclick = () => {
-          if (name === "Referral Link") return openReferralModal();
           if (!requireVerifiedOrAlert()) return;
           if (name === "Facebook Job") openFacebookOptions();
           else if (name === "Instagram Job") openInstagramOptions();
-          else if (name === "Gmail Job") openGenericTask("Gmail Job");
+          else if (name === "Gmail Job") openGmailJobModal();
+          else if (name === "Referral Link") openReferralModal();
           else if (name === "Daily Task") openDailyTaskModal();
           else if (COMING_SOON_SERVICES.includes(name)) openComingSoonModal(name);
           else openGenericTask(name);
         };
-        servicesGrid.appendChild(tile);
+        gridEl.appendChild(tile);
       });
     }
 
-    refreshOrders.onclick = () => { renderMember(); syncMemberFromWorker(); };
-    openActivate.onclick = openVerifyModal;
-    openDonate.onclick = openWithdrawModal;
-    document.querySelectorAll(".nav-btn").forEach(btn => { btn.onclick = () => document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("refreshOrders").onclick = () => { renderMember(); syncWorkerConfigAndOrdersSafe(); };
+    document.getElementById("openActivate").onclick = openVerifyModal;
+    document.getElementById("openDonate").onclick = openWithdrawModal;
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" });
+    });
 
-    function evaluateReferralBonuses(memberId) {
-      const member = loadUsers().find(u => String(u.id) === String(memberId));
-      if (!member?.referredBy) return;
-      const refRecord = state.referrals.find(r => String(r.referredUserId) === String(memberId));
-      if (!refRecord) return;
-      refRecord.completedTasks = Number(refRecord.completedTasks || 0) + 1;
-      if (refRecord.completedTasks >= REFERRAL_TASK_GOAL && !refRecord.bonusPaid) {
-        refRecord.bonusPaid = true;
-        state.mainBal = Number((state.mainBal + REFERRAL_BONUS_AMOUNT).toFixed(2));
-        state.todayBal = Number((state.todayBal + REFERRAL_BONUS_AMOUNT).toFixed(2));
-        state.referralBonusClaimed = Number(state.referralBonusClaimed || 0) + 1;
-        state.orders.unshift({ id: Date.now() + Math.floor(Math.random() * 99), memberId: member.referredBy, kind: "bonus", type: "Referral Bonus", uid: `REF-${memberId}`, password: "", extra: `50 tasks completed by ${refRecord.referredName}`, amount: REFERRAL_BONUS_AMOUNT, status: "Completed", date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) });
-      }
-    }
-
+    // Admin
     function getOrderCategory(o) {
       const t = String(o.type || "").toLowerCase();
       if (o.kind === "withdraw" || t.includes("withdraw")) return "withdraw";
@@ -1014,130 +1192,111 @@
       if (t.includes("gmail")) return "gmail";
       return "other";
     }
-
-    function buildUserPresenceList() {
-      const now = Date.now();
-      if (Array.isArray(remoteUsersData)) {
-        return remoteUsersData.map(u => ({ id: u.id || "-", name: u.name || "Member", email: u.email || "", role: u.role || "member", lastSeen: Number(u.lastSeen || 0), isOnline: (now - Number(u.lastSeen || 0)) <= ONLINE_WINDOW_MS, timeText: u.lastSeen ? new Date(Number(u.lastSeen)).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-" }));
-      }
-      const map = new Map();
-      loadLoginLogs().forEach(entry => { const k = entry.email || entry.id; if (!map.has(k)) map.set(k, { ...entry, isOnline: entry.eventType !== "logout" && (now - Number(entry.lastSeen || 0)) <= ONLINE_WINDOW_MS }); });
-      return Array.from(map.values());
-    }
-
-    function getFilteredOrders() { return selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat); }
-
-    function downloadCategoryCsv() {
-      const rows = getFilteredOrders();
-      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const csv = ["ID,MemberID,Type,UID,Amount,Status,Date,Extra", ...rows.map(o => [o.id, o.memberId, o.type, o.uid, o.amount, o.status, o.date, o.extra].map(esc).join(","))].join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `earning-zone-${selectedAdminCat}.csv`;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    }
-
     function openBulkActionModal(status) {
       const isApprove = status === "Completed";
       openCustomModal(isApprove ? "✅ বাল্ক অ্যাপ্রোভ" : "❌ বাল্ক রিজেক্ট", "প্রতি লাইনে ১টি করে UID / ID দিন:",
         `<div class="form-group"><label>UID লিস্ট</label><textarea id="bulkUidsInput" rows="6" placeholder="615123456789\n@username"></textarea></div>`,
-        `<button type="button" class="${isApprove ? "btn-success" : "btn-danger"}" onclick="applyBulkDecision('${status}')">${isApprove ? "অ্যাপ্রোভ করুন" : "রিজেক্ট করুন"}</button>`);
+        `<button type="button" class="${isApprove ? "btn-success" : "btn-danger"}" onclick="applyBulkDecision('${status}')">${isApprove ? "অ্যাপ্রোভ করুন" : "রিজেক্ট করুন"}</button>`
+      );
     }
-
-    async function applyBulkDecision(status) {
-      const rawList = bulkUidsInput.value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
-      const targets = new Set(rawList.map(s => s.toLowerCase()));
+    function applyBulkDecision(status) {
+      const raw = document.getElementById("bulkUidsInput").value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
+      const targets = new Set(raw.map(s => s.toLowerCase()));
       if (!targets.size) return showCheck("err", "❌ অন্তত ১টি UID দিন।");
-      await bulkDecideViaWorker(status, selectedAdminCat, rawList);
       let matched = 0;
-      getFilteredOrders().forEach(o => {
+      const list = selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat);
+      list.forEach(o => {
         if (o.status === "Pending" && targets.has(String(o.uid || "").trim().toLowerCase())) {
           updateOrderStatus(o.id, status, false);
           matched++;
         }
       });
+      state.lastBulkSummary = `${status}: ${matched}টি`;
       saveState(); renderAdmin();
+      ezWorkerApi("/api/orders/bulk-decide", "POST", { status, category: selectedAdminCat, identifiers: raw });
       showCheck("ok", `✅ ${matched}টি অর্ডার ${status} হয়েছে।`);
       setTimeout(closeModal, 1100);
     }
-
     function renderAdmin() {
-      state = loadState(); const logs = loadLoginLogs(), presenceList = buildUserPresenceList();
-      presenceSourceLabel.textContent = remoteUsersData ? "Worker Live" : "Local Mode";
-      statOnline.textContent = presenceList.filter(u => u.isOnline).length;
-      statLogins.textContent = logs.filter(l => l.eventType === "login").length;
-      statPending.textContent = state.orders.filter(o => o.status === "Pending").length;
-      statVerify.textContent = state.verifyRequests.filter(r => r.status === "Pending").length;
+      state = loadState();
+      document.getElementById("statTotal").textContent = state.orders.length;
+      document.getElementById("statPending").textContent = state.orders.filter(o => o.status === "Pending").length;
+      document.getElementById("statVerify").textContent = state.verifyRequests.filter(r => r.status === "Pending").length;
 
-      pendingCatGrid.innerHTML = ADMIN_CATEGORIES.map(cat => {
+      document.getElementById("pendingCatGrid").innerHTML = ADMIN_CATEGORIES.map(cat => {
         const cnt = (cat.key === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === cat.key)).filter(o => o.status === "Pending").length;
         return `<button type="button" class="cat-btn ${selectedAdminCat === cat.key ? "active" : ""}" onclick="selectedAdminCat='${cat.key}';renderAdmin();"><span>${cat.label}</span><span class="cat-badge">${cnt} Pending</span></button>`;
       }).join("");
 
-      const catLabel = ADMIN_CATEGORIES.find(c => c.key === selectedAdminCat)?.label || "সব সাবমিশন";
-      const filtered = getFilteredOrders();
-      sheetDownloadBar.innerHTML = `<span>ক্যাটাগরি: <strong>${catLabel}</strong> (${filtered.length}টি)</span><button type="button" class="btn-sheet" onclick="downloadCategoryCsv()">📥 CSV ডাউনলোড</button>`;
+      const filtered = selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat);
+      document.getElementById("sheetDownloadBar").innerHTML = `<span>ক্যাটাগরি: <strong>${selectedAdminCat}</strong> (${filtered.length}টি)</span>`;
+      document.getElementById("adminBulkReportBox").innerHTML = `<strong>সর্বশেষ বাল্ক:</strong> ${state.lastBulkSummary || "নেই"}`;
 
-      adminBulkReportBox.innerHTML = `<strong>রেফার ট্র্যাকার:</strong> মোট রেফার ${state.referrals.length} জন • ৫০+ কাজ পূর্ণ বোনাস দেওয়া হয়েছে ${state.referralBonusClaimed || 0} বার (৳${(state.referralBonusClaimed || 0) * REFERRAL_BONUS_AMOUNT})`;
+      document.getElementById("adminSubmissionsList").innerHTML = filtered.map(o => `
+        <div class="sub-card">
+          <div style="display:flex;justify-content:space-between;"><strong>${o.type} • ৳${o.amount}</strong><span>${o.status}</span></div>
+          <div class="mono">${o.uid} — ${o.extra}</div>
+          ${o.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div>` : ""}
+        </div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো সাবমিশন নেই।</p>`;
 
-      adminSubmissionsList.innerHTML = filtered.map(o => `<div class="sub-card"><div style="display:flex;justify-content:space-between;"><strong>${o.type} • ৳${o.amount}</strong><span>${o.status}</span></div><div class="mono">${o.uid} — ${o.extra}</div>${o.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div>` : ""}</div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো সাবমিশন নেই।</p>`;
+      document.getElementById("adminVerifyList").innerHTML = state.verifyRequests.map(r => `
+        <div class="sub-card">
+          <strong>${r.method} • ${r.sender} • ${r.trxId}</strong>
+          ${r.screenshot ? `<img src="${r.screenshot}" class="verify-ss" />` : ""}
+          ${r.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateVerifyStatus(${r.id},'Approved')">Approve</button><button class="btn-danger" onclick="updateVerifyStatus(${r.id},'Rejected')">Reject</button></div>` : ""}
+        </div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো রিকোয়েস্ট নেই।</p>`;
 
-      adminUsersList.innerHTML = presenceList.map(u => `<div class="sub-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${u.name}</strong> <span style="color:var(--muted);font-size:11px;">(${u.role})</span></div><span class="${u.isOnline ? "user-pill-live" : "user-pill-off"}">${u.isOnline ? "● Online" : "Offline"}</span></div><div class="mono">${u.email || "-"} • ID: ${u.id} • Last: ${u.timeText}</div></div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো লগইন রেকর্ড নেই।</p>`;
-
-      adminVerifyList.innerHTML = state.verifyRequests.map(r => `<div class="sub-card"><strong>${r.method} • ${r.sender} • ${r.trxId}</strong>${r.screenshot ? `<img src="${r.screenshot}" class="verify-ss" />` : ""}${r.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateVerifyStatus(${r.id},'Approved')">Approve</button><button class="btn-danger" onclick="updateVerifyStatus(${r.id},'Rejected')">Reject</button></div>` : ""}</div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো রিকোয়েস্ট নেই।</p>`;
-
-      adminRatesList.innerHTML = Object.keys(state.rates).map(k => `<div class="rate-row"><span>${k}</span><input type="number" step="0.01" data-ratekey="${k}" value="${state.rates[k]}" /></div>`).join("");
-      adminNoticeInput.value = state.notice;
-      payNumBkash.value = state.paymentNumbers.bKash; payNumNagad.value = state.paymentNumbers.Nagad;
-      payNumUpay.value = state.paymentNumbers.Upay; payNumBinance.value = state.paymentNumbers.Binance;
+      document.getElementById("adminRatesList").innerHTML = Object.keys(state.rates).map(k => `<div class="rate-row"><span>${k}</span><input type="number" step="0.01" data-ratekey="${k}" value="${state.rates[k]}" /></div>`).join("");
+      document.getElementById("adminNoticeInput").value = state.notice;
+      document.getElementById("payNumBkash").value = state.paymentNumbers.bKash;
+      document.getElementById("payNumNagad").value = state.paymentNumbers.Nagad;
+      document.getElementById("payNumUpay").value = state.paymentNumbers.Upay;
+      document.getElementById("payNumBinance").value = state.paymentNumbers.Binance;
     }
-
-    async function updateOrderStatus(id, st, shouldSave = true) {
+    function updateOrderStatus(id, st, shouldSave = true) {
       const o = state.orders.find(x => x.id === id);
       if (!o || o.status !== "Pending") return;
-      await decideOrderViaWorker(id, st);
       o.status = st;
-      if (st === "Completed" && o.kind !== "withdraw") {
-        state.mainBal = Number((state.mainBal + Number(o.amount)).toFixed(2));
-        state.todayBal = Number((state.todayBal + Number(o.amount)).toFixed(2));
-        if (o.kind === "task") evaluateReferralBonuses(o.memberId);
-      }
-      if (st === "Rejected" && o.kind === "withdraw") {
-        state.mainBal = Number((state.mainBal + Number(o.totalDeduction || o.amount)).toFixed(2));
-      }
+      if (st === "Completed" && o.kind !== "withdraw") { state.mainBal += Number(o.amount); state.todayBal += Number(o.amount); }
+      if (st === "Rejected" && o.kind === "withdraw") { state.mainBal += Number(o.totalDeduction || o.amount); }
       if (shouldSave) { saveState(); renderAdmin(); }
+      ezWorkerApi("/api/orders/decide", "POST", { id, status: st });
     }
-    async function updateVerifyStatus(id, st) {
+    function updateVerifyStatus(id, st) {
       const r = state.verifyRequests.find(x => x.id === id);
       if (!r || r.status !== "Pending") return;
-      ezApi("/api/verify/decide", "POST", { id, status: st }).catch(() => {});
-      r.status = st; if (st === "Approved") state.isVerified = true;
+      r.status = st;
+      if (st === "Approved") state.isVerified = true;
       saveState(); renderAdmin();
+      ezWorkerApi("/api/verify/decide", "POST", { id, status: st });
     }
-    async function saveRates() {
+    function saveRates() {
       document.querySelectorAll("#adminRatesList input[data-ratekey]").forEach(i => state.rates[i.dataset.ratekey] = Number(i.value) || 0);
       saveState();
-      await saveConfigToWorker();
+      ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers });
       alert("✅ রেট সেভ হয়েছে!");
     }
-    async function saveNotice() {
-      state.notice = adminNoticeInput.value.trim() || state.notice;
+    function saveNotice() {
+      state.notice = document.getElementById("adminNoticeInput").value.trim() || state.notice;
       saveState();
-      await saveConfigToWorker();
+      ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers });
       alert("✅ নোটিশ আপডেট হয়েছে!");
     }
-    async function savePaymentNumbers() {
+    function savePaymentNumbers() {
       state.paymentNumbers = { bKash: payNumBkash.value.trim(), Nagad: payNumNagad.value.trim(), Upay: payNumUpay.value.trim(), Binance: payNumBinance.value.trim() };
       saveState();
-      await saveConfigToWorker();
+      ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers });
       alert("✅ নাম্বার সেভ হয়েছে!");
     }
-    function adminAddBalance() { const amt = Number(adminAddBalInput.value); if (amt > 0) { state.mainBal += amt; state.todayBal += amt; saveState(); adminAddBalInput.value = ""; renderAdmin(); alert("✅ ব্যালেন্স যোগ হয়েছে!"); } }
+    function adminAddBalance() {
+      const amt = Number(document.getElementById("adminAddBalInput").value);
+      if (amt > 0) { state.mainBal += amt; state.todayBal += amt; saveState(); adminAddBalInput.value = ""; renderAdmin(); alert("✅ ব্যালেন্স যোগ হয়েছে!"); }
+    }
     document.querySelectorAll(".admin-tab").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        ["adminSubs", "adminUsers", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
+        ["adminSubs", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
       };
     });
   </script>
