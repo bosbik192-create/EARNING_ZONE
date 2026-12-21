@@ -402,6 +402,38 @@
     .summary-row { display: flex; justify-content: space-between; color: var(--muted); }
     .summary-row strong { color: var(--text); }
 
+    /* TOTP Generator Box */
+    .totp-box {
+      background: #050c1a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .totp-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #fde047;
+    }
+    .totp-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .btn-copy-totp {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     /* Admin */
     .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
@@ -712,6 +744,7 @@
     let onlineUsersCache = [];
     let presenceTimer = null;
     let adminPollTimer = null;
+    let igTotpTimer = null;
 
     const COMING_SOON_SERVICES = ["Lottery", "Ads Promotion", "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"];
     const TASK_CHANNELS = [
@@ -968,11 +1001,14 @@
     let state = loadState();
     initTickerRows();
 
-    // ================= DUPLICATE UID CHECKER =================
+    // ================= DUPLICATE UID / USERNAME CHECKER =================
+    function normalizeAccountKey(id) {
+      return String(id || "").trim().toLowerCase().replace(/^@+/, "");
+    }
     function isDuplicateUid(uid) {
-      const clean = String(uid || "").trim().toLowerCase();
+      const clean = normalizeAccountKey(uid);
       if (!clean) return false;
-      return state.orders.some(o => o.kind !== "withdraw" && String(o.uid || "").trim().toLowerCase() === clean);
+      return state.orders.some(o => o.kind !== "withdraw" && normalizeAccountKey(o.uid) === clean);
     }
 
     const loginScreen = document.getElementById("loginScreen");
@@ -1112,10 +1148,21 @@
     const modalActions = document.getElementById("modalActions");
     const checkStatus = document.getElementById("checkStatus");
 
-    function closeModal() { modalBackdrop.classList.remove("show"); checkStatus.style.display = "none"; }
+    function clearTotpTimer() {
+      if (igTotpTimer) {
+        clearInterval(igTotpTimer);
+        igTotpTimer = null;
+      }
+    }
+    function closeModal() {
+      clearTotpTimer();
+      modalBackdrop.classList.remove("show");
+      checkStatus.style.display = "none";
+    }
     document.getElementById("closeModal").onclick = closeModal;
 
     function openCustomModal(title, text, bodyHtml, extraButtonsHtml = "") {
+      clearTotpTimer();
       modalTitle.textContent = title; modalText.textContent = text; modalBody.innerHTML = bodyHtml;
       checkStatus.style.display = "none"; checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
@@ -1357,7 +1404,226 @@
       setTimeout(closeModal, 1200);
     }
 
-    function openInstagramOptions() { openCustomModal("Instagram Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Instagram Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Instagram 2FA')"><span>🔐</span>2FA</button></div>`); }
+    /* ================= INSTAGRAM JOB (COOKIES + 2FA + TOTP + DUPLICATE CHECKER) ================= */
+    function openInstagramOptions() {
+      openCustomModal(
+        "Instagram Job",
+        "নিচের যেকোনো একটি অপশন নির্বাচন করুন",
+        `<div class="choice-grid">
+          <button class="choice-btn" onclick="openInstagramCookiesModal()"><span>🍪</span>Instagram Cookies</button>
+          <button class="choice-btn" onclick="openInstagram2FAModal()"><span>🔐</span>Instagram 2FA</button>
+        </div>`
+      );
+    }
+
+    function openInstagramCookiesModal() {
+      openCustomModal(
+        "Instagram Cookies",
+        `রেট: ৳${state.rates["Instagram Cookies"] || 4}`,
+        `<div class="form-group">
+          <label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
+          <input type="text" id="igCookieUser" placeholder="যেমন rakib_bd" />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড দিন 👇</label>
+          <input type="password" id="igCookiePass" placeholder="পাসওয়ার্ড দিন" />
+        </div>
+        <div class="form-group">
+          <label>পুরো কুকিজ দিন 👇</label>
+          <textarea id="igCookieData" placeholder="পুরো Instagram কুকিজ এখানে পেস্ট করুন"></textarea>
+        </div>`,
+        `<button type="button" class="btn-success" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button>`
+      );
+    }
+
+    async function submitInstagramCookies() {
+      const username = document.getElementById("igCookieUser").value.trim();
+      const pass = document.getElementById("igCookiePass").value;
+      const cookies = document.getElementById("igCookieData").value.trim();
+      const btn = document.getElementById("igCookieSubmitBtn");
+
+      if (!username || username.length < 2) return showCheck("err", "❌ সঠিক ইনস্টাগ্রাম ইউজার নেম দিন।");
+      if (isDuplicateUid(username)) return showCheck("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে, ডুপ্লিকেট সাবমিট অনুমোদিত নয়!");
+      if (!pass) return showCheck("err", "❌ পাসওয়ার্ড দিন।");
+      if (cookies.length < 10) return showCheck("err", "❌ পুরো কুকিজ দিন।");
+
+      btn.disabled = true;
+      showCheck("", "⏳ কুকিজ ঠিক আছে কি না চেক করা হচ্ছে...");
+      await new Promise(r => setTimeout(r, 1200));
+
+      const looksValid = cookies.includes("sessionid=") || cookies.includes("ds_user_id=") || cookies.length >= 25;
+      if (!looksValid) {
+        btn.disabled = false;
+        return showCheck("err", "❌ কুকিজ ঠিক নেই, সঠিক পুরো কুকিজ দিন।");
+      }
+
+      const cleanUser = username.startsWith("@") ? username : `@${username}`;
+      const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const orderObj = {
+        id: Date.now(),
+        memberId: activeUser.id || "110258",
+        memberEmail: activeUser.email || "",
+        kind: "task",
+        net: "ig",
+        type: "Instagram Cookies",
+        uid: cleanUser,
+        password: pass,
+        extra: cookies,
+        amount: Number(state.rates["Instagram Cookies"] || 4),
+        status: "Pending",
+        date: now
+      };
+      state.orders.unshift(orderObj);
+      saveState();
+      renderMember();
+      ezWorkerApi("/api/orders/submit", "POST", orderObj);
+      showCheck("ok", "✅ কুকিজ চেক সফল — সাবমিট সম্পন্ন হয়েছে!");
+      setTimeout(closeModal, 1200);
+    }
+
+    function base32ToBytes(base32) {
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+      const clean = String(base32 || "").toUpperCase().replace(/[^A-Z2-7]/g, "");
+      if (clean.length < 8) return null;
+      let bits = 0, value = 0;
+      const out = [];
+      for (let i = 0; i < clean.length; i++) {
+        const idx = alphabet.indexOf(clean[i]);
+        if (idx === -1) return null;
+        value = (value << 5) | idx;
+        bits += 5;
+        if (bits >= 8) {
+          out.push((value >>> (bits - 8)) & 0xff);
+          bits -= 8;
+        }
+      }
+      return new Uint8Array(out);
+    }
+
+    async function generateTotpCode(secret) {
+      const keyBytes = base32ToBytes(secret);
+      if (!keyBytes || !crypto?.subtle) return null;
+      const epochSec = Math.floor(Date.now() / 1000);
+      const counter = Math.floor(epochSec / 30);
+      const remain = 30 - (epochSec % 30);
+      const msg = new Uint8Array(8);
+      let tmp = counter;
+      for (let i = 7; i >= 0; i--) {
+        msg[i] = tmp & 0xff;
+        tmp = Math.floor(tmp / 256);
+      }
+      const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+      const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, msg));
+      const offset = sig[sig.length - 1] & 0x0f;
+      const binary = ((sig[offset] & 0x7f) << 24) | ((sig[offset + 1] & 0xff) << 16) | ((sig[offset + 2] & 0xff) << 8) | (sig[offset + 3] & 0xff);
+      const code = String(binary % 1000000).padStart(6, "0");
+      return { code, remain };
+    }
+
+    function openInstagram2FAModal() {
+      openCustomModal(
+        "Instagram 2FA",
+        `রেট: ৳${state.rates["Instagram 2FA"] || 4}`,
+        `<div class="form-group">
+          <label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
+          <input type="text" id="ig2faUser" placeholder="যেমন rakib_bd" />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড দিন 👇</label>
+          <input type="password" id="ig2faPass" placeholder="পাসওয়ার্ড দিন" />
+        </div>
+        <div class="form-group">
+          <label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label>
+          <textarea id="ig2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateIgTotpPreview()"></textarea>
+        </div>
+        <div class="totp-box">
+          <div>
+            <div class="totp-code" id="igTotpCode">------</div>
+            <div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div>
+          </div>
+          <button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button>
+        </div>`,
+        `<button type="button" class="btn-success" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button>`
+      );
+
+      const tick = async () => {
+        const secretEl = document.getElementById("ig2faSecret");
+        const codeEl = document.getElementById("igTotpCode");
+        const remEl = document.getElementById("igTotpRemain");
+        if (!secretEl || !codeEl || !remEl) return;
+        const secret = secretEl.value.trim();
+        if (!secret) {
+          codeEl.textContent = "------";
+          remEl.textContent = "2FA কী দিলে কোড জেনারেট হবে";
+          return;
+        }
+        const res = await generateTotpCode(secret);
+        if (!res) {
+          codeEl.textContent = "INVALID";
+          remEl.textContent = "সঠিক Base32 2FA কী দিন";
+          return;
+        }
+        codeEl.textContent = res.code;
+        remEl.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
+      };
+      window.updateIgTotpPreview = tick;
+      igTotpTimer = setInterval(tick, 1000);
+    }
+
+    function copyIgTotpCode() {
+      const code = document.getElementById("igTotpCode")?.textContent || "";
+      if (!/^\d{6}$/.test(code)) return showCheck("err", "❌ আগে সঠিক 2FA কী দিন।");
+      navigator.clipboard?.writeText(code).catch(() => {});
+      showCheck("ok", `✅ কোড কপি হয়েছে: ${code}`);
+    }
+
+    async function submitInstagram2FA() {
+      const username = document.getElementById("ig2faUser").value.trim();
+      const pass = document.getElementById("ig2faPass").value;
+      const secret = document.getElementById("ig2faSecret").value.trim();
+      const btn = document.getElementById("ig2faSubmitBtn");
+
+      if (!username || username.length < 2) return showCheck("err", "❌ সঠিক ইনস্টাগ্রাম ইউজার নেম দিন।");
+      if (isDuplicateUid(username)) return showCheck("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে, ডুপ্লিকেট সাবমিট অনুমোদিত নয়!");
+      if (!pass) return showCheck("err", "❌ পাসওয়ার্ড দিন।");
+      if (secret.length < 8) return showCheck("err", "❌ পুরো ইনস্টাগ্রাম 2FA কী দিন।");
+
+      btn.disabled = true;
+      showCheck("", "⏳ 2FA ঠিক আছে কি না চেক করা হচ্ছে...");
+      const totp = await generateTotpCode(secret);
+      await new Promise(r => setTimeout(r, 1100));
+
+      if (!totp) {
+        btn.disabled = false;
+        return showCheck("err", "❌ 2FA ঠিক নেই, সঠিক Base32 2FA কী দিন।");
+      }
+
+      const cleanUser = username.startsWith("@") ? username : `@${username}`;
+      const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const orderObj = {
+        id: Date.now(),
+        memberId: activeUser.id || "110258",
+        memberEmail: activeUser.email || "",
+        kind: "task",
+        net: "ig",
+        type: "Instagram 2FA",
+        uid: cleanUser,
+        password: pass,
+        extra: `${secret} | Code: ${totp.code}`,
+        amount: Number(state.rates["Instagram 2FA"] || 4),
+        status: "Pending",
+        date: now
+      };
+      state.orders.unshift(orderObj);
+      saveState();
+      renderMember();
+      ezWorkerApi("/api/orders/submit", "POST", orderObj);
+      showCheck("ok", `✅ 2FA ঠিক আছে (Code: ${totp.code}) — সাবমিট সম্পন্ন হয়েছে!`);
+      setTimeout(closeModal, 1200);
+    }
+
     function openGmailJobModal() { openGenericTask("Gmail Job"); }
     function openGenericTask(serviceName) {
       openCustomModal(serviceName, `রেট: ৳${state.rates[serviceName] || 10}`,
@@ -1523,13 +1789,13 @@
     }
     function applyBulkDecision(status) {
       const raw = document.getElementById("bulkUidsInput").value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
-      const targets = new Set(raw.map(s => s.toLowerCase()));
+      const targets = new Set(raw.map(s => normalizeAccountKey(s)));
       if (!targets.size) return showCheck("err", "❌ অন্তত ১টি UID দিন।");
       let matched = 0;
       const list = (selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat))
         .filter(o => o.status === "Pending");
       list.forEach(o => {
-        if (targets.has(String(o.uid || "").trim().toLowerCase())) {
+        if (targets.has(normalizeAccountKey(o.uid))) {
           updateOrderStatus(o.id, status, false);
           matched++;
         }
