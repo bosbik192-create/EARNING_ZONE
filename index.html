@@ -38,19 +38,19 @@
     .login-box {
       width: 100%;
       max-width: 410px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(16, 33, 66, 0.96), rgba(9, 19, 40, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 22px;
-      padding: 26px 20px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      padding: 28px 20px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     }
     .login-logo {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6, #6366f1);
       display: grid; place-items: center;
-      font-size: 30px; font-weight: 800; color: #fff;
-      margin: 0 auto 12px;
-      box-shadow: 0 0 24px rgba(14, 165, 233, 0.45);
+      font-size: 32px; font-weight: 800; color: #fff;
+      margin: 0 auto 14px;
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.45);
     }
     .login-box h2 { text-align: center; font-size: 21px; margin-bottom: 4px; letter-spacing: 0.5px; }
     .login-box p.sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
@@ -385,7 +385,6 @@
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .choice-btn { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 16px 10px; text-align: center; cursor: pointer; font-weight: 700; font-size: 13px; }
     .choice-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
-    .inline-row { display: flex; gap: 8px; align-items: center; }
     .coming-soon-box { background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.14)); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 14px; padding: 18px 14px; text-align: center; font-size: 15px; font-weight: 800; color: #fde047; }
     .task-channel-card { background: #081226; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .task-channel-msg { font-size: 13px; font-weight: 700; color: var(--text); }
@@ -393,8 +392,6 @@
     .ref-card { background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18)); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .ref-card .ref-heading { font-size: 16px; font-weight: 800; color: #fde047; margin-bottom: 6px; }
     .ref-link-box { background: #050c1a; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px; color: #7dd3fc; word-break: break-all; margin: 8px 0; }
-    .otp-box { background: #041024; border: 1px dashed rgba(56, 189, 248, 0.55); border-radius: 12px; padding: 10px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .otp-code { font-family: monospace; font-size: 18px; font-weight: 800; color: #4ade80; letter-spacing: 2px; }
 
     .withdraw-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.14)); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #fde047; font-weight: 700; text-align: center; }
     .method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -424,10 +421,7 @@
     .sheet-bar { background: #071226; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sheet-bar span { font-size: 12px; color: var(--muted); }
     .bulk-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .btn-sheet { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .report-log-box { background: #050c1a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
-    .report-item { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; gap: 8px; }
-    .report-item:last-child { border-bottom: none; }
     .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px; }
     .rate-row input { width: 90px; background: #081226; border: 1px solid rgba(255,255,255,0.15); color: var(--text); border-radius: 8px; padding: 6px 8px; text-align: right; }
 
@@ -477,7 +471,6 @@
         <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
       </div>
 
-      <!-- Login Form -->
       <div id="loginForm">
         <div class="form-group">
           <label>Email</label>
@@ -490,7 +483,6 @@
         <button class="btn-primary" id="loginBtn">লগইন করুন</button>
       </div>
 
-      <!-- Create Account Form -->
       <div id="signupForm" class="hidden">
         <div class="form-group">
           <label>Full Name</label>
@@ -522,7 +514,7 @@
         </div>
         <div class="profile-meta">
           <h2><span id="memberDisplayName">EARNING ZONE</span> <span class="badge-online">Online</span> <span class="badge-verified hidden" id="verifiedProfileBadge">✔ Verified</span></h2>
-          <p><span id="memberDisplayId">ID: 110258</span> • <a href="https://earningzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker Live</a></p>
+          <p><span id="memberDisplayId">ID: 110258</span> • <a href="https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker Live</a></p>
           <p id="memberNoticeTop">ডিজিটাল টাস্ক ও সার্ভিস প্যানেল</p>
         </div>
       </div>
@@ -608,7 +600,7 @@
         <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div>
         <div class="profile-meta">
           <h2>ADMIN PANEL <span class="badge-online">Live</span></h2>
-          <p>admin@gmail.com • <a href="https://earningzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker URL</a></p>
+          <p>admin@gmail.com • <a href="https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker URL</a></p>
         </div>
       </div>
       <button class="btn-logout" onclick="logout()">Logout</button>
@@ -630,7 +622,7 @@
     </div>
 
     <section class="section" id="adminSubs">
-      <div class="section-head"><h3>কাজের পেন্ডিং ক্যাটাগরি</h3><button onclick="renderAdmin()">↻ Refresh</button></div>
+      <div class="section-head"><h3>কাজের পেন্ডিং ক্যাটাগরি</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe();">↻ Refresh</button></div>
       <div class="pending-cat-grid" id="pendingCatGrid"></div>
       <div class="sheet-bar" id="sheetDownloadBar"></div>
       <div class="bulk-bar">
@@ -647,7 +639,7 @@
     </section>
 
     <section class="section hidden" id="adminVerify">
-      <div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (ফি ৳30)</h3><button onclick="renderAdmin()">↻ Refresh</button></div>
+      <div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (ফি ৳30)</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe();">↻ Refresh</button></div>
       <div id="adminVerifyList"></div>
     </section>
 
@@ -688,7 +680,7 @@
   </div>
 
   <script>
-    const WORKER_API_URL = "https://earningzone.rakiblslim286.workers.dev";
+    const WORKER_API_URL = "https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev";
     const ADMIN_EMAIL = "admin@gmail.com";
     const ADMIN_PASS  = "a_d_m_i_n_999";
     const MEMBER_EMAIL = "earnlngzone@gmail.com";
@@ -719,7 +711,7 @@
     let verifyScreenshotDataUrl = "";
     let onlineUsersCache = [];
     let presenceTimer = null;
-    let adminOnlinePollTimer = null;
+    let adminPollTimer = null;
 
     const COMING_SOON_SERVICES = ["Lottery", "Ads Promotion", "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"];
     const TASK_CHANNELS = [
@@ -740,7 +732,6 @@
     ];
     const IG_HANDLES_BASE = ["rakib_bd", "nusrat_j", "tanvir_m", "sadia_a", "mehedi_h", "farhana_y", "shafiq_i", "mim_akt", "tariq_z", "arafat_r"];
 
-    /* ADDED: Safe Worker KV API helper (never wipes local state on empty/error response) */
     async function ezWorkerApi(path, method = "GET", body = null) {
       try {
         const opts = { method, headers: { "Content-Type": "application/json" } };
@@ -759,7 +750,6 @@
       return n < 1e12 ? n * 1000 : n;
     }
 
-    /* ADDED: Online / Active Login Presence Tracking */
     function saveLocalPresence(entry) {
       const now = Date.now();
       const map = new Map(
@@ -884,6 +874,28 @@
       if (changed) {
         saveState();
         if (!memberApp.classList.contains("hidden")) renderMember();
+      }
+    }
+
+    async function syncAdminFromWorkerSafe() {
+      const [ordersRes, verifyRes] = await Promise.all([
+        ezWorkerApi("/admin/orders"),
+        ezWorkerApi("/admin/verify-requests")
+      ]);
+      let changed = false;
+      if (Array.isArray(ordersRes?.items)) {
+        const map = new Map(state.orders.map(o => [String(o.id), o]));
+        ordersRes.items.forEach(o => map.set(String(o.id), { ...map.get(String(o.id)), ...o }));
+        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+        changed = true;
+      }
+      if (Array.isArray(verifyRes?.items)) {
+        state.verifyRequests = verifyRes.items;
+        changed = true;
+      }
+      if (changed) {
+        saveState();
+        if (!adminApp.classList.contains("hidden")) renderAdmin(false);
       }
     }
 
@@ -1022,7 +1034,7 @@
     function logout() {
       sendPresencePing(false);
       if (presenceTimer) clearInterval(presenceTimer);
-      if (adminOnlinePollTimer) clearInterval(adminOnlinePollTimer);
+      if (adminPollTimer) clearInterval(adminPollTimer);
       sessionStorage.removeItem("ez_role");
       sessionStorage.removeItem("ez_user");
       loginScreen.classList.remove("hidden");
@@ -1039,15 +1051,16 @@
         memberApp.classList.add("hidden");
         memberNav.classList.add("hidden");
         adminApp.classList.remove("hidden");
-        renderAdmin();
-        syncWorkerConfigAndOrdersSafe();
-        syncOnlineUsersSafe();
-        if (adminOnlinePollTimer) clearInterval(adminOnlinePollTimer);
-        adminOnlinePollTimer = setInterval(() => {
-          if (!adminApp.classList.contains("hidden")) syncOnlineUsersSafe();
+        renderAdmin(true);
+        if (adminPollTimer) clearInterval(adminPollTimer);
+        adminPollTimer = setInterval(() => {
+          if (!adminApp.classList.contains("hidden")) {
+            syncOnlineUsersSafe();
+            syncAdminFromWorkerSafe();
+          }
         }, 15000);
       } else {
-        if (adminOnlinePollTimer) clearInterval(adminOnlinePollTimer);
+        if (adminPollTimer) clearInterval(adminPollTimer);
         adminApp.classList.add("hidden");
         memberApp.classList.remove("hidden");
         memberNav.classList.remove("hidden");
@@ -1306,7 +1319,6 @@
       btn.onclick = () => document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" });
     });
 
-    // Admin
     function getOrderCategory(o) {
       const t = String(o.type || "").toLowerCase();
       if (o.kind === "withdraw" || t.includes("withdraw")) return "withdraw";
@@ -1337,12 +1349,12 @@
         }
       });
       state.lastBulkSummary = `${status}: ${matched}টি`;
-      saveState(); renderAdmin();
+      saveState(); renderAdmin(false);
       ezWorkerApi("/api/orders/bulk-decide", "POST", { status, category: selectedAdminCat, identifiers: raw });
       showCheck("ok", `✅ ${matched}টি অর্ডার ${status} হয়েছে।`);
       setTimeout(closeModal, 1100);
     }
-    function renderAdmin() {
+    function renderAdmin(shouldSync = true) {
       state = loadState();
       document.getElementById("statTotal").textContent = state.orders.length;
       document.getElementById("statPending").textContent = state.orders.filter(o => o.status === "Pending").length;
@@ -1351,7 +1363,7 @@
 
       document.getElementById("pendingCatGrid").innerHTML = ADMIN_CATEGORIES.map(cat => {
         const cnt = (cat.key === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === cat.key)).filter(o => o.status === "Pending").length;
-        return `<button type="button" class="cat-btn ${selectedAdminCat === cat.key ? "active" : ""}" onclick="selectedAdminCat='${cat.key}';renderAdmin();"><span>${cat.label}</span><span class="cat-badge">${cnt} Pending</span></button>`;
+        return `<button type="button" class="cat-btn ${selectedAdminCat === cat.key ? "active" : ""}" onclick="selectedAdminCat='${cat.key}';renderAdmin(false);"><span>${cat.label}</span><span class="cat-badge">${cnt} Pending</span></button>`;
       }).join("");
 
       const filtered = selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat);
@@ -1378,6 +1390,11 @@
       document.getElementById("payNumNagad").value = state.paymentNumbers.Nagad;
       document.getElementById("payNumUpay").value = state.paymentNumbers.Upay;
       document.getElementById("payNumBinance").value = state.paymentNumbers.Binance;
+
+      if (shouldSync) {
+        syncOnlineUsersSafe();
+        syncAdminFromWorkerSafe();
+      }
     }
     function updateOrderStatus(id, st, shouldSave = true) {
       const o = state.orders.find(x => x.id === id);
@@ -1385,7 +1402,7 @@
       o.status = st;
       if (st === "Completed" && o.kind !== "withdraw") { state.mainBal += Number(o.amount); state.todayBal += Number(o.amount); }
       if (st === "Rejected" && o.kind === "withdraw") { state.mainBal += Number(o.totalDeduction || o.amount); }
-      if (shouldSave) { saveState(); renderAdmin(); }
+      if (shouldSave) { saveState(); renderAdmin(false); }
       ezWorkerApi("/api/orders/decide", "POST", { id, status: st });
     }
     function updateVerifyStatus(id, st) {
@@ -1393,7 +1410,7 @@
       if (!r || r.status !== "Pending") return;
       r.status = st;
       if (st === "Approved") state.isVerified = true;
-      saveState(); renderAdmin();
+      saveState(); renderAdmin(false);
       ezWorkerApi("/api/verify/decide", "POST", { id, status: st });
     }
     function saveRates() {
@@ -1416,7 +1433,7 @@
     }
     function adminAddBalance() {
       const amt = Number(document.getElementById("adminAddBalInput").value);
-      if (amt > 0) { state.mainBal += amt; state.todayBal += amt; saveState(); adminAddBalInput.value = ""; renderAdmin(); alert("✅ ব্যালেন্স যোগ হয়েছে!"); }
+      if (amt > 0) { state.mainBal += amt; state.todayBal += amt; saveState(); adminAddBalInput.value = ""; renderAdmin(false); alert("✅ ব্যালেন্স যোগ হয়েছে!"); }
     }
     document.querySelectorAll(".admin-tab").forEach(btn => {
       btn.onclick = () => {
@@ -1424,6 +1441,7 @@
         btn.classList.add("active");
         ["adminSubs", "adminOnline", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
         if (btn.dataset.admintab === "adminOnline") syncOnlineUsersSafe();
+        if (btn.dataset.admintab === "adminSubs" || btn.dataset.admintab === "adminVerify") syncAdminFromWorkerSafe();
       };
     });
   </script>
