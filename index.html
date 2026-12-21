@@ -1526,9 +1526,10 @@
       const targets = new Set(raw.map(s => s.toLowerCase()));
       if (!targets.size) return showCheck("err", "❌ অন্তত ১টি UID দিন।");
       let matched = 0;
-      const list = selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat);
+      const list = (selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat))
+        .filter(o => o.status === "Pending");
       list.forEach(o => {
-        if (o.status === "Pending" && targets.has(String(o.uid || "").trim().toLowerCase())) {
+        if (targets.has(String(o.uid || "").trim().toLowerCase())) {
           updateOrderStatus(o.id, status, false);
           matched++;
         }
@@ -1541,17 +1542,18 @@
     }
     function renderAdmin(shouldSync = true) {
       state = loadState();
-      document.getElementById("statTotal").textContent = state.orders.length;
-      document.getElementById("statPending").textContent = state.orders.filter(o => o.status === "Pending").length;
+      const pendingOrders = state.orders.filter(o => o.status === "Pending");
+      document.getElementById("statTotal").textContent = pendingOrders.length;
+      document.getElementById("statPending").textContent = pendingOrders.length;
       document.getElementById("statVerify").textContent = state.verifyRequests.filter(r => r.status === "Pending").length;
       renderOnlineUsersList();
 
       document.getElementById("pendingCatGrid").innerHTML = ADMIN_CATEGORIES.map(cat => {
-        const cnt = (cat.key === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === cat.key)).filter(o => o.status === "Pending").length;
+        const cnt = (cat.key === "all" ? pendingOrders : pendingOrders.filter(o => getOrderCategory(o) === cat.key)).length;
         return `<button type="button" class="cat-btn ${selectedAdminCat === cat.key ? "active" : ""}" onclick="selectedAdminCat='${cat.key}';renderAdmin(false);"><span>${cat.label}</span><span class="cat-badge">${cnt} Pending</span></button>`;
       }).join("");
 
-      const filtered = selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat);
+      const filtered = (selectedAdminCat === "all" ? pendingOrders : pendingOrders.filter(o => getOrderCategory(o) === selectedAdminCat));
       document.getElementById("sheetDownloadBar").innerHTML = `
         <span>ক্যাটাগরি: <strong>${selectedAdminCat}</strong> (${filtered.length}টি)</span>
         <button type="button" class="btn-success" onclick="downloadXlsxSheet()">⬇ XLSX Download</button>
@@ -1562,8 +1564,8 @@
         <div class="sub-card">
           <div style="display:flex;justify-content:space-between;"><strong>${o.type} • ৳${o.amount}</strong><span>${o.status}</span></div>
           <div class="mono">${o.uid} — ${o.extra}</div>
-          ${o.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div>` : ""}
-        </div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো সাবমিশন নেই।</p>`;
+          <div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div>
+        </div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো পেন্ডিং সাবমিশন নেই।</p>`;
 
       document.getElementById("adminVerifyList").innerHTML = state.verifyRequests.map(r => `
         <div class="sub-card">
@@ -1585,11 +1587,14 @@
       }
     }
     function updateOrderStatus(id, st, shouldSave = true) {
-      const o = state.orders.find(x => x.id === id);
-      if (!o || o.status !== "Pending") return;
+      const idx = state.orders.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const o = state.orders[idx];
+      if (o.status !== "Pending") return;
       o.status = st;
       if (st === "Completed" && o.kind !== "withdraw") { state.mainBal += Number(o.amount); state.todayBal += Number(o.amount); }
       if (st === "Rejected" && o.kind === "withdraw") { state.mainBal += Number(o.totalDeduction || o.amount); }
+      state.orders.splice(idx, 1);
       if (shouldSave) { saveState(); renderAdmin(false); }
       ezWorkerApi("/api/orders/decide", "POST", { id, status: st });
     }
