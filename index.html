@@ -687,14 +687,13 @@
         </div>
         <div class="grid" id="servicesGrid"></div>
       </section>
+    </div>
 
+    <!-- ONLY SHOWN WHEN "VIP" IS CLICKED -->
+    <div id="memberVipTab" class="hidden">
       <section class="section" id="leaderSection">
         <div class="section-head"><h3>Top Earners</h3><span style="font-size:11px;color:#fde047;font-weight:700;">👑 VIP Ranking</span></div>
-        <div class="leader-list">
-          <div class="leader-card rank-1"><div class="leader-left"><div class="leader-rank-pill">#1</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">VIP</span><div class="leader-avatar" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);">RH</div></div><div class="leader-info"><strong>Rakibul Hasan</strong><small>Top Digital Earner</small></div></div><div class="leader-amt">৳4,850</div></div>
-          <div class="leader-card rank-2"><div class="leader-left"><div class="leader-rank-pill" style="color:#cbd5e1;">#2</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">TOP 2</span><div class="leader-avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">NJ</div></div><div class="leader-info"><strong>Nusrat Jahan</strong><small>Verified Member</small></div></div><div class="leader-amt">৳3,620</div></div>
-          <div class="leader-card rank-3"><div class="leader-left"><div class="leader-rank-pill" style="color:#fdba74;">#3</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">TOP 3</span><div class="leader-avatar" style="background:linear-gradient(135deg,#10b981,#0d9488);">TA</div></div><div class="leader-info"><strong>Tanvir Ahmed</strong><small>Verified Member</small></div></div><div class="leader-amt">৳2,910</div></div>
-        </div>
+        <div class="leader-list" id="vipLeaderboardList"></div>
       </section>
     </div>
 
@@ -747,7 +746,7 @@
 
   <nav class="bottom-nav hidden" id="memberNav">
     <button class="nav-btn active" data-tab="main" data-target="ordersSection">🏠<span>Home</span></button>
-    <button class="nav-btn" data-tab="main" data-target="servicesSection">👑<span>VIP</span></button>
+    <button class="nav-btn" data-tab="vip">👑<span>VIP</span></button>
     <button class="nav-donate" id="openDonate">Pay</button>
     <button class="nav-btn" data-tab="main" data-target="servicesSection">📦<span>Product</span></button>
     <button class="nav-btn" data-tab="account">👤<span>Account</span></button>
@@ -908,21 +907,61 @@
     ];
     const IG_HANDLES_BASE = ["rakib_bd", "nusrat_j", "tanvir_m", "sadia_a", "mehedi_h", "farhana_y", "shafiq_i", "mim_akt", "tariq_z", "arafat_r"];
 
+    const VIP_EARNERS = [
+      { rank: 1, badge: "VIP", initials: "RH", name: "Rakibul Hasan", role: "Top Digital Earner", amount: "৳4,850", bg: "linear-gradient(135deg,#0ea5e9,#2563eb)" },
+      { rank: 2, badge: "TOP 2", initials: "NJ", name: "Nusrat Jahan", role: "Verified Member", amount: "৳3,620", bg: "linear-gradient(135deg,#ec4899,#8b5cf6)" },
+      { rank: 3, badge: "TOP 3", initials: "TA", name: "Tanvir Ahmed", role: "Verified Member", amount: "৳2,910", bg: "linear-gradient(135deg,#10b981,#0d9488)" },
+      { rank: 4, badge: "VIP", initials: "SA", name: "Sadia Afrin", role: "Verified Member", amount: "৳2,740", bg: "linear-gradient(135deg,#6366f1,#3b82f6)" },
+      { rank: 5, badge: "VIP", initials: "MH", name: "Mehedi Hasan", role: "Top Digital Earner", amount: "৳2,615", bg: "linear-gradient(135deg,#f59e0b,#ea580c)" },
+      { rank: 6, badge: "VIP", initials: "FY", name: "Farhana Yasmin", role: "Verified Member", amount: "৳2,490", bg: "linear-gradient(135deg,#14b8a6,#0284c7)" },
+      { rank: 7, badge: "VIP", initials: "SI", name: "Shafiqul Islam", role: "Verified Member", amount: "৳2,360", bg: "linear-gradient(135deg,#8b5cf6,#ec4899)" },
+      { rank: 8, badge: "VIP", initials: "MA", name: "Mim Akter", role: "Top Digital Earner", amount: "৳2,240", bg: "linear-gradient(135deg,#0ea5e9,#10b981)" },
+      { rank: 9, badge: "VIP", initials: "TZ", name: "Tariqul Zaman", role: "Verified Member", amount: "৳2,125", bg: "linear-gradient(135deg,#f97316,#e11d48)" },
+      { rank: 10, badge: "VIP", initials: "AR", name: "Arafat Rahman", role: "Verified Member", amount: "৳2,010", bg: "linear-gradient(135deg,#3b82f6,#6366f1)" },
+      { rank: 11, badge: "VIP", initials: "SK", name: "Sumaiya Khatun", role: "Verified Member", amount: "৳1,895", bg: "linear-gradient(135deg,#06b6d4,#2563eb)" },
+      { rank: 12, badge: "VIP", initials: "NH", name: "Nabil Hossain", role: "Top Digital Earner", amount: "৳1,780", bg: "linear-gradient(135deg,#a855f7,#6366f1)" },
+      { rank: 13, badge: "VIP", initials: "RB", name: "Rafiul Islam", role: "Verified Member", amount: "৳1,660", bg: "linear-gradient(135deg,#16a34a,#0f766e)" },
+      { rank: 14, badge: "VIP", initials: "TB", name: "Tasnim Begum", role: "Verified Member", amount: "৳1,545", bg: "linear-gradient(135deg,#ec4899,#f43f5e)" },
+      { rank: 15, badge: "VIP", initials: "IM", name: "Imran Mahmud", role: "Verified Member", amount: "৳1,430", bg: "linear-gradient(135deg,#0284c7,#4f46e5)" },
+      { rank: 16, badge: "VIP", initials: "JN", name: "Jannatul Naim", role: "Top Digital Earner", amount: "৳1,320", bg: "linear-gradient(135deg,#d97706,#b45309)" },
+      { rank: 17, badge: "VIP", initials: "HS", name: "Hasibul Sarkar", role: "Verified Member", amount: "৳1,215", bg: "linear-gradient(135deg,#0d9488,#1d4ed8)" },
+      { rank: 18, badge: "VIP", initials: "LB", name: "Lamia Akter", role: "Verified Member", amount: "৳1,110", bg: "linear-gradient(135deg,#7c3aed,#db2777)" },
+      { rank: 19, badge: "VIP", initials: "SD", name: "Sajib Das", role: "Verified Member", amount: "৳1,005", bg: "linear-gradient(135deg,#2563eb,#0891b2)" },
+      { rank: 20, badge: "VIP", initials: "MR", name: "Mahmudul Hasan", role: "Verified Member", amount: "৳920", bg: "linear-gradient(135deg,#ea580c,#9333ea)" }
+    ];
+
+    function renderVipLeaderboard() {
+      const box = document.getElementById("vipLeaderboardList");
+      if (!box) return;
+      box.innerHTML = VIP_EARNERS.map(u => {
+        const rankClass = u.rank === 1 ? " rank-1" : (u.rank === 2 ? " rank-2" : (u.rank === 3 ? " rank-3" : ""));
+        const pillColor = u.rank === 1 ? "" : (u.rank === 2 ? ' style="color:#cbd5e1;"' : (u.rank === 3 ? ' style="color:#fdba74;"' : ""));
+        return `<div class="leader-card${rankClass}"><div class="leader-left"><div class="leader-rank-pill"${pillColor}>#${u.rank}</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">${u.badge}</span><div class="leader-avatar" style="background:${u.bg};">${u.initials}</div></div><div class="leader-info"><strong>${u.name}</strong><small>${u.role}</small></div></div><div class="leader-amt">${u.amount}</div></div>`;
+      }).join("");
+    }
+
     function setMemberTab(tabName, scrollTargetId = "") {
       const isAccount = tabName === "account";
-      document.getElementById("memberMainTab").classList.toggle("hidden", isAccount);
+      const isVip = tabName === "vip";
+      document.getElementById("memberMainTab").classList.toggle("hidden", isAccount || isVip);
+      document.getElementById("memberVipTab").classList.toggle("hidden", !isVip);
       document.getElementById("memberAccountTab").classList.toggle("hidden", !isAccount);
 
       document.querySelectorAll("#memberNav .nav-btn").forEach(btn => {
         if (isAccount) {
           btn.classList.toggle("active", btn.dataset.tab === "account");
+        } else if (isVip) {
+          btn.classList.toggle("active", btn.dataset.tab === "vip");
         } else {
           const match = btn.dataset.tab === "main" && (!scrollTargetId || btn.dataset.target === scrollTargetId);
           btn.classList.toggle("active", match);
         }
       });
 
-      if (isAccount) {
+      if (isVip) {
+        renderVipLeaderboard();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (isAccount) {
         renderAccountSection();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (scrollTargetId) {
@@ -1617,6 +1656,7 @@
 
       renderOrdersTable();
       renderAccountSection();
+      renderVipLeaderboard();
 
       const gridEl = document.getElementById("servicesGrid"); gridEl.innerHTML = "";
       SERVICES.forEach(([icon, name]) => {
