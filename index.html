@@ -277,6 +277,57 @@
       padding: 2px 8px; border-radius: 999px; font-weight: 600;
     }
 
+    /* ===== Bangladesh Live Digital Clock Widget ===== */
+    .bd-clock-card {
+      background: linear-gradient(145deg, #0b1c3a, #102a56 55%, #091429);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(2, 8, 23, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.08);
+    }
+    .bd-clock-day {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .bd-clock-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(36px, 9vw, 52px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 1.5px;
+      color: #f8fafc;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+    }
+    .bd-clock-ampm {
+      font-size: 16px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .bd-clock-date {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+    .bd-clock-zone {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
     /* Premium Services Grid */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (min-width: 480px) { .grid { grid-template-columns: repeat(4, 1fr); } }
@@ -594,35 +645,6 @@
       50%      { color: #a5f3fc; text-shadow: 0 0 12px rgba(34, 211, 238, 0.42); }
     }
 
-    /* ===== Falling Flowers & Leaves Layer ===== */
-    .petals-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 15;
-    }
-    .petal {
-      position: absolute;
-      top: -40px;
-      opacity: 0.72;
-      user-select: none;
-      will-change: transform;
-      animation: petalFall linear infinite;
-    }
-    @keyframes petalFall {
-      0% {
-        transform: translate3d(0, -10vh, 0) rotate(0deg);
-        opacity: 0;
-      }
-      12% { opacity: 0.72; }
-      88% { opacity: 0.65; }
-      100% {
-        transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.78);
@@ -650,8 +672,6 @@
   </style>
 </head>
 <body>
-  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
-
   <!-- ================= LOGIN SCREEN ================= -->
   <div class="login-screen" id="loginScreen">
     <div class="login-box">
@@ -747,12 +767,16 @@
       </div>
     </section>
 
-    <!-- Member Auto Reports -->
-    <section class="section" id="memberReportsSection">
-      <div class="section-head">
-        <h3>অটো রিপোর্ট (Approve / Reject)</h3>
+    <!-- Bangladesh Live Digital Clock -->
+    <section class="section" id="bdClockSection">
+      <div class="bd-clock-card" aria-live="polite">
+        <div class="bd-clock-day" id="bdClockDay">সোমবার</div>
+        <div class="bd-clock-time">
+          <span id="bdClockTime">--:--:--</span><span class="bd-clock-ampm" id="bdClockAmPm"></span>
+        </div>
+        <div class="bd-clock-date" id="bdClockDate">লোড হচ্ছে...</div>
+        <div class="bd-clock-zone">Bangladesh Standard Time • GMT+6</div>
       </div>
-      <div id="memberReportsList"></div>
     </section>
 
     <!-- Services Grid -->
@@ -1673,16 +1697,53 @@
         tbody.appendChild(tr);
       });
     }
-    function renderMemberReports() {
-      const box = document.getElementById("memberReportsList");
-      if (!box) return;
-      if (!state.memberReports?.length) { box.innerHTML = `<p style="color:var(--muted);font-size:12px;">এখনো কোনো রিপোর্ট আসেনি।</p>`; return; }
-      box.innerHTML = state.memberReports.slice(0, 12).map(r => `
-        <div class="report-item">
-          <div><strong>${r.uid}</strong> • <span style="color:var(--muted);font-size:11px;">${r.type}</span><div style="font-size:11px;color:var(--muted);">${r.note} • ${r.time}</div></div>
-          <span class="${r.status === "Completed" ? "pill-done" : "pill-reject"}">${r.status}</span>
-        </div>`).join("");
+
+    // ======= BANGLADESH LIVE CLOCK =======
+    function updateBangladeshClock() {
+      const dayEl = document.getElementById("bdClockDay");
+      const timeEl = document.getElementById("bdClockTime");
+      const ampmEl = document.getElementById("bdClockAmPm");
+      const dateEl = document.getElementById("bdClockDate");
+      if (!dayEl || !timeEl || !dateEl) return;
+
+      const now = new Date();
+      const tz = "Asia/Dhaka";
+
+      const weekdayBn = new Intl.DateTimeFormat("bn-BD", {
+        timeZone: tz,
+        weekday: "long"
+      }).format(now);
+
+      const dateBn = new Intl.DateTimeFormat("bn-BD", {
+        timeZone: tz,
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).formatToParts(now);
+
+      const getPart = (type) => parts.find((p) => p.type === type)?.value || "";
+      const hh = getPart("hour");
+      const mm = getPart("minute");
+      const ss = getPart("second");
+      const period = getPart("dayPeriod");
+
+      dayEl.textContent = weekdayBn;
+      timeEl.textContent = `${hh}:${mm}:${ss}`;
+      if (ampmEl) ampmEl.textContent = period;
+      dateEl.textContent = dateBn;
     }
+
+    updateBangladeshClock();
+    setInterval(updateBangladeshClock, 1000);
+
     setInterval(() => { stepTickerRows(); if (!memberApp.classList.contains("hidden")) renderOrdersTable(); }, 2000);
 
     function renderMember() {
@@ -1719,7 +1780,7 @@
       }
 
       renderOrdersTable();
-      renderMemberReports();
+      updateBangladeshClock();
 
       const gridEl = document.getElementById("servicesGrid");
       gridEl.innerHTML = "";
@@ -1975,35 +2036,6 @@
         });
       };
     });
-
-    // ===== Falling Flowers & Leaves Effect =====
-    (function initFallingPetals() {
-      const layer = document.getElementById("petalsLayer");
-      if (!layer) return;
-
-      const items = ["🌸", "🌺", "🌼", "🍃", "🍂", "🌷", "🍀"];
-      const count = 16;
-
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("span");
-        el.className = "petal";
-        el.textContent = items[Math.floor(Math.random() * items.length)];
-
-        const left = Math.random() * 100;
-        const size = 12 + Math.random() * 10;
-        const duration = 9 + Math.random() * 9;
-        const delay = -Math.random() * 15;
-        const drift = (Math.random() * 90 - 45).toFixed(0) + "px";
-
-        el.style.left = left + "%";
-        el.style.fontSize = size + "px";
-        el.style.animationDuration = duration + "s";
-        el.style.animationDelay = delay + "s";
-        el.style.setProperty("--drift", drift);
-
-        layer.appendChild(el);
-      }
-    })();
   </script>
 </body>
 </html>
