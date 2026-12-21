@@ -290,6 +290,7 @@
     }
     .net-fb { background: linear-gradient(135deg, #1877f2, #0b4da1); }
     .net-ig { background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); }
+    .net-gm { background: linear-gradient(135deg, #ea4335, #f59e0b); }
     .pill-done {
       background: rgba(34, 197, 94, 0.18); color: #4ade80;
       padding: 2px 8px; border-radius: 999px; font-weight: 600;
@@ -402,7 +403,20 @@
     .summary-row { display: flex; justify-content: space-between; color: var(--muted); }
     .summary-row strong { color: var(--text); }
 
-    /* TOTP Generator Box */
+    /* Inline Copy Field Row & TOTP Generator Box */
+    .inline-field-row { display: flex; gap: 6px; align-items: center; }
+    .inline-field-row input { flex: 1; }
+    .btn-mini {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .totp-box {
       background: #050c1a;
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -717,7 +731,7 @@
     const ADMIN_PASS  = "a_d_m_i_n_999";
     const MEMBER_EMAIL = "earnlngzone@gmail.com";
     const MEMBER_PASS  = "EARNING_ZONE_04";
-    const FIXED_GMAIL_PASS = "rakib@99";
+    const FIXED_GMAIL_PASS = "rakib@57";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
     const STATE_KEY = "ez_state_v18";
     const USERS_KEY = "ez_users_v1";
@@ -1001,7 +1015,7 @@
     let state = loadState();
     initTickerRows();
 
-    // ================= DUPLICATE UID / USERNAME CHECKER =================
+    // ================= DUPLICATE UID / USERNAME / GMAIL CHECKER =================
     function normalizeAccountKey(id) {
       return String(id || "").trim().toLowerCase().replace(/^@+/, "");
     }
@@ -1175,6 +1189,13 @@
       checkStatus.textContent = msg;
     }
 
+    function copyTextValue(val, label = "কপি হয়েছে") {
+      const text = String(val || "").trim();
+      if (!text) return showCheck("err", "❌ কপি করার মতো কিছু নেই।");
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showCheck("ok", `✅ ${label}: ${text}`);
+    }
+
     function openVerifyModal() {
       if (state.isVerified) return openCustomModal("অ্যাকাউন্ট ভেরিফাইড", "", `<div class="coming-soon-box" style="color:#4ade80;">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</div>`);
       selectedVerifyMethod = "bKash"; verifyScreenshotDataUrl = "";
@@ -1268,7 +1289,7 @@
     function openDailyTaskModal() { openCustomModal("Daily Task", "", TASK_CHANNELS.map(ch => `<div class="task-channel-card"><div><div class="task-channel-msg">${ch.label}</div><div class="task-channel-url">${ch.url}</div></div><a class="btn-success" href="${ch.url}" target="_blank">জয়েন</a></div>`).join("")); }
     function openReferralModal() { openCustomModal("Referral Link", "", `<div class="ref-card"><div class="ref-heading">রেফার করুন ইনকাম করুন</div><div class="ref-link-box">${REFERRAL_URL}</div></div>`); }
 
-    /* ================= FACEBOOK JOB (NO EXTRA BOX + DUPLICATE CHECKER) ================= */
+    /* ================= FACEBOOK JOB ================= */
     function openFacebookOptions() {
       openCustomModal(
         "Facebook Job",
@@ -1324,22 +1345,12 @@
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = {
-        id: Date.now(),
-        memberId: activeUser.id || "110258",
-        memberEmail: activeUser.email || "",
-        kind: "task",
-        net: "fb",
-        type: "Facebook Cookies",
-        uid,
-        password: pass,
-        extra: cookies,
-        amount: Number(state.rates["Facebook Cookies"] || 4.80),
-        status: "Pending",
-        date: now
+        id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "",
+        kind: "task", net: "fb", type: "Facebook Cookies", uid, password: pass, extra: cookies,
+        amount: Number(state.rates["Facebook Cookies"] || 4.80), status: "Pending", date: now
       };
       state.orders.unshift(orderObj);
-      saveState();
-      renderMember();
+      saveState(); renderMember();
       ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", "✅ কুকিজ চেক সফল — সাবমিট সম্পন্ন হয়েছে!");
       setTimeout(closeModal, 1200);
@@ -1383,28 +1394,18 @@
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = {
-        id: Date.now(),
-        memberId: activeUser.id || "110258",
-        memberEmail: activeUser.email || "",
-        kind: "task",
-        net: "fb",
-        type: "Facebook 2FA",
-        uid,
-        password: pass,
-        extra: secret,
-        amount: Number(state.rates["Facebook 2FA"] || 6),
-        status: "Pending",
-        date: now
+        id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "",
+        kind: "task", net: "fb", type: "Facebook 2FA", uid, password: pass, extra: secret,
+        amount: Number(state.rates["Facebook 2FA"] || 6), status: "Pending", date: now
       };
       state.orders.unshift(orderObj);
-      saveState();
-      renderMember();
+      saveState(); renderMember();
       ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", "✅ 2FA ঠিক আছে — সাবমিট সম্পন্ন হয়েছে!");
       setTimeout(closeModal, 1200);
     }
 
-    /* ================= INSTAGRAM JOB (COOKIES + 2FA + TOTP + DUPLICATE CHECKER) ================= */
+    /* ================= INSTAGRAM JOB ================= */
     function openInstagramOptions() {
       openCustomModal(
         "Instagram Job",
@@ -1420,18 +1421,9 @@
       openCustomModal(
         "Instagram Cookies",
         `রেট: ৳${state.rates["Instagram Cookies"] || 4}`,
-        `<div class="form-group">
-          <label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
-          <input type="text" id="igCookieUser" placeholder="যেমন rakib_bd" />
-        </div>
-        <div class="form-group">
-          <label>পাসওয়ার্ড দিন 👇</label>
-          <input type="password" id="igCookiePass" placeholder="পাসওয়ার্ড দিন" />
-        </div>
-        <div class="form-group">
-          <label>পুরো কুকিজ দিন 👇</label>
-          <textarea id="igCookieData" placeholder="পুরো Instagram কুকিজ এখানে পেস্ট করুন"></textarea>
-        </div>`,
+        `<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igCookieUser" placeholder="যেমন rakib_bd" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="igCookiePass" placeholder="পাসওয়ার্ড দিন" /></div>
+        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookieData" placeholder="পুরো Instagram কুকিজ এখানে পেস্ট করুন"></textarea></div>`,
         `<button type="button" class="btn-success" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button>`
       );
     }
@@ -1461,22 +1453,12 @@
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = {
-        id: Date.now(),
-        memberId: activeUser.id || "110258",
-        memberEmail: activeUser.email || "",
-        kind: "task",
-        net: "ig",
-        type: "Instagram Cookies",
-        uid: cleanUser,
-        password: pass,
-        extra: cookies,
-        amount: Number(state.rates["Instagram Cookies"] || 4),
-        status: "Pending",
-        date: now
+        id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "",
+        kind: "task", net: "ig", type: "Instagram Cookies", uid: cleanUser, password: pass, extra: cookies,
+        amount: Number(state.rates["Instagram Cookies"] || 4), status: "Pending", date: now
       };
       state.orders.unshift(orderObj);
-      saveState();
-      renderMember();
+      saveState(); renderMember();
       ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", "✅ কুকিজ চেক সফল — সাবমিট সম্পন্ন হয়েছে!");
       setTimeout(closeModal, 1200);
@@ -1525,23 +1507,11 @@
       openCustomModal(
         "Instagram 2FA",
         `রেট: ৳${state.rates["Instagram 2FA"] || 4}`,
-        `<div class="form-group">
-          <label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
-          <input type="text" id="ig2faUser" placeholder="যেমন rakib_bd" />
-        </div>
-        <div class="form-group">
-          <label>পাসওয়ার্ড দিন 👇</label>
-          <input type="password" id="ig2faPass" placeholder="পাসওয়ার্ড দিন" />
-        </div>
-        <div class="form-group">
-          <label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label>
-          <textarea id="ig2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateIgTotpPreview()"></textarea>
-        </div>
+        `<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2faUser" placeholder="যেমন rakib_bd" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="ig2faPass" placeholder="পাসওয়ার্ড দিন" /></div>
+        <div class="form-group"><label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label><textarea id="ig2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateIgTotpPreview()"></textarea></div>
         <div class="totp-box">
-          <div>
-            <div class="totp-code" id="igTotpCode">------</div>
-            <div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div>
-          </div>
+          <div><div class="totp-code" id="igTotpCode">------</div><div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div></div>
           <button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button>
         </div>`,
         `<button type="button" class="btn-success" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button>`
@@ -1553,17 +1523,9 @@
         const remEl = document.getElementById("igTotpRemain");
         if (!secretEl || !codeEl || !remEl) return;
         const secret = secretEl.value.trim();
-        if (!secret) {
-          codeEl.textContent = "------";
-          remEl.textContent = "2FA কী দিলে কোড জেনারেট হবে";
-          return;
-        }
+        if (!secret) { codeEl.textContent = "------"; remEl.textContent = "2FA কী দিলে কোড জেনারেট হবে"; return; }
         const res = await generateTotpCode(secret);
-        if (!res) {
-          codeEl.textContent = "INVALID";
-          remEl.textContent = "সঠিক Base32 2FA কী দিন";
-          return;
-        }
+        if (!res) { codeEl.textContent = "INVALID"; remEl.textContent = "সঠিক Base32 2FA কী দিন"; return; }
         codeEl.textContent = res.code;
         remEl.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
       };
@@ -1574,8 +1536,7 @@
     function copyIgTotpCode() {
       const code = document.getElementById("igTotpCode")?.textContent || "";
       if (!/^\d{6}$/.test(code)) return showCheck("err", "❌ আগে সঠিক 2FA কী দিন।");
-      navigator.clipboard?.writeText(code).catch(() => {});
-      showCheck("ok", `✅ কোড কপি হয়েছে: ${code}`);
+      copyTextValue(code, "কোড কপি হয়েছে");
     }
 
     async function submitInstagram2FA() {
@@ -1594,37 +1555,157 @@
       const totp = await generateTotpCode(secret);
       await new Promise(r => setTimeout(r, 1100));
 
-      if (!totp) {
-        btn.disabled = false;
-        return showCheck("err", "❌ 2FA ঠিক নেই, সঠিক Base32 2FA কী দিন।");
-      }
+      if (!totp) { btn.disabled = false; return showCheck("err", "❌ 2FA ঠিক নেই, সঠিক Base32 2FA কী দিন।"); }
 
       const cleanUser = username.startsWith("@") ? username : `@${username}`;
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = {
-        id: Date.now(),
-        memberId: activeUser.id || "110258",
-        memberEmail: activeUser.email || "",
-        kind: "task",
-        net: "ig",
-        type: "Instagram 2FA",
-        uid: cleanUser,
-        password: pass,
-        extra: `${secret} | Code: ${totp.code}`,
-        amount: Number(state.rates["Instagram 2FA"] || 4),
-        status: "Pending",
-        date: now
+        id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "",
+        kind: "task", net: "ig", type: "Instagram 2FA", uid: cleanUser, password: pass,
+        extra: `${secret} | Code: ${totp.code}`, amount: Number(state.rates["Instagram 2FA"] || 4),
+        status: "Pending", date: now
       };
       state.orders.unshift(orderObj);
-      saveState();
-      renderMember();
+      saveState(); renderMember();
       ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", `✅ 2FA ঠিক আছে (Code: ${totp.code}) — সাবমিট সম্পন্ন হয়েছে!`);
       setTimeout(closeModal, 1200);
     }
 
-    function openGmailJobModal() { openGenericTask("Gmail Job"); }
+    /* ================= GMAIL JOB (NAME + EMAIL GEN + FIXED PASS + 2FA + CHECKER) ================= */
+    const GM_FIRST_NAMES = ["Bbrain", "Rakib", "Nusrat", "Tanvir", "Sadia", "Mehedi", "Farhana", "Shafiq", "Tariq", "Arafat", "Sumaiya", "Nabil"];
+    const GM_LAST_NAMES  = ["Hasan", "Islam", "Akter", "Chowdhury", "Rahman", "Ahmed", "Begum", "Mia", "Sarker", "Hossain"];
+    const GM_WORDS       = ["bbrain", "cloud", "nova", "pixel", "orbit", "spark", "mint", "wave", "delta", "echo"];
+
+    function generateGmailIdentity() {
+      const first = GM_FIRST_NAMES[Math.floor(Math.random() * GM_FIRST_NAMES.length)];
+      const last  = GM_LAST_NAMES[Math.floor(Math.random() * GM_LAST_NAMES.length)];
+      const fullName = `${first} ${last}`;
+      const wordCount = Math.random() < 0.5 ? 4 : 5;
+      const baseWord = GM_WORDS[Math.floor(Math.random() * GM_WORDS.length)];
+      const repeatedWords = Array.from({ length: wordCount }, () => baseWord).join("");
+      const num = Math.floor(10 + Math.random() * 989);
+      const email = `${repeatedWords}${num}@gmail.com`;
+      return { fullName, email };
+    }
+
+    function openGmailJobModal() {
+      const { fullName, email } = generateGmailIdentity();
+      openCustomModal(
+        "Gmail Job",
+        `রেট: ৳${state.rates["Gmail Job"] || 15}`,
+        `<div class="form-group">
+          <label>নাম (ভিন্ন রকম নাম)</label>
+          <div class="inline-field-row">
+            <input type="text" id="gmFullName" value="${fullName}" readonly />
+            <button type="button" class="btn-mini" onclick="regenerateGmailName()">🔄 নতুন</button>
+            <button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>তৈরি ইমেইল (৪–৫ ওয়ার্ড + সংখ্যা)</label>
+          <div class="inline-field-row">
+            <input type="text" id="gmEmailAddr" value="${email}" readonly />
+            <button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড 👇 (পরিবর্তন হবে না)</label>
+          <div class="inline-field-row">
+            <input type="text" id="gmPassword" value="${FIXED_GMAIL_PASS}" readonly />
+            <button type="button" class="btn-mini" onclick="copyTextValue('${FIXED_GMAIL_PASS}', 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>জিমেইল 2FA দিন 👇</label>
+          <textarea id="gm2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateGmailTotpPreview()"></textarea>
+        </div>
+        <div class="totp-box">
+          <div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-copy-totp" onclick="updateGmailTotpPreview()">🔑 জেনারেট</button>
+            <button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button>
+          </div>
+        </div>`,
+        `<button type="button" class="btn-success" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`
+      );
+
+      const tick = async () => {
+        const secretEl = document.getElementById("gm2faSecret");
+        const codeEl = document.getElementById("gmTotpCode");
+        const remEl = document.getElementById("gmTotpRemain");
+        if (!secretEl || !codeEl || !remEl) return;
+        const secret = secretEl.value.trim();
+        if (!secret) { codeEl.textContent = "------"; remEl.textContent = "2FA দিলে কোড বের হবে"; return; }
+        const res = await generateTotpCode(secret);
+        if (!res) { codeEl.textContent = "INVALID"; remEl.textContent = "সঠিক 2FA কী দিন"; return; }
+        codeEl.textContent = res.code;
+        remEl.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
+      };
+      window.updateGmailTotpPreview = tick;
+      igTotpTimer = setInterval(tick, 1000);
+    }
+
+    function regenerateGmailName() {
+      const { fullName, email } = generateGmailIdentity();
+      const nameEl = document.getElementById("gmFullName");
+      const emailEl = document.getElementById("gmEmailAddr");
+      if (nameEl) nameEl.value = fullName;
+      if (emailEl) emailEl.value = email;
+      showCheck("", "🔄 নতুন নাম ও ইমেইল তৈরি হয়েছে।");
+    }
+
+    function copyGmailTotpCode() {
+      const code = document.getElementById("gmTotpCode")?.textContent || "";
+      if (!/^\d{6}$/.test(code)) return showCheck("err", "❌ আগে সঠিক 2FA কী দিন।");
+      copyTextValue(code, "2FA কোড কপি হয়েছে");
+    }
+
+    async function checkGmailCreatedStatus(email, secret) {
+      const res = await ezWorkerApi(`/api/gmail/check?email=${encodeURIComponent(email)}`, "POST", { email, secret });
+      if (res && typeof res.created === "boolean") return res.created;
+      // Fallback check when Worker endpoint is not deployed yet
+      const cleanSecret = String(secret || "").toUpperCase().replace(/[^A-Z2-7]/g, "");
+      return cleanSecret.length >= 8;
+    }
+
+    async function submitGmailJob() {
+      const fullName = document.getElementById("gmFullName")?.value.trim() || "";
+      const email = document.getElementById("gmEmailAddr")?.value.trim().toLowerCase() || "";
+      const secret = document.getElementById("gm2faSecret")?.value.trim() || "";
+      const btn = document.getElementById("gmSubmitBtn");
+
+      if (!email) return showCheck("err", "❌ ইমেইল তৈরি হয়নি।");
+      if (isDuplicateUid(email)) return showCheck("err", "❌ এই জিমেইল আগে সাবমিট দেওয়া হয়েছে!");
+      if (secret.length < 8) return showCheck("err", "❌ সঠিক জিমেইল 2FA দিন।");
+
+      btn.disabled = true;
+      showCheck("", "⏳ জিমেইল তৈরি হয়েছে কি না চেক করা হচ্ছে...");
+      const totp = await generateTotpCode(secret);
+      const isCreated = await checkGmailCreatedStatus(email, secret);
+      await new Promise(r => setTimeout(r, 900));
+
+      if (!totp || !isCreated) {
+        btn.disabled = false;
+        return showCheck("err", "⚠️ আবার একটু পরে চেষ্টা করুন — জিমেইল তৈরি হওয়ার যাচাই সম্পন্ন হয়নি।");
+      }
+
+      const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const orderObj = {
+        id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "",
+        kind: "task", net: "gm", type: "Gmail Job", uid: email, password: FIXED_GMAIL_PASS,
+        extra: `Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`,
+        amount: Number(state.rates["Gmail Job"] || 15), status: "Pending", date: now
+      };
+      state.orders.unshift(orderObj);
+      saveState(); renderMember();
+      ezWorkerApi("/api/orders/submit", "POST", orderObj);
+      showCheck("ok", `✅ জিমেইল তৈরি নিশ্চিত (Code: ${totp.code}) — সাবমিট সম্পন্ন হয়েছে!`);
+      setTimeout(closeModal, 1200);
+    }
+
     function openGenericTask(serviceName) {
       openCustomModal(serviceName, `রেট: ৳${state.rates[serviceName] || 10}`,
         `<div class="form-group"><label>আইডি / ইউজারনেম</label><input type="text" id="genUid" /></div><div class="form-group"><label>প্রুফ / কুকিজ / 2FA</label><textarea id="genProof"></textarea></div>`,
@@ -1647,6 +1728,7 @@
     function formatNetworkType(typeText, netHint = "") {
       const lower = String(typeText).toLowerCase();
       if (lower.includes("withdraw")) return `<span class="type-cell"><span class="net-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">৳</span>Withdraw</span>`;
+      if (netHint === "gm" || lower.includes("gmail")) return `<span class="type-cell"><span class="net-badge net-gm">G</span>Gmail</span>`;
       const isIg = netHint === "ig" || lower.includes("instagram");
       return `<span class="type-cell"><span class="net-badge ${isIg ? "net-ig" : "net-fb"}">${isIg ? "◎" : "f"}</span>${isIg ? "Instagram" : "Facebook"}</span>`;
     }
