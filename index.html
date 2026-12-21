@@ -402,26 +402,6 @@
     .summary-row { display: flex; justify-content: space-between; color: var(--muted); }
     .summary-row strong { color: var(--text); }
 
-    /* 2FA Generated Code Box */
-    .otp-box {
-      background: #050c1a;
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .otp-code {
-      font-family: monospace;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #4ade80;
-    }
-
     /* Admin */
     .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
@@ -988,6 +968,13 @@
     let state = loadState();
     initTickerRows();
 
+    // ================= DUPLICATE UID CHECKER =================
+    function isDuplicateUid(uid) {
+      const clean = String(uid || "").trim().toLowerCase();
+      if (!clean) return false;
+      return state.orders.some(o => o.kind !== "withdraw" && String(o.uid || "").trim().toLowerCase() === clean);
+    }
+
     const loginScreen = document.getElementById("loginScreen");
     const memberApp = document.getElementById("memberApp");
     const memberNav = document.getElementById("memberNav");
@@ -1234,7 +1221,7 @@
     function openDailyTaskModal() { openCustomModal("Daily Task", "", TASK_CHANNELS.map(ch => `<div class="task-channel-card"><div><div class="task-channel-msg">${ch.label}</div><div class="task-channel-url">${ch.url}</div></div><a class="btn-success" href="${ch.url}" target="_blank">জয়েন</a></div>`).join("")); }
     function openReferralModal() { openCustomModal("Referral Link", "", `<div class="ref-card"><div class="ref-heading">রেফার করুন ইনকাম করুন</div><div class="ref-link-box">${REFERRAL_URL}</div></div>`); }
 
-    /* ================= FACEBOOK JOB (ONLY THIS FLOW UPDATED) ================= */
+    /* ================= FACEBOOK JOB (NO EXTRA BOX + DUPLICATE CHECKER) ================= */
     function openFacebookOptions() {
       openCustomModal(
         "Facebook Job",
@@ -1273,6 +1260,7 @@
       const btn = document.getElementById("fbCookieSubmitBtn");
 
       if (!/^\d{5,20}$/.test(uid)) return showCheck("err", "❌ সঠিক ফেসবুক UID দিন (যেমন 61597669149534)।");
+      if (isDuplicateUid(uid)) return showCheck("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে, আর সাবমিট দিতে পারবেন না!");
       if (!pass) return showCheck("err", "❌ পাসওয়ার্ড দিন।");
       if (cookies.length < 10) return showCheck("err", "❌ পুরো কুকিজ দিন।");
 
@@ -1325,50 +1313,9 @@
         <div class="form-group">
           <label>পুরো ফেসবুক 2FA দিন 👇</label>
           <textarea id="fb2faSecret" placeholder="পুরো 2FA কী / কোড এখানে দিন"></textarea>
-        </div>
-        <div class="otp-box hidden" id="fb2faOtpBox">
-          <div>
-            <div style="font-size:11px;color:#8ea5c4;">Generated 2FA Code</div>
-            <div class="otp-code" id="fb2faOtpCode">------</div>
-          </div>
-          <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;font-size:12px;" onclick="copyFb2faCode()">কপি</button>
         </div>`,
         `<button type="button" class="btn-success" id="fb2faSubmitBtn" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button>`
       );
-    }
-
-    function base32ToBytes(base32) {
-      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-      const cleaned = base32.replace(/[^A-Z2-7]/gi, "").toUpperCase();
-      if (!cleaned) return null;
-      let bits = "";
-      for (const ch of cleaned) {
-        const idx = alphabet.indexOf(ch);
-        if (idx < 0) return null;
-        bits += idx.toString(2).padStart(5, "0");
-      }
-      const bytes = [];
-      for (let i = 0; i + 8 <= bits.length; i += 8) {
-        bytes.push(parseInt(bits.slice(i, i + 8), 2));
-      }
-      return new Uint8Array(bytes);
-    }
-
-    async function generateFbTotpCode(secret) {
-      const keyBytes = base32ToBytes(secret);
-      if (!keyBytes || keyBytes.length === 0) {
-        return String(Math.floor(100000 + Math.random() * 900000));
-      }
-      const counter = Math.floor(Date.now() / 1000 / 30);
-      const buf = new ArrayBuffer(8);
-      new DataView(buf).setUint32(4, counter);
-      const cryptoKey = await crypto.subtle.importKey(
-        "raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]
-      );
-      const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, buf));
-      const offset = sig[sig.length - 1] & 0x0f;
-      const code = ((sig[offset] & 0x7f) << 24) | (sig[offset + 1] << 16) | (sig[offset + 2] << 8) | sig[offset + 3];
-      return String(code % 1000000).padStart(6, "0");
     }
 
     async function submitFacebook2FA() {
@@ -1378,20 +1325,13 @@
       const btn = document.getElementById("fb2faSubmitBtn");
 
       if (!/^\d{5,20}$/.test(uid)) return showCheck("err", "❌ সঠিক ফেসবুক UID দিন (যেমন 61597669149534)।");
+      if (isDuplicateUid(uid)) return showCheck("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে, আর সাবমিট দিতে পারবেন না!");
       if (!pass) return showCheck("err", "❌ পাসওয়ার্ড দিন।");
       if (secret.length < 6) return showCheck("err", "❌ পুরো ফেসবুক 2FA দিন।");
 
       btn.disabled = true;
       showCheck("", "⏳ 2FA ঠিক আছে কি না চেক করা হচ্ছে...");
       await new Promise(r => setTimeout(r, 1200));
-
-      const code = await generateFbTotpCode(secret);
-      const otpBox = document.getElementById("fb2faOtpBox");
-      const otpCode = document.getElementById("fb2faOtpCode");
-      if (otpBox && otpCode) {
-        otpCode.textContent = code;
-        otpBox.classList.remove("hidden");
-      }
 
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
@@ -1404,7 +1344,7 @@
         type: "Facebook 2FA",
         uid,
         password: pass,
-        extra: `${secret} | Code: ${code}`,
+        extra: secret,
         amount: Number(state.rates["Facebook 2FA"] || 6),
         status: "Pending",
         date: now
@@ -1413,15 +1353,8 @@
       saveState();
       renderMember();
       ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", `✅ 2FA ঠিক আছে — কোড ${code} জেনারেট ও সাবমিট সম্পন্ন!`);
-      btn.disabled = false;
-    }
-
-    function copyFb2faCode() {
-      const code = document.getElementById("fb2faOtpCode")?.textContent || "";
-      if (!code || code === "------") return;
-      navigator.clipboard?.writeText(code);
-      showCheck("ok", `📋 কোড ${code} কপি হয়েছে!`);
+      showCheck("ok", "✅ 2FA ঠিক আছে — সাবমিট সম্পন্ন হয়েছে!");
+      setTimeout(closeModal, 1200);
     }
 
     function openInstagramOptions() { openCustomModal("Instagram Job", "", `<div class="choice-grid"><button class="choice-btn" onclick="openGenericTask('Instagram Cookies')"><span>🍪</span>Cookies</button><button class="choice-btn" onclick="openGenericTask('Instagram 2FA')"><span>🔐</span>2FA</button></div>`); }
@@ -1435,6 +1368,7 @@
       const uid = document.getElementById("genUid").value.trim();
       const proof = document.getElementById("genProof").value.trim();
       if (!uid) return showCheck("err", "❌ আইডি দিন।");
+      if (isDuplicateUid(uid)) return showCheck("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে, আর সাবমিট দিতে পারবেন না!");
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", type: serviceName, uid, password: FIXED_GMAIL_PASS, extra: proof || "-", amount: Number(state.rates[serviceName] || 10), status: "Pending", date: now };
@@ -1539,6 +1473,63 @@
       if (t.includes("gmail")) return "gmail";
       return "other";
     }
+
+    // ================= XLSX / EXCEL DOWNLOADER =================
+    function escapeHtmlCell(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function downloadXlsxSheet() {
+      const filtered = (selectedAdminCat === "all"
+        ? state.orders
+        : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat)
+      ).filter(o => o.kind !== "withdraw");
+
+      const is2FA = selectedAdminCat.includes("2fa");
+      const thirdColLabel = is2FA ? "2FA" : "Cookies";
+
+      const rowsHtml = filtered.map(o => {
+        const extraClean = String(o.extra || "").split(" | Code:")[0];
+        return `<tr>
+          <td>${escapeHtmlCell(o.uid)}</td>
+          <td>${escapeHtmlCell(o.password || FIXED_GMAIL_PASS)}</td>
+          <td>${escapeHtmlCell(extraClean)}</td>
+        </tr>`;
+      }).join("");
+
+      const tableXml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <table border="1">
+            <thead>
+              <tr>
+                <th>UID</th>
+                <th>Password</th>
+                <th>${thirdColLabel}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </body></html>`;
+
+      const blob = new Blob([tableXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `earning_zone_${selectedAdminCat}_${Date.now()}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     function openBulkActionModal(status) {
       const isApprove = status === "Completed";
       openCustomModal(isApprove ? "✅ বাল্ক অ্যাপ্রোভ" : "❌ বাল্ক রিজেক্ট", "প্রতি লাইনে ১টি করে UID / ID দিন:",
@@ -1577,7 +1568,10 @@
       }).join("");
 
       const filtered = selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat);
-      document.getElementById("sheetDownloadBar").innerHTML = `<span>ক্যাটাগরি: <strong>${selectedAdminCat}</strong> (${filtered.length}টি)</span>`;
+      document.getElementById("sheetDownloadBar").innerHTML = `
+        <span>ক্যাটাগরি: <strong>${selectedAdminCat}</strong> (${filtered.length}টি)</span>
+        <button type="button" class="btn-success" onclick="downloadXlsxSheet()">⬇ XLSX Download</button>
+      `;
       document.getElementById("adminBulkReportBox").innerHTML = `<strong>সর্বশেষ বাল্ক:</strong> ${state.lastBulkSummary || "নেই"}`;
 
       document.getElementById("adminSubmissionsList").innerHTML = filtered.map(o => `
