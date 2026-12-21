@@ -539,12 +539,88 @@
       background: none; border: none; color: var(--muted);
       font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
-    .nav-btn.active { color: var(--blue); font-weight: 700; }
+    .nav-btn.active { font-weight: 700; }
     .nav-donate {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
       color: #fff; border: none; border-radius: 50%;
       width: 50px; height: 50px; font-size: 11px; font-weight: 800;
-      transform: translateY(-14px); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4); cursor: pointer;
+      transform: translateY(-14px); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4); cursor: pointer;
+    }
+
+    /* ===== Soft Live Color Bottom Nav (5 Distinct Buttons) ===== */
+    .bottom-nav .nav-btn,
+    .bottom-nav .nav-donate {
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .bottom-nav .nav-btn:nth-child(1) {
+      animation: navHomeLive 4.5s ease-in-out infinite;
+    }
+    @keyframes navHomeLive {
+      0%, 100% { color: #fca5a5; text-shadow: 0 0 8px rgba(248, 113, 113, 0.35); }
+      50%      { color: #f9a8d4; text-shadow: 0 0 12px rgba(244, 114, 182, 0.45); }
+    }
+    .bottom-nav .nav-btn:nth-child(2) {
+      animation: navVipLive 5s ease-in-out infinite;
+    }
+    @keyframes navVipLive {
+      0%, 100% { color: #fde68a; text-shadow: 0 0 8px rgba(251, 191, 36, 0.35); }
+      50%      { color: #fef08a; text-shadow: 0 0 12px rgba(250, 204, 21, 0.45); }
+    }
+    .bottom-nav .nav-donate {
+      animation: navPayLive 4.8s ease-in-out infinite;
+    }
+    @keyframes navPayLive {
+      0%, 100% {
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42);
+      }
+      50% {
+        background: linear-gradient(135deg, #60a5fa, #6366f1);
+        box-shadow: 0 6px 22px rgba(99, 102, 241, 0.48);
+      }
+    }
+    .bottom-nav .nav-btn:nth-child(4) {
+      animation: navProductLive 5.2s ease-in-out infinite;
+    }
+    @keyframes navProductLive {
+      0%, 100% { color: #f8fafc; text-shadow: 0 0 8px rgba(248, 250, 252, 0.3); }
+      50%      { color: #d1fae5; text-shadow: 0 0 12px rgba(110, 231, 183, 0.38); }
+    }
+    .bottom-nav .nav-btn:nth-child(5) {
+      animation: navAccountLive 4.6s ease-in-out infinite;
+    }
+    @keyframes navAccountLive {
+      0%, 100% { color: #7dd3fc; text-shadow: 0 0 8px rgba(56, 189, 248, 0.35); }
+      50%      { color: #a5f3fc; text-shadow: 0 0 12px rgba(34, 211, 238, 0.42); }
+    }
+
+    /* ===== Falling Flowers & Leaves Layer ===== */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 15;
+    }
+    .petal {
+      position: absolute;
+      top: -40px;
+      opacity: 0.72;
+      user-select: none;
+      will-change: transform;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.72; }
+      88% { opacity: 0.65; }
+      100% {
+        transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(360deg);
+        opacity: 0;
+      }
     }
 
     /* Modal */
@@ -574,6 +650,7 @@
   </style>
 </head>
 <body>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
 
   <!-- ================= LOGIN SCREEN ================= -->
   <div class="login-screen" id="loginScreen">
@@ -1898,6 +1975,35 @@
         });
       };
     });
+
+    // ===== Falling Flowers & Leaves Effect =====
+    (function initFallingPetals() {
+      const layer = document.getElementById("petalsLayer");
+      if (!layer) return;
+
+      const items = ["🌸", "🌺", "🌼", "🍃", "🍂", "🌷", "🍀"];
+      const count = 16;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "petal";
+        el.textContent = items[Math.floor(Math.random() * items.length)];
+
+        const left = Math.random() * 100;
+        const size = 12 + Math.random() * 10;
+        const duration = 9 + Math.random() * 9;
+        const delay = -Math.random() * 15;
+        const drift = (Math.random() * 90 - 45).toFixed(0) + "px";
+
+        el.style.left = left + "%";
+        el.style.fontSize = size + "px";
+        el.style.animationDuration = duration + "s";
+        el.style.animationDelay = delay + "s";
+        el.style.setProperty("--drift", drift);
+
+        layer.appendChild(el);
+      }
+    })();
   </script>
 </body>
 </html>
