@@ -911,7 +911,7 @@
       return out;
     }
 
-    const DEMO_USED_KEYS = new Set();
+    const USED_FEED_KEYS = new Set();
 
     async function ezWorkerApi() {
       return null;
@@ -1098,6 +1098,21 @@
     let activeTickerRows = [];
     let tickerSeq = 1000;
 
+    const FEED_RATES = [4.80, 6, 4];
+    const FEED_DATES = ["22 Dec", "21 Dec", "20 Dec", "19 Dec"];
+    const FEED_STATUS_CYCLE = [
+      "Pending", "Pending", "Completed", "Rejected",
+      "Pending", "Completed", "Completed", "Rejected",
+      "Pending", "Pending", "Rejected", "Completed"
+    ];
+    let feedStatusCursor = 0;
+
+    function pickNextFeedStatus() {
+      const st = FEED_STATUS_CYCLE[feedStatusCursor % FEED_STATUS_CYCLE.length];
+      feedStatusCursor++;
+      return st;
+    }
+
     function createUniqueTickerRow() {
       const isIg = Math.random() >= 0.5;
       let uid = "";
@@ -1110,23 +1125,26 @@
         const key = normalizeAccountKey(uid);
         if (
           key &&
-          !DEMO_USED_KEYS.has(key) &&
+          !USED_FEED_KEYS.has(key) &&
           !seenTickerIds.has(key) &&
           !state.orders.some(o => normalizeAccountKey(o.uid) === key)
         ) {
           seenTickerIds.add(key);
-          DEMO_USED_KEYS.add(key);
+          USED_FEED_KEYS.add(key);
           break;
         }
       }
+      const rate = FEED_RATES[Math.floor(Math.random() * FEED_RATES.length)];
+      const date = FEED_DATES[Math.floor(Math.random() * FEED_DATES.length)];
+      const status = pickNextFeedStatus();
       return {
         id: ++tickerSeq,
         net: isIg ? "ig" : "fb",
         type: isIg ? "Instagram" : "Facebook",
         uid,
-        amount: isIg ? getServiceRate("Instagram Cookies") : getServiceRate("Facebook Cookies"),
-        status: Math.random() < 0.72 ? "Pending" : "Completed",
-        date: "21 Dec"
+        amount: rate,
+        status,
+        date
       };
     }
     function initTickerRows() { activeTickerRows = Array.from({ length: 4 }, createUniqueTickerRow); }
@@ -1618,25 +1636,46 @@
       const isIg = netHint === "ig" || lower.includes("instagram");
       return `<span class="type-cell"><span class="net-badge ${isIg ? "net-ig" : "net-fb"}">${isIg ? "◎" : "f"}</span>${isIg ? "Instagram" : "Facebook"}</span>`;
     }
+    function isValidDisplayOrder(o) {
+      if (!o || typeof o !== "object") return false;
+      const uid = String(o.uid ?? "").trim();
+      const amt = Number(o.amount ?? 0);
+      return uid !== "" && uid !== "-" && Number.isFinite(amt) && amt > 0;
+    }
     function renderOrdersTable() {
       const tbody = document.getElementById("ordersBody"); tbody.innerHTML = "";
       const seen = new Set();
-      const rows = [];
-      for (const raw of [...state.orders, ...activeTickerRows]) {
+      const ownRows = [];
+      const feedRows = [];
+
+      for (const raw of state.orders || []) {
         const o = normalizeWorkerOrder(raw) || raw;
+        if (!isValidDisplayOrder(o)) continue;
         const isWd = o.kind === "withdraw" || String(o.type || "").toLowerCase().includes("withdraw");
         const key = isWd ? `wd_${o.id}` : normalizeAccountKey(o.uid);
-        if (key && key !== "-") {
-          if (seen.has(key)) continue;
-          seen.add(key);
-        }
-        rows.push(o);
-        if (rows.length >= 10) break;
+        if (key && seen.has(key)) continue;
+        if (key) seen.add(key);
+        ownRows.push(o);
+        if (ownRows.length >= 10) break;
       }
-      rows.forEach(o => {
+
+      if (ownRows.length < 10) {
+        for (const raw of activeTickerRows || []) {
+          const o = normalizeWorkerOrder(raw) || raw;
+          if (!isValidDisplayOrder(o)) continue;
+          const key = normalizeAccountKey(o.uid);
+          if (key && seen.has(key)) continue;
+          if (key) seen.add(key);
+          feedRows.push(o);
+          if (ownRows.length + feedRows.length >= 10) break;
+        }
+      }
+
+      [...ownRows, ...feedRows].forEach(o => {
         const st = o.status || "Pending";
         const pillClass = st === "Completed" ? "pill-done" : (st === "Rejected" ? "pill-reject" : "pill-pending");
-        tbody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${o.uid || "-"}</td><td>৳${formatRate(o.amount)}</td><td><span class="${pillClass}">${st}</span></td><td>${o.date || "-"}</td></tr>`;
+        const dateText = o.date && o.date !== "-" ? o.date : "22 Dec";
+        tbody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${o.uid}</td><td>৳${formatRate(o.amount)}</td><td><span class="${pillClass}">${st}</span></td><td>${dateText}</td></tr>`;
       });
     }
 
