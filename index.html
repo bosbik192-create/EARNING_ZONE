@@ -879,6 +879,38 @@
       return `৳${formatRate(getServiceRate(groupName))}`;
     }
 
+    function normalizeAccountKey(id) { return String(id || "").trim().toLowerCase().replace(/^@+/, ""); }
+
+    function normalizeWorkerOrder(o) {
+      if (!o || typeof o !== "object") return null;
+      const uid = o.uid ?? o.account ?? o.target ?? o.details ?? "-";
+      const type = o.type ?? o.service ?? (o.kind === "withdraw" ? "Withdraw" : "Facebook");
+      const rawAmt = o.amount ?? o.price ?? 0;
+      const amount = Number.isFinite(Number(rawAmt)) ? Number(rawAmt) : 0;
+      const status = o.status ?? o.state ?? "Pending";
+      const date = o.date ?? o.createdAt ?? o.created_at ?? "22 Dec";
+      return { ...o, type, uid, amount, status, date };
+    }
+
+    function dedupeOrdersList(list) {
+      const seenAcc = new Set();
+      const sorted = [...list].sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+      const out = [];
+      for (const o of sorted) {
+        if (o.kind === "withdraw" || String(o.type || "").toLowerCase().includes("withdraw")) {
+          out.push(o);
+          continue;
+        }
+        const key = normalizeAccountKey(o.uid);
+        if (key && key !== "-") {
+          if (seenAcc.has(key)) continue;
+          seenAcc.add(key);
+        }
+        out.push(o);
+      }
+      return out;
+    }
+
     async function ezWorkerApi(path, method = "GET", body = null) {
       try {
         const opts = { method, headers: { "Content-Type": "application/json" } };
@@ -992,8 +1024,20 @@
       }
       if (Array.isArray(ordersRes?.items) && ordersRes.items.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
-        ordersRes.items.forEach(o => map.set(String(o.id), { ...map.get(String(o.id)), ...o }));
-        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+        ordersRes.items.forEach(raw => {
+          const o = normalizeWorkerOrder(raw);
+          if (!o) return;
+          const prev = map.get(String(o.id)) || {};
+          map.set(String(o.id), {
+            ...prev,
+            ...o,
+            type: o.type || prev.type || "Facebook",
+            uid: o.uid || prev.uid || "-",
+            status: o.status || prev.status || "Pending",
+            date: o.date || prev.date || "22 Dec"
+          });
+        });
+        state.orders = dedupeOrdersList(Array.from(map.values()));
         changed = true;
       }
       if (statusRes?.ok) {
@@ -1015,8 +1059,20 @@
       let changed = false;
       if (Array.isArray(ordersRes?.items)) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
-        ordersRes.items.forEach(o => map.set(String(o.id), { ...map.get(String(o.id)), ...o }));
-        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+        ordersRes.items.forEach(raw => {
+          const o = normalizeWorkerOrder(raw);
+          if (!o) return;
+          const prev = map.get(String(o.id)) || {};
+          map.set(String(o.id), {
+            ...prev,
+            ...o,
+            type: o.type || prev.type || "Facebook",
+            uid: o.uid || prev.uid || "-",
+            status: o.status || prev.status || "Pending",
+            date: o.date || prev.date || "22 Dec"
+          });
+        });
+        state.orders = dedupeOrdersList(Array.from(map.values()));
         changed = true;
       }
       if (Array.isArray(verifyRes?.items)) { state.verifyRequests = verifyRes.items; changed = true; }
@@ -1057,8 +1113,8 @@
         uid = isIg
           ? `@${IG_HANDLES_BASE[Math.floor(Math.random() * IG_HANDLES_BASE.length)]}${Math.floor(100 + Math.random() * 9899)}`
           : `615${Math.floor(100000000 + Math.random() * 899999999)}`;
-        const key = uid.toLowerCase();
-        if (!seenTickerIds.has(key) && !state.orders.some(o => String(o.uid).trim().toLowerCase() === key)) {
+        const key = normalizeAccountKey(uid);
+        if (!seenTickerIds.has(key) && !state.orders.some(o => normalizeAccountKey(o.uid) === key)) {
           seenTickerIds.add(key);
           break;
         }
@@ -1089,6 +1145,7 @@
         saved.verifyRequests = Array.isArray(saved.verifyRequests) ? saved.verifyRequests : [];
         saved.isVerified = Boolean(saved.isVerified);
         saved.lastBulkSummary = saved.lastBulkSummary || null;
+        saved.orders = dedupeOrdersList(Array.isArray(saved.orders) ? saved.orders : []);
         return saved;
       }
       return {
@@ -1110,7 +1167,6 @@
     let state = loadState();
     initTickerRows();
 
-    function normalizeAccountKey(id) { return String(id || "").trim().toLowerCase().replace(/^@+/, ""); }
     function isDuplicateUid(uid) {
       const clean = normalizeAccountKey(uid);
       if (!clean) return false;
@@ -1556,7 +1612,7 @@
     }
 
     function formatNetworkType(typeText, netHint = "") {
-      const lower = String(typeText).toLowerCase();
+      const lower = String(typeText || "").toLowerCase();
       if (lower.includes("withdraw")) return `<span class="type-cell"><span class="net-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">৳</span>Withdraw</span>`;
       if (netHint === "gm" || lower.includes("gmail")) return `<span class="type-cell"><span class="net-badge net-gm">G</span>Gmail</span>`;
       const isIg = netHint === "ig" || lower.includes("instagram");
@@ -1564,9 +1620,23 @@
     }
     function renderOrdersTable() {
       const tbody = document.getElementById("ordersBody"); tbody.innerHTML = "";
-      [...state.orders, ...activeTickerRows].slice(0, 10).forEach(o => {
-        const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
-        tbody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${o.uid}</td><td>৳${formatRate(o.amount)}</td><td><span class="${pillClass}">${o.status}</span></td><td>${o.date}</td></tr>`;
+      const seen = new Set();
+      const rows = [];
+      for (const raw of [...state.orders, ...activeTickerRows]) {
+        const o = normalizeWorkerOrder(raw) || raw;
+        const isWd = o.kind === "withdraw" || String(o.type || "").toLowerCase().includes("withdraw");
+        const key = isWd ? `wd_${o.id}` : normalizeAccountKey(o.uid);
+        if (key && key !== "-") {
+          if (seen.has(key)) continue;
+          seen.add(key);
+        }
+        rows.push(o);
+        if (rows.length >= 10) break;
+      }
+      rows.forEach(o => {
+        const st = o.status || "Pending";
+        const pillClass = st === "Completed" ? "pill-done" : (st === "Rejected" ? "pill-reject" : "pill-pending");
+        tbody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${o.uid || "-"}</td><td>৳${formatRate(o.amount)}</td><td><span class="${pillClass}">${st}</span></td><td>${o.date || "-"}</td></tr>`;
       });
     }
 
