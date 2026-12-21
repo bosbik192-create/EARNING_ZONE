@@ -232,7 +232,11 @@
       cursor: pointer; transition: transform 0.15s ease;
     }
     .tile:active { transform: scale(0.96); }
-    .tile .icon { font-size: 22px; margin-bottom: 6px; }
+    .tile .icon {
+      font-size: 22px; margin-bottom: 6px;
+      height: 28px; display: flex; align-items: center; justify-content: center;
+    }
+    .tile .icon svg { width: 26px; height: 26px; display: block; }
     .tile span { font-size: 11px; font-weight: 600; display: block; }
     .tile small { font-size: 10px; color: #4ade80; display: block; margin-top: 3px; }
 
@@ -268,17 +272,8 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .task-channel-msg {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .task-channel-url {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      word-break: break-all;
-    }
+    .task-channel-msg { font-size: 13px; font-weight: 700; color: var(--text); }
+    .task-channel-url { font-size: 11px; color: var(--muted); margin-top: 2px; word-break: break-all; }
     .ref-card {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18));
       border: 1px solid var(--border);
@@ -286,12 +281,7 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    .ref-card .ref-heading {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fde047;
-      margin-bottom: 6px;
-    }
+    .ref-card .ref-heading { font-size: 16px; font-weight: 800; color: #fde047; margin-bottom: 6px; }
     .ref-link-box {
       background: #050c1a;
       border: 1px solid rgba(255,255,255,0.14);
@@ -328,12 +318,7 @@
       font-weight: 700;
       text-align: center;
     }
-    .method-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .method-chip {
       background: var(--card-2);
       border: 1px solid rgba(255,255,255,0.14);
@@ -390,12 +375,7 @@
     .admin-tab.active { background: var(--blue); color: #04101f; }
 
     /* Pending Category Buttons + Sheet Download + Bulk Actions */
-    .pending-cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .pending-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     .cat-btn {
       background: var(--card-2);
       border: 1px solid rgba(255,255,255,0.12);
@@ -411,11 +391,7 @@
       gap: 6px;
       text-align: left;
     }
-    .cat-btn.active {
-      border-color: var(--blue);
-      background: rgba(56, 189, 248, 0.2);
-      color: #7dd3fc;
-    }
+    .cat-btn.active { border-color: var(--blue); background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
     .cat-badge {
       background: rgba(245, 158, 11, 0.22);
       color: #fbbf24;
@@ -438,12 +414,7 @@
       flex-wrap: wrap;
     }
     .sheet-bar span { font-size: 12px; color: var(--muted); }
-    .bulk-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .bulk-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .btn-sheet {
       background: linear-gradient(135deg, #059669, #10b981);
       color: #fff;
@@ -481,13 +452,51 @@
       color: var(--text); border-radius: 8px; padding: 6px 8px; text-align: right;
     }
 
-    /* Leaderboard */
-    .leader-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px;
+    /* Digital Top Earners Leaderboard */
+    .leader-list { display: flex; flex-direction: column; gap: 10px; }
+    .leader-card {
+      background: linear-gradient(135deg, rgba(20, 36, 68, 0.95), rgba(11, 21, 41, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .leader-row:last-child { border-bottom: none; }
-    .leader-amt { color: #4ade80; font-weight: 700; }
+    .leader-card.rank-1 {
+      border-color: rgba(250, 204, 21, 0.65);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.14);
+    }
+    .leader-card.rank-2 { border-color: rgba(148, 163, 184, 0.55); }
+    .leader-card.rank-3 { border-color: rgba(249, 115, 22, 0.5); }
+    .leader-left { display: flex; align-items: center; gap: 12px; }
+    .leader-rank-pill {
+      font-size: 12px; font-weight: 800; width: 32px; text-align: center;
+      color: #fde047; flex-shrink: 0;
+    }
+    .leader-avatar-wrap { position: relative; flex-shrink: 0; }
+    .leader-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 16px; font-weight: 800; color: #fff;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .leader-vip-badge {
+      position: absolute; top: -7px; right: -6px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0b1120; font-size: 9px; font-weight: 800;
+      padding: 2px 6px; border-radius: 999px;
+      border: 1px solid #0b1120;
+    }
+    .leader-info strong { display: block; font-size: 13px; color: var(--text); }
+    .leader-info small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .leader-amt {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #4ade80; font-weight: 800; font-size: 13px;
+      padding: 6px 10px; border-radius: 10px; white-space: nowrap;
+    }
 
     /* Bottom Nav */
     .bottom-nav {
@@ -642,14 +651,58 @@
       <div class="grid" id="servicesGrid"></div>
     </section>
 
-    <!-- Leaderboard -->
+    <!-- Digital Leaderboard -->
     <section class="section" id="leaderSection">
       <div class="section-head">
         <h3>Top Earners</h3>
+        <span style="font-size:11px;color:#fde047;font-weight:700;">👑 VIP Ranking</span>
       </div>
-      <div class="leader-row"><span>🥇 Rakibul Hasan</span><span class="leader-amt">৳4,850</span></div>
-      <div class="leader-row"><span>🥈 Nusrat Jahan</span><span class="leader-amt">৳3,620</span></div>
-      <div class="leader-row"><span>🥉 Tanvir Ahmed</span><span class="leader-amt">৳2,910</span></div>
+      <div class="leader-list">
+        <div class="leader-card rank-1">
+          <div class="leader-left">
+            <div class="leader-rank-pill">#1</div>
+            <div class="leader-avatar-wrap">
+              <span class="leader-vip-badge">VIP</span>
+              <div class="leader-avatar" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);">RH</div>
+            </div>
+            <div class="leader-info">
+              <strong>Rakibul Hasan</strong>
+              <small>Top Digital Earner</small>
+            </div>
+          </div>
+          <div class="leader-amt">৳4,850</div>
+        </div>
+
+        <div class="leader-card rank-2">
+          <div class="leader-left">
+            <div class="leader-rank-pill" style="color:#cbd5e1;">#2</div>
+            <div class="leader-avatar-wrap">
+              <span class="leader-vip-badge">TOP 2</span>
+              <div class="leader-avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">NJ</div>
+            </div>
+            <div class="leader-info">
+              <strong>Nusrat Jahan</strong>
+              <small>Verified Member</small>
+            </div>
+          </div>
+          <div class="leader-amt">৳3,620</div>
+        </div>
+
+        <div class="leader-card rank-3">
+          <div class="leader-left">
+            <div class="leader-rank-pill" style="color:#fdba74;">#3</div>
+            <div class="leader-avatar-wrap">
+              <span class="leader-vip-badge">TOP 3</span>
+              <div class="leader-avatar" style="background:linear-gradient(135deg,#10b981,#0d9488);">TA</div>
+            </div>
+            <div class="leader-info">
+              <strong>Tanvir Ahmed</strong>
+              <small>Verified Member</small>
+            </div>
+          </div>
+          <div class="leader-amt">৳2,910</div>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -757,7 +810,7 @@
     const MEMBER_PASS  = "EARNING_ZONE_04";
     const FIXED_GMAIL_PASS = "rakib@99";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
-    const STATE_KEY = "ez_state_v14";
+    const STATE_KEY = "ez_state_v15";
 
     // ======= WITHDRAW CONFIG =======
     const WITHDRAW_MIN = 100;
@@ -808,23 +861,40 @@
       "Freelance": 50
     };
 
+    // ======= SERVICES WITH OFFICIAL SVG LOGOS =======
     const SERVICES = [
-      ["📘", "Facebook Job"], ["📸", "Instagram Job"], ["✉️", "Gmail Job"], ["✅", "Daily Task"],
-      ["🎟️", "Lottery"], ["🔗", "Referral Link"], ["📣", "Ads Promotion"], ["🛠️", "Business Tools"],
-      ["🤖", "AI Tools"], ["💾", "Digital Product"], ["💎", "Premium"], ["💼", "Freelance"]
+      [
+        `<svg viewBox="0 0 24 24" fill="#1877F2" aria-label="Facebook">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+        </svg>`,
+        "Facebook Job"
+      ],
+      [
+        `<svg viewBox="0 0 24 24" fill="#E1306C" aria-label="Instagram">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.85-.15 3.227-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+        </svg>`,
+        "Instagram Job"
+      ],
+      [
+        `<svg viewBox="0 0 24 24" fill="#EA4335" aria-label="Gmail">
+          <path d="M24 5.457v13.509c0 1.574-1.288 2.859-2.859 2.859H2.859C1.288 21.825 0 20.54 0 18.966V5.457c0-1.574 1.288-2.859 2.859-2.859h18.282C22.712 2.598 24 3.883 24 5.457zM12 12.639L4.417 7.78C4.088 7.568 3.593 7.64 3.38 7.971c-.266.425-.133.978.291 1.242l8.25 5.342c.453.293 1.056.293 1.509 0l8.25-5.342c.424-.264.557-.817.291-1.242-.213-.331-.708-.403-1.037-.191L12 12.639z"/>
+        </svg>`,
+        "Gmail Job"
+      ],
+      ["✅", "Daily Task"],
+      ["🎟️", "Lottery"],
+      ["🔗", "Referral Link"],
+      ["📣", "Ads Promotion"],
+      ["🛠️", "Business Tools"],
+      ["🤖", "AI Tools"],
+      ["💾", "Digital Product"],
+      ["💎", "Premium"],
+      ["💼", "Freelance"]
     ];
 
     const FULL_NAMES = [
-      "Rakibul Hasan",
-      "Tanvir Ahmed",
-      "Nusrat Jahan",
-      "Mahmudul Karim",
-      "Sadia Afrin",
-      "Mehedi Hasan",
-      "Farhana Yasmin",
-      "Shafiqul Islam",
-      "Mim Akter",
-      "Tariqul Aziz"
+      "Rakibul Hasan", "Tanvir Ahmed", "Nusrat Jahan", "Mahmudul Karim", "Sadia Afrin",
+      "Mehedi Hasan", "Farhana Yasmin", "Shafiqul Islam", "Mim Akter", "Tariqul Aziz"
     ];
 
     const IG_HANDLES_BASE = [
@@ -879,9 +949,7 @@
 
     function initTickerRows() {
       activeTickerRows = [];
-      for (let i = 0; i < 4; i++) {
-        activeTickerRows.push(createUniqueTickerRow());
-      }
+      for (let i = 0; i < 4; i++) activeTickerRows.push(createUniqueTickerRow());
     }
 
     function stepTickerRows() {
@@ -1135,9 +1203,7 @@
       showCheck("", "⏳ উইথড্র চেকার যাচাই করছে...");
       setTimeout(() => {
         const check = validateWithdrawChecker(selectedWithdrawMethod, account, amount);
-        if (!check.ok) {
-          return showCheck("err", check.msg);
-        }
+        if (!check.ok) return showCheck("err", check.msg);
 
         state.mainBal = Number((state.mainBal - check.totalDeduction).toFixed(2));
         const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
@@ -1185,18 +1251,11 @@
           <a class="btn-success" style="white-space:nowrap;" href="${ch.url}" target="_blank" rel="noopener noreferrer">জয়েন করুন ✅</a>
         </div>
       `).join("");
-
-      openCustomModal(
-        "Daily Task",
-        "নিচের ২টি টেলিগ্রাম চ্যানেলে জয়েন করুন।",
-        cardsHtml
-      );
+      openCustomModal("Daily Task", "নিচের ২টি টেলিগ্রাম চ্যানেলে জয়েন করুন।", cardsHtml);
     }
 
     // ======= REFERRAL LINK FLOW =======
-    function getReferralLink() {
-      return REFERRAL_URL;
-    }
+    function getReferralLink() { return REFERRAL_URL; }
 
     function openReferralModal() {
       const refLink = getReferralLink();
@@ -1228,11 +1287,7 @@
       const shareText = `রেফার করুন ইনকাম করুন — EARNING ZONE রেফার লিংক: ${link}`;
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: "EARNING ZONE — রেফার লিংক",
-            text: shareText,
-            url: link
-          });
+          await navigator.share({ title: "EARNING ZONE — রেফার লিংক", text: shareText, url: link });
           showCheck("ok", "✅ রেফার লিংক শেয়ার করা হয়েছে!");
           return;
         } catch (err) {
@@ -1249,13 +1304,9 @@
       const clean = secret.toUpperCase().replace(/[^A-Z2-7]/g, "");
       if (clean.length < 16) return null;
       let bits = "";
-      for (const ch of clean) {
-        bits += alphabet.indexOf(ch).toString(2).padStart(5, "0");
-      }
+      for (const ch of clean) bits += alphabet.indexOf(ch).toString(2).padStart(5, "0");
       const bytes = [];
-      for (let i = 0; i + 8 <= bits.length; i += 8) {
-        bytes.push(parseInt(bits.slice(i, i + 8), 2));
-      }
+      for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
       return new Uint8Array(bytes);
     }
 
@@ -1267,9 +1318,7 @@
       const view = new DataView(msg);
       view.setUint32(4, counter, false);
 
-      const cryptoKey = await crypto.subtle.importKey(
-        "raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]
-      );
+      const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
       const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, msg));
       const offset = sig[sig.length - 1] & 0x0f;
       const code = (
@@ -1283,12 +1332,7 @@
 
     // ======= GMAIL JOB FLOW =======
     function buildGmailFromName(fullName, suffix = "") {
-      const base = fullName
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, "")
-        .trim()
-        .split(/\s+/)
-        .join("");
+      const base = fullName.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim().split(/\s+/).join("");
       const digits = suffix || String(Math.floor(1000 + Math.random() * 90000));
       return `${base}${digits}@gmail.com`;
     }
@@ -1335,16 +1379,13 @@
       );
 
       const sel = document.getElementById("gmNameSelect");
-      sel.onchange = () => {
-        document.getElementById("gmEmail").value = buildGmailFromName(sel.value);
-      };
+      sel.onchange = () => { document.getElementById("gmEmail").value = buildGmailFromName(sel.value); };
       document.getElementById("gmEmail").value = buildGmailFromName(sel.value);
     }
 
     function randomizeGmailName() {
       const sel = document.getElementById("gmNameSelect");
-      const idx = Math.floor(Math.random() * FULL_NAMES.length);
-      sel.selectedIndex = idx;
+      sel.selectedIndex = Math.floor(Math.random() * FULL_NAMES.length);
       document.getElementById("gmEmail").value = buildGmailFromName(sel.value);
     }
 
@@ -1372,20 +1413,13 @@
       const secret = document.getElementById("gm2faSecret").value.trim();
       let code = document.getElementById("gmOtpCode").textContent;
 
-      if (!email.endsWith("@gmail.com")) {
-        return showCheck("err", "❌ চেকার ব্যর্থ: বৈধ Gmail ঠিকানা তৈরি হয়নি।");
-      }
-      if (code === "------") {
-        code = await generateTOTP(secret);
-      }
-      if (!code) {
-        return showCheck("err", "❌ চেকার ব্যর্থ: 2FA কোড যাচাই করা যায়নি। সাবমিট হবে না।");
-      }
+      if (!email.endsWith("@gmail.com")) return showCheck("err", "❌ চেকার ব্যর্থ: বৈধ Gmail ঠিকানা তৈরি হয়নি।");
+      if (code === "------") code = await generateTOTP(secret);
+      if (!code) return showCheck("err", "❌ চেকার ব্যর্থ: 2FA কোড যাচাই করা যায়নি। সাবমিট হবে না।");
 
       showCheck("", "⏳ চেকার যাচাই করছে (ইমেইল + 2FA)...");
       setTimeout(() => {
-        const duplicate = state.orders.some(o => o.uid === email);
-        if (duplicate) {
+        if (state.orders.some(o => o.uid === email)) {
           return showCheck("err", "❌ এই Gmail ইতিমধ্যে সাবমিট করা হয়েছে! নতুন নাম বাছাই করুন।");
         }
         addOrder({
@@ -1447,9 +1481,7 @@
       const pass = document.getElementById("fbPass").value.trim();
       const cookies = document.getElementById("fbCookies").value.trim();
 
-      if (!uid || !/^\d{5,}$/.test(uid)) {
-        return showCheck("err", "❌ সঠিক ফেসবুক UID দিন (যেমন: 61597536824406)");
-      }
+      if (!uid || !/^\d{5,}$/.test(uid)) return showCheck("err", "❌ সঠিক ফেসবুক UID দিন (যেমন: 61597536824406)");
       if (!pass) return showCheck("err", "❌ অনুগ্রহ করে পাসওয়ার্ড দিন।");
       if (!cookies) return showCheck("err", "❌ অনুগ্রহ করে পুরো কুকিজ দিন।");
 
@@ -1459,10 +1491,7 @@
           return showCheck("err", "❌ কুকিজ সঠিক নয়! কুকিজে c_user এবং xs থাকতে হবে।");
         }
         addOrder({
-          type: "Facebook Cookies",
-          uid,
-          password: pass,
-          extra: cookies,
+          type: "Facebook Cookies", uid, password: pass, extra: cookies,
           amount: Number(state.rates["Facebook Cookies"] || 4.80)
         });
         showCheck("ok", "✅ কুকিজ চেক সম্পন্ন! সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
@@ -1475,18 +1504,9 @@
         "Facebook 2FA",
         "আপনার Facebook 2FA তথ্য সাবমিট করুন।",
         `
-        <div class="form-group">
-          <label>আপনার ফেসবুক UID দিন 👇</label>
-          <input type="text" id="fb2Uid" placeholder="61597536824406" />
-        </div>
-        <div class="form-group">
-          <label>পাসওয়ার্ড দিন 👇</label>
-          <input type="text" id="fb2Pass" placeholder="পাসওয়ার্ড লিখুন" />
-        </div>
-        <div class="form-group">
-          <label>2FA Key দিন 👇</label>
-          <input type="text" id="fb2Key" placeholder="JBSWY3DPEHPK3PXP" />
-        </div>
+        <div class="form-group"><label>আপনার ফেসবুক UID দিন 👇</label><input type="text" id="fb2Uid" placeholder="61597536824406" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="text" id="fb2Pass" placeholder="পাসওয়ার্ড লিখুন" /></div>
+        <div class="form-group"><label>2FA Key দিন 👇</label><input type="text" id="fb2Key" placeholder="JBSWY3DPEHPK3PXP" /></div>
         `,
         `<button class="btn-success" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button>`
       );
@@ -1497,12 +1517,8 @@
       const pass = document.getElementById("fb2Pass").value.trim();
       const key = document.getElementById("fb2Key").value.trim();
       if (!uid || !pass || !key) return showCheck("err", "❌ সবগুলো ঘর সঠিকভাবে পূরণ করুন।");
-
       addOrder({
-        type: "Facebook 2FA",
-        uid,
-        password: pass,
-        extra: "2FA: " + key,
+        type: "Facebook 2FA", uid, password: pass, extra: "2FA: " + key,
         amount: Number(state.rates["Facebook 2FA"] || 6)
       });
       showCheck("ok", "✅ সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
@@ -1534,18 +1550,9 @@
         "Instagram Cookies",
         "সঠিক তথ্য দিয়ে সাবমিট করুন। সাবমিট হলে কুকিজ চেক করে এডমিন প্যানেলে পাঠানো হবে।",
         `
-        <div class="form-group">
-          <label>আপনার ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
-          <input type="text" id="igUser" placeholder="username_here" />
-        </div>
-        <div class="form-group">
-          <label>পাসওয়ার্ড দিন 👇</label>
-          <input type="text" id="igPass" placeholder="পাসওয়ার্ড লিখুন" />
-        </div>
-        <div class="form-group">
-          <label>পুরো কুকিজ দিন 👇</label>
-          <textarea id="igCookies" placeholder="sessionid=...; ds_user_id=...; csrftoken=...;"></textarea>
-        </div>
+        <div class="form-group"><label>আপনার ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igUser" placeholder="username_here" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="text" id="igPass" placeholder="পাসওয়ার্ড লিখুন" /></div>
+        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookies" placeholder="sessionid=...; ds_user_id=...; csrftoken=...;"></textarea></div>
         `,
         `<button class="btn-success" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button>`
       );
@@ -1566,10 +1573,7 @@
           return showCheck("err", "❌ কুকিজ সঠিক নয়! ইনস্টাগ্রাম কুকিজে sessionid থাকতে হবে।");
         }
         addOrder({
-          type: "Instagram Cookies",
-          uid: "@" + username,
-          password: pass,
-          extra: cookies,
+          type: "Instagram Cookies", uid: "@" + username, password: pass, extra: cookies,
           amount: Number(state.rates["Instagram Cookies"] || 4)
         });
         showCheck("ok", "✅ কুকিজ চেক সম্পন্ন! সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
@@ -1582,18 +1586,9 @@
         "Instagram 2FA",
         "আপনার Instagram 2FA তথ্য সাবমিট করুন।",
         `
-        <div class="form-group">
-          <label>আপনার ইনস্টাগ্রাম ইউজার নেম দিন 👇</label>
-          <input type="text" id="ig2User" placeholder="username_here" />
-        </div>
-        <div class="form-group">
-          <label>পাসওয়ার্ড দিন 👇</label>
-          <input type="text" id="ig2Pass" placeholder="পাসওয়ার্ড লিখুন" />
-        </div>
-        <div class="form-group">
-          <label>2FA Key দিন 👇</label>
-          <input type="text" id="ig2Key" placeholder="JBSWY3DPEHPK3PXP" />
-        </div>
+        <div class="form-group"><label>আপনার ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2User" placeholder="username_here" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="text" id="ig2Pass" placeholder="পাসওয়ার্ড লিখুন" /></div>
+        <div class="form-group"><label>2FA Key দিন 👇</label><input type="text" id="ig2Key" placeholder="JBSWY3DPEHPK3PXP" /></div>
         `,
         `<button class="btn-success" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button>`
       );
@@ -1604,12 +1599,8 @@
       const pass = document.getElementById("ig2Pass").value.trim();
       const key = document.getElementById("ig2Key").value.trim();
       if (!username || !pass || !key) return showCheck("err", "❌ সবগুলো ঘর সঠিকভাবে পূরণ করুন।");
-
       addOrder({
-        type: "Instagram 2FA",
-        uid: "@" + username,
-        password: pass,
-        extra: "2FA: " + key,
+        type: "Instagram 2FA", uid: "@" + username, password: pass, extra: "2FA: " + key,
         amount: Number(state.rates["Instagram 2FA"] || 4)
       });
       showCheck("ok", "✅ সফলভাবে সাবমিট হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে।");
@@ -1623,14 +1614,8 @@
         serviceName,
         `${serviceName} টাস্কের তথ্য বা প্রুফ সাবমিট করুন (রেট: ৳${rate})`,
         `
-        <div class="form-group">
-          <label>অ্যাকাউন্ট / ইউজারনেম / আইডি</label>
-          <input type="text" id="genUid" placeholder="তথ্য লিখুন" />
-        </div>
-        <div class="form-group">
-          <label>নোট বা প্রুফ</label>
-          <textarea id="genProof" placeholder="বিস্তারিত লিখুন..."></textarea>
-        </div>
+        <div class="form-group"><label>অ্যাকাউন্ট / ইউজারনেম / আইডি</label><input type="text" id="genUid" placeholder="তথ্য লিখুন" /></div>
+        <div class="form-group"><label>নোট বা প্রুফ</label><textarea id="genProof" placeholder="বিস্তারিত লিখুন..."></textarea></div>
         `,
         `<button class="btn-success" onclick="submitGenericTask('${serviceName}')">সাবমিট করুন ✅</button>`
       );
@@ -1641,10 +1626,7 @@
       const proof = document.getElementById("genProof").value.trim();
       if (!uid) return showCheck("err", "❌ অনুগ্রহ করে আইডি বা ইউজারনেম দিন।");
       addOrder({
-        type: serviceName,
-        uid,
-        password: "",
-        extra: proof || "-",
+        type: serviceName, uid, password: "", extra: proof || "-",
         amount: Number(state.rates[serviceName] || 10)
       });
       showCheck("ok", "✅ সাবমিট সম্পন্ন! এডমিন রিভিউয়ের জন্য পাঠানো হয়েছে।");
@@ -1654,16 +1636,7 @@
     function addOrder({ type, uid, password, extra, amount }) {
       const now = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
       state.orders.unshift({
-        id: Date.now(),
-        memberId: "110258",
-        kind: "task",
-        type,
-        uid,
-        password,
-        extra,
-        amount,
-        status: "Pending",
-        date: now
+        id: Date.now(), memberId: "110258", kind: "task", type, uid, password, extra, amount, status: "Pending", date: now
       });
       saveState();
       renderMember();
@@ -1698,11 +1671,7 @@
 
       const realRows = state.orders.map(o => ({
         net: o.type.toLowerCase().includes("instagram") ? "ig" : "fb",
-        type: o.type,
-        uid: String(o.uid).trim(),
-        amount: Number(o.amount),
-        status: o.status,
-        date: o.date
+        type: o.type, uid: String(o.uid).trim(), amount: Number(o.amount), status: o.status, date: o.date
       }));
 
       for (const row of realRows) {
@@ -1757,9 +1726,7 @@
 
     setInterval(() => {
       stepTickerRows();
-      if (!memberApp.classList.contains("hidden")) {
-        renderOrdersTable();
-      }
+      if (!memberApp.classList.contains("hidden")) renderOrdersTable();
     }, 2000);
 
     function renderMember() {
@@ -1830,15 +1797,9 @@
       return state.orders.filter(o => getOrderCategory(o) === catKey);
     }
 
-    function selectAdminCategory(catKey) {
-      selectedAdminCat = catKey;
-      renderAdmin();
-    }
+    function selectAdminCategory(catKey) { selectedAdminCat = catKey; renderAdmin(); }
 
-    function escapeCsvCell(val) {
-      const str = String(val ?? "");
-      return `"${str.replace(/"/g, '""')}"`;
-    }
+    function escapeCsvCell(val) { return `"${String(val ?? "").replace(/"/g, '""')}"`; }
 
     function downloadCategorySheet(catKey) {
       const catMeta = ADMIN_CATEGORIES.find(c => c.key === catKey) || { key: "all", label: "সব সাবমিশন" };
@@ -1848,25 +1809,15 @@
 
       rows.forEach(o => {
         csvLines.push([
-          o.id,
-          o.memberId || "110258",
-          o.type,
-          o.uid,
-          o.password || "",
-          o.amount,
-          o.status,
-          o.date,
-          o.extra || ""
+          o.id, o.memberId || "110258", o.type, o.uid, o.password || "", o.amount, o.status, o.date, o.extra || ""
         ].map(escapeCsvCell).join(","));
       });
 
-      const bom = "\uFEFF";
-      const blob = new Blob([bom + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const safeLabel = catMeta.label.replace(/\s+/g, "_");
       a.href = url;
-      a.download = `EARNING_ZONE_${safeLabel}.csv`;
+      a.download = `EARNING_ZONE_${catMeta.label.replace(/\s+/g, "_")}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1874,46 +1825,32 @@
     }
 
     // ======= BULK APPROVE / REJECT BY UID / USERNAME =======
-    function normalizeAccountKey(val) {
-      return String(val || "").trim().toLowerCase().replace(/^@/, "");
-    }
+    function normalizeAccountKey(val) { return String(val || "").trim().toLowerCase().replace(/^@/, ""); }
 
     function parseBulkAccounts(rawText) {
-      const parts = String(rawText || "")
-        .split(/[\r\n,;|\s]+/)
-        .map(s => normalizeAccountKey(s))
-        .filter(Boolean);
+      const parts = String(rawText || "").split(/[\r\n,;|\s]+/).map(normalizeAccountKey).filter(Boolean);
       return [...new Set(parts)];
     }
 
     function openBulkActionModal(targetStatus) {
       const isApprove = targetStatus === "Completed";
-      const title = isApprove ? "অ্যাপ্রোভ (একাধিক অ্যাকাউন্ট)" : "রিজেক্ট (একাধিক অ্যাকাউন্ট)";
-      const desc = isApprove
-        ? "একাধিক UID / Username / Gmail পেস্ট করুন। যেগুলোর সাথে মিলবে অটো Approve ও মেম্বার রিপোর্টে যাবে।"
-        : "একাধিক UID / Username / Gmail পেস্ট করুন। যেগুলোর সাথে মিলবে অটো Reject ও মেম্বার রিপোর্টে যাবে।";
-      const btnClass = isApprove ? "btn-success" : "btn-danger";
-      const btnText = isApprove ? "✅ অটো অ্যাপ্রোভ করুন" : "❌ অটো রিজেক্ট করুন";
-
       openCustomModal(
-        title,
-        desc,
-        `
-        <div class="form-group">
+        isApprove ? "অ্যাপ্রোভ (একাধিক অ্যাকাউন্ট)" : "রিজেক্ট (একাধিক অ্যাকাউন্ট)",
+        isApprove
+          ? "একাধিক UID / Username / Gmail পেস্ট করুন। যেগুলোর সাথে মিলবে অটো Approve ও মেম্বার রিপোর্টে যাবে।"
+          : "একাধিক UID / Username / Gmail পেস্ট করুন। যেগুলোর সাথে মিলবে অটো Reject ও মেম্বার রিপোর্টে যাবে।",
+        `<div class="form-group">
           <label>ইউজার নেম / UID / Gmail (প্রতি লাইনে একটা বা কমা দিয়ে)</label>
           <textarea id="bulkAccountsInput" placeholder="61597536824406&#10;@rakib_bd102&#10;rakibulhasan1234@gmail.com"></textarea>
-        </div>
-        `,
-        `<button type="button" class="${btnClass}" onclick="applyBulkStatus('${targetStatus}')">${btnText}</button>`
+        </div>`,
+        `<button type="button" class="${isApprove ? "btn-success" : "btn-danger"}" onclick="applyBulkStatus('${targetStatus}')">${isApprove ? "✅ অটো অ্যাপ্রোভ করুন" : "❌ অটো রিজেক্ট করুন"}</button>`
       );
     }
 
     function applyBulkStatus(newStatus) {
       const raw = document.getElementById("bulkAccountsInput")?.value || "";
       const keys = parseBulkAccounts(raw);
-      if (!keys.length) {
-        return showCheck("err", "❌ অন্তত ১টি UID / Username / Gmail পেস্ট করুন।");
-      }
+      if (!keys.length) return showCheck("err", "❌ অন্তত ১টি UID / Username / Gmail পেস্ট করুন।");
 
       state = loadState();
       const matched = [];
@@ -1921,13 +1858,8 @@
       const nowTime = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
       keys.forEach(key => {
-        const order = state.orders.find(o =>
-          o.status === "Pending" && normalizeAccountKey(o.uid) === key
-        );
-        if (!order) {
-          notFound.push(key);
-          return;
-        }
+        const order = state.orders.find(o => o.status === "Pending" && normalizeAccountKey(o.uid) === key);
+        if (!order) { notFound.push(key); return; }
 
         order.status = newStatus;
         if (order.kind === "withdraw") {
@@ -1940,13 +1872,7 @@
           state.todayBal = Number((state.todayBal + Number(order.amount)).toFixed(2));
         }
 
-        matched.push({
-          uid: order.uid,
-          type: order.type,
-          amount: Number(order.amount),
-          memberId: order.memberId || "110258"
-        });
-
+        matched.push({ uid: order.uid, type: order.type, amount: Number(order.amount), memberId: order.memberId || "110258" });
         state.memberReports.unshift({
           id: Date.now() + Math.random(),
           memberId: order.memberId || "110258",
@@ -1958,21 +1884,11 @@
         });
       });
 
-      state.lastBulkSummary = {
-        action: newStatus,
-        matchedCount: matched.length,
-        notFound,
-        matched,
-        time: nowTime
-      };
-
+      state.lastBulkSummary = { action: newStatus, matchedCount: matched.length, notFound, matched, time: nowTime };
       saveState();
       renderAdmin();
 
-      if (!matched.length) {
-        return showCheck("err", `❌ কোনো Pending অর্ডার মেলেনি। মেলেনি: ${notFound.join(", ")}`);
-      }
-
+      if (!matched.length) return showCheck("err", `❌ কোনো Pending অর্ডার মেলেনি। মেলেনি: ${notFound.join(", ")}`);
       const nfText = notFound.length ? ` | মেলেনি: ${notFound.join(", ")}` : "";
       showCheck("ok", `✅ ${matched.length}টি অ্যাকাউন্ট ${newStatus} হয়েছে ও রিপোর্ট পাঠানো হয়েছে${nfText}`);
       setTimeout(closeModal, 1500);
@@ -1981,28 +1897,20 @@
     // ======= RENDER ADMIN =======
     function renderAdmin() {
       state = loadState();
-      const total = state.orders.length;
-      const pending = state.orders.filter(o => o.status === "Pending").length;
-      const approved = state.orders.filter(o => o.status === "Completed").length;
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statPending").textContent = pending;
-      document.getElementById("statApproved").textContent = approved;
+      document.getElementById("statTotal").textContent = state.orders.length;
+      document.getElementById("statPending").textContent = state.orders.filter(o => o.status === "Pending").length;
+      document.getElementById("statApproved").textContent = state.orders.filter(o => o.status === "Completed").length;
 
-      // Render category buttons with Pending count
-      const catGrid = document.getElementById("pendingCatGrid");
-      catGrid.innerHTML = ADMIN_CATEGORIES.map(cat => {
-        const list = getOrdersForCategory(cat.key);
-        const pendingCount = list.filter(o => o.status === "Pending").length;
-        const activeClass = selectedAdminCat === cat.key ? "active" : "";
+      document.getElementById("pendingCatGrid").innerHTML = ADMIN_CATEGORIES.map(cat => {
+        const pendingCount = getOrdersForCategory(cat.key).filter(o => o.status === "Pending").length;
         return `
-          <button type="button" class="cat-btn ${activeClass}" onclick="selectAdminCategory('${cat.key}')">
+          <button type="button" class="cat-btn ${selectedAdminCat === cat.key ? "active" : ""}" onclick="selectAdminCategory('${cat.key}')">
             <span>${cat.label}</span>
             <span class="cat-badge">${pendingCount} Pending</span>
           </button>
         `;
       }).join("");
 
-      // Render Google Sheet download bar directly under the category buttons
       const activeMeta = ADMIN_CATEGORIES.find(c => c.key === selectedAdminCat) || ADMIN_CATEGORIES[0];
       const filteredOrders = getOrdersForCategory(selectedAdminCat);
       document.getElementById("sheetDownloadBar").innerHTML = `
@@ -2010,7 +1918,6 @@
         <button type="button" class="btn-sheet" onclick="downloadCategorySheet('${selectedAdminCat}')">📊 Google Sheet ডাউনলোড</button>
       `;
 
-      // Render last bulk report summary
       const bulkBox = document.getElementById("adminBulkReportBox");
       if (!state.lastBulkSummary) {
         bulkBox.innerHTML = `<span style="color:var(--muted);">বাল্ক অ্যাপ্রোভ/রিজেক্ট করলে এখানে অটো রিপোর্ট দেখাবে।</span>`;
@@ -2071,10 +1978,7 @@
       Object.keys(state.rates).forEach(key => {
         const row = document.createElement("div");
         row.className = "rate-row";
-        row.innerHTML = `
-          <span>${key}</span>
-          <input type="number" step="0.01" data-ratekey="${key}" value="${state.rates[key]}" />
-        `;
+        row.innerHTML = `<span>${key}</span><input type="number" step="0.01" data-ratekey="${key}" value="${state.rates[key]}" />`;
         ratesList.appendChild(row);
       });
 
