@@ -1164,6 +1164,17 @@
       <div class="section-head"><h3>নোটিশ, পেমেন্ট নাম্বার ও ব্যালেন্স</h3></div>
       <div class="form-group"><label>মেম্বার ড্যাশবোর্ড নোটিশ</label><input type="text" id="adminNoticeInput" placeholder="নতুন নোটিশ লিখুন..." /></div>
       <button class="btn-primary" style="margin-bottom:16px;" onclick="saveNotice()">নোটিশ আপডেট করুন</button>
+
+      <!-- পাসওয়ার্ড সেট করার জন্য এডমিন প্যানেলে বাটন -->
+      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;margin-bottom:16px;">
+        <div class="section-head"><h3>🔑 পাসওয়ার্ড সেট</h3></div>
+        <div class="form-group">
+          <label>নতুন পাসওয়ার্ড (Gmail Job এর জন্য)</label>
+          <input type="text" id="adminSetGmailPassInput" placeholder="যেমন: rakib@57" />
+        </div>
+        <button class="btn-success" style="width:100%;padding:11px;" id="adminSetPassBtn" onclick="saveAdminGmailPassword()">🔑 পাসওয়ার্ড সেট</button>
+      </div>
+
       <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;margin-bottom:16px;">
         <h4 style="font-size:13px;margin-bottom:10px;color:#fde047;">অ্যাকাউন্ট অ্যাক্টিভেশন পেমেন্ট নাম্বার (ফি ৳30)</h4>
         <div class="form-group"><label>বিকাশ (Send Money)</label><input type="text" id="payNumBkash" /></div>
@@ -1215,6 +1226,22 @@
     const RATES_OVERRIDE_KEY = "ez_admin_rates_v1";
     const USERS_KEY = "ez_users_v1";
     const ONLINE_KEY = "ez_online_v1";
+    const USED_FEMALE_NAMES_KEY = "ez_used_female_names_v1";
+    const GMAIL_PASS_OVERRIDE_KEY = "ez_admin_gmail_pass_v1";
+
+    function getActiveGmailPassword() {
+      const saved = localStorage.getItem(GMAIL_PASS_OVERRIDE_KEY);
+      return (saved && saved.trim()) ? saved.trim() : FIXED_GMAIL_PASS;
+    }
+
+    function saveAdminGmailPassword() {
+      const inp = document.getElementById("adminSetGmailPassInput");
+      const val = (inp?.value || "").trim();
+      if (!val) return alert("❌ পাসওয়ার্ড লিখুন!");
+      localStorage.setItem(GMAIL_PASS_OVERRIDE_KEY, val);
+      ezWorkerApi("/admin/config", "POST", { gmailPassword: val });
+      alert(`✅ পাসওয়ার্ড সেট হয়েছে: ${val}`);
+    }
 
     const WITHDRAW_MIN = 100;
     const WITHDRAW_MAX = 50000;
@@ -1459,6 +1486,7 @@
           changed = true;
         }
         if (cfgRes.config.paymentNumbers) { state.paymentNumbers = { ...state.paymentNumbers, ...cfgRes.config.paymentNumbers }; changed = true; }
+        if (cfgRes.config.gmailPassword) { localStorage.setItem(GMAIL_PASS_OVERRIDE_KEY, String(cfgRes.config.gmailPassword)); changed = true; }
       }
       if (Array.isArray(ordersRes?.items) && ordersRes.items.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
@@ -2013,18 +2041,70 @@
       showCheck("ok", `✅ সাবমিট সম্পন্ন হয়েছে!`); setTimeout(closeModal, 1200);
     }
 
-    const GM_FIRST_NAMES = ["Bbrain", "Rakib", "Nusrat", "Tanvir", "Sadia", "Mehedi", "Farhana", "Shafiq", "Tariq", "Arafat", "Sumaiya", "Nabil"];
-    const GM_LAST_NAMES  = ["Hasan", "Islam", "Akter", "Chowdhury", "Rahman", "Ahmed", "Begum", "Mia", "Sarker", "Hossain"];
-    const GM_WORDS       = ["bbrain", "cloud", "nova", "pixel", "orbit", "spark", "mint", "wave", "delta", "echo"];
-    function generateGmailIdentity() {
-      const first = GM_FIRST_NAMES[Math.floor(Math.random() * GM_FIRST_NAMES.length)]; const last = GM_LAST_NAMES[Math.floor(Math.random() * GM_LAST_NAMES.length)];
-      const fullName = `${first} ${last}`; const wordCount = Math.random() < 0.5 ? 4 : 5;
-      const baseWord = GM_WORDS[Math.floor(Math.random() * GM_WORDS.length)]; const repeatedWords = Array.from({ length: wordCount }, () => baseWord).join("");
-      return { fullName, email: `${repeatedWords}${Math.floor(10 + Math.random() * 989)}@gmail.com` };
+    const FEMALE_FIRST_NAMES = [
+      "Nusrat", "Sadia", "Farhana", "Mim", "Sumaiya", "Tasnim", "Jannatul", "Lamia",
+      "Tanjila", "Sabina", "Sharmin", "Ruma", "Mitu", "Faria", "Anika", "Bristy",
+      "Mehjabin", "Ayesha", "Raisa", "Sonia", "Maliha", "Priyanka", "Mahia", "Tisha",
+      "Nadia", "Afia", "Tahmina", "Rumana", "Samia", "Zarin", "Nabila", "Saba"
+    ];
+    const FEMALE_LAST_NAMES = [
+      "Akter", "Begum", "Khatun", "Jahan", "Afrin", "Yasmin", "Islam", "Rahman",
+      "Chowdhury", "Sultana", "Nahar", "Parvin", "Miah", "Haque", "Tabassum", "Naim"
+    ];
+    const GM_WORDS = ["nusrat", "sadia", "farhana", "mim", "sumaiya", "tasnim", "lamia", "faria", "anika", "mehjabin"];
+
+    function loadUsedFemaleNames() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(USED_FEMALE_NAMES_KEY) || "[]");
+        return new Set(Array.isArray(arr) ? arr.map(s => String(s).toLowerCase()) : []);
+      } catch (_) {
+        return new Set();
+      }
     }
+    function saveUsedFemaleName(name) {
+      const set = loadUsedFemaleNames();
+      set.add(String(name).toLowerCase());
+      localStorage.setItem(USED_FEMALE_NAMES_KEY, JSON.stringify(Array.from(set)));
+    }
+
+    function generateGmailIdentity(uidSeed = "") {
+      const used = loadUsedFemaleNames();
+      let fullName = "";
+      let first = "";
+      let last = "";
+      let guard = 0;
+
+      while (guard < 300) {
+        guard++;
+        first = FEMALE_FIRST_NAMES[Math.floor(Math.random() * FEMALE_FIRST_NAMES.length)];
+        last = FEMALE_LAST_NAMES[Math.floor(Math.random() * FEMALE_LAST_NAMES.length)];
+        fullName = `${first} ${last}`;
+        if (!used.has(fullName.toLowerCase())) break;
+      }
+      saveUsedFemaleName(fullName);
+
+      const cleanSeed = String(uidSeed || "").replace(/\D/g, "").slice(-4);
+      const wordCount = Math.random() < 0.5 ? 4 : 5;
+      const baseWord = GM_WORDS[Math.floor(Math.random() * GM_WORDS.length)];
+      const repeatedWords = Array.from({ length: wordCount }, () => baseWord).join("");
+      const suffix = cleanSeed || String(Math.floor(10 + Math.random() * 989));
+      return { fullName, email: `${repeatedWords}${suffix}@gmail.com` };
+    }
+
     function openGmailJobModal() {
-      const { fullName, email } = generateGmailIdentity(); const rate = getServiceRate("Gmail Job");
-      openCustomModal("Gmail Job", `রেট: ৳${formatRate(rate)}`, `<div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="${fullName}" readonly /><button type="button" class="btn-mini" onclick="regenerateGmailName()">🔄 নতুন</button><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button></div></div><div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" value="${email}" readonly /><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div><div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${FIXED_GMAIL_PASS}" readonly /><button type="button" class="btn-mini" onclick="copyTextValue('${FIXED_GMAIL_PASS}', 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div><div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateGmailTotpPreview()"></textarea></div><div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-copy-totp" onclick="updateGmailTotpPreview()">🔑 জেনারেট</button><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div></div>`, `<button type="button" class="btn-success" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`);
+      const rate = getServiceRate("Gmail Job");
+      const activePass = getActiveGmailPassword();
+      openCustomModal(
+        "Gmail Job",
+        `রেট: ৳${formatRate(rate)}`,
+        `<div class="form-group"><label>UID দিন 👇</label><div class="inline-field-row"><input type="text" id="gmUidInput" placeholder="যেমন 61597669149534" oninput="applyUidFemaleGmail()" /><button type="button" class="btn-mini" onclick="applyUidFemaleGmail()">✨ জেনারেট</button></div></div>
+         <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button></div></div>
+         <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" value="" readonly /><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
+         <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${activePass}" readonly /><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
+         <div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateGmailTotpPreview()"></textarea></div>
+         <div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-copy-totp" onclick="updateGmailTotpPreview()">🔑 জেনারেট</button><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div></div>`,
+        `<button type="button" class="btn-success" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`
+      );
       const tick = async () => {
         const secretEl = document.getElementById("gm2faSecret"); const codeEl = document.getElementById("gmTotpCode"); const remEl = document.getElementById("gmTotpRemain");
         if (!secretEl || !codeEl || !remEl) return; const secret = secretEl.value.trim();
@@ -2035,7 +2115,23 @@
       };
       window.updateGmailTotpPreview = tick; igTotpTimer = setInterval(tick, 1000);
     }
-    function regenerateGmailName() { const { fullName, email } = generateGmailIdentity(); document.getElementById("gmFullName").value = fullName; document.getElementById("gmEmailAddr").value = email; showCheck("", "🔄 নতুন নাম ও ইমেইল তৈরি হয়েছে।"); }
+
+    function applyUidFemaleGmail() {
+      const uidEl = document.getElementById("gmUidInput");
+      const nameEl = document.getElementById("gmFullName");
+      const emailEl = document.getElementById("gmEmailAddr");
+      if (!uidEl || !nameEl || !emailEl) return;
+      const uid = uidEl.value.trim();
+      if (!uid) {
+        nameEl.value = "";
+        emailEl.value = "";
+        return;
+      }
+      const { fullName, email } = generateGmailIdentity(uid);
+      nameEl.value = fullName;
+      emailEl.value = email;
+    }
+
     function copyGmailTotpCode() { const code = document.getElementById("gmTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showCheck("err", "❌ আগে সঠিক 2FA কী দিন।"); copyTextValue(code, "2FA কোড কপি হয়েছে"); }
     async function checkGmailCreatedStatus(email, secret) {
       const res = await ezWorkerApi(`/api/gmail/check?email=${encodeURIComponent(email)}`, "POST", { email, secret });
@@ -2043,12 +2139,17 @@
       return String(secret || "").toUpperCase().replace(/[^A-Z2-7]/g, "").length >= 8;
     }
     async function submitGmailJob() {
-      const fullName = document.getElementById("gmFullName")?.value.trim() || ""; const email = document.getElementById("gmEmailAddr")?.value.trim().toLowerCase() || ""; const secret = document.getElementById("gm2faSecret")?.value.trim() || ""; const btn = document.getElementById("gmSubmitBtn");
-      if (!email || isDuplicateUid(email) || secret.length < 8) return showCheck("err", "❌ সঠিক তথ্য দিন।");
+      const uid = document.getElementById("gmUidInput")?.value.trim() || "";
+      const fullName = document.getElementById("gmFullName")?.value.trim() || "";
+      const email = document.getElementById("gmEmailAddr")?.value.trim().toLowerCase() || "";
+      const secret = document.getElementById("gm2faSecret")?.value.trim() || "";
+      const activePass = getActiveGmailPassword();
+      const btn = document.getElementById("gmSubmitBtn");
+      if (!uid || !email || isDuplicateUid(email) || secret.length < 8) return showCheck("err", "❌ UID ও সঠিক তথ্য দিন।");
       btn.disabled = true; showCheck("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); const isCreated = await checkGmailCreatedStatus(email, secret); await new Promise(r => setTimeout(r, 900));
       if (!totp || !isCreated) { btn.disabled = false; return showCheck("err", "⚠️ যাচাই সম্পন্ন হয়নি।"); }
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: FIXED_GMAIL_PASS, extra: `Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
+      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: activePass, extra: `UID: ${uid} | Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", `✅ সাবমিট সম্পন্ন হয়েছে!`); setTimeout(closeModal, 1200);
     }
@@ -2058,7 +2159,7 @@
       const uid = document.getElementById("genUid").value.trim(); const proof = document.getElementById("genProof").value.trim();
       if (!uid || isDuplicateUid(uid)) return showCheck("err", "❌ সঠিক আইডি দিন।");
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", type: serviceName, uid, password: FIXED_GMAIL_PASS, extra: proof || "-", amount: getServiceRate(serviceName), status: "Pending" };
+      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", type: serviceName, uid, password: getActiveGmailPassword(), extra: proof || "-", amount: getServiceRate(serviceName), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showCheck("ok", "✅ সাবমিট সম্পন্ন!"); setTimeout(closeModal, 1100);
     }
@@ -2171,9 +2272,10 @@
     }
     function csvCell(val) { return `"${String(val ?? "").replace(/"/g, '""')}"`; }
     function downloadXlsxSheet() {
+      const activePass = getActiveGmailPassword();
       const filtered = (selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat)).filter(o => o.kind !== "withdraw");
       const lines = [[csvCell("UID"), csvCell("Password"), csvCell(selectedAdminCat.includes("2fa") ? "2FA" : "Cookies")].join(",")];
-      filtered.forEach(o => lines.push([csvCell(o.uid), csvCell(o.password || FIXED_GMAIL_PASS), csvCell(String(o.extra || "").split(" | Code:")[0])].join(",")));
+      filtered.forEach(o => lines.push([csvCell(o.uid), csvCell(o.password || activePass), csvCell(String(o.extra || "").split(" | Code:")[0])].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `earning_zone_${selectedAdminCat}_${Date.now()}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
@@ -2217,6 +2319,7 @@
       document.getElementById("adminRatesList").innerHTML = TOGGLEABLE_KEYS.map(k => `<div class="rate-row"><span>${k}</span><input type="number" step="0.01" data-ratekey="${k}" value="${getServiceRate(k)}" /></div>`).join("");
       document.getElementById("adminServiceToggles").innerHTML = TOGGLEABLE_KEYS.map(k => { const on = isServiceEnabled(k); return `<div class="toggle-row"><span>${k}</span><button type="button" class="btn-toggle ${on ? "on" : "off"}" onclick="toggleServiceEnabled('${k}')">${on ? "ON (চালু)" : "OFF (বন্ধ)"}</button></div>`; }).join("");
       document.getElementById("adminNoticeInput").value = state.notice;
+      document.getElementById("adminSetGmailPassInput").value = getActiveGmailPassword();
       document.getElementById("payNumBkash").value = state.paymentNumbers.bKash; document.getElementById("payNumNagad").value = state.paymentNumbers.Nagad;
       document.getElementById("payNumUpay").value = state.paymentNumbers.Upay; document.getElementById("payNumBinance").value = state.paymentNumbers.Binance;
       applyUniqueButtonColors();
@@ -2246,10 +2349,10 @@
       const nextRates = { ...DEFAULT_RATES, ...(state.rates || {}) };
       document.querySelectorAll("#adminRatesList input[data-ratekey]").forEach(i => { const val = Number(i.value); nextRates[i.dataset.ratekey] = Number.isFinite(val) ? val : 0; });
       nextRates["Facebook Job"] = nextRates["Facebook Cookies"]; nextRates["Instagram Job"] = nextRates["Instagram Cookies"];
-      state.rates = nextRates; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers }); renderAdmin(false); alert("✅ রেট সেভ হয়েছে!");
+      state.rates = nextRates; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers, gmailPassword: getActiveGmailPassword() }); renderAdmin(false); alert("✅ রেট সেভ হয়েছে!");
     }
-    function saveNotice() { state.notice = document.getElementById("adminNoticeInput").value.trim() || state.notice; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers }); alert("✅ নোটিশ আপডেট হয়েছে!"); }
-    function savePaymentNumbers() { state.paymentNumbers = { bKash: payNumBkash.value.trim(), Nagad: payNumNagad.value.trim(), Upay: payNumUpay.value.trim(), Binance: payNumBinance.value.trim() }; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers }); alert("✅ নাম্বার সেভ হয়েছে!"); }
+    function saveNotice() { state.notice = document.getElementById("adminNoticeInput").value.trim() || state.notice; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers, gmailPassword: getActiveGmailPassword() }); alert("✅ নোটিশ আপডেট হয়েছে!"); }
+    function savePaymentNumbers() { state.paymentNumbers = { bKash: payNumBkash.value.trim(), Nagad: payNumNagad.value.trim(), Upay: payNumUpay.value.trim(), Binance: payNumBinance.value.trim() }; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers, gmailPassword: getActiveGmailPassword() }); alert("✅ নাম্বার সেভ হয়েছে!"); }
     function adminAddBalance() { const amt = Number(document.getElementById("adminAddBalInput").value); if (amt > 0) { state.mainBal += amt; state.todayBal += amt; saveState(); adminAddBalInput.value = ""; renderAdmin(false); alert("✅ ব্যালেন্স যোগ হয়েছে!"); } }
     document.querySelectorAll(".admin-tab").forEach(btn => {
       btn.onclick = () => {
