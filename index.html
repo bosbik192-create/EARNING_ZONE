@@ -507,6 +507,83 @@
       white-space: nowrap;
     }
 
+    /* Live Chat Styles */
+    .chat-box {
+      background: #050c1a;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chat-msg {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      max-width: 85%;
+    }
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: #0c1d3d;
+      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--text);
+      max-width: 92%;
+    }
+    .chat-quick-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chat-chip {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .chat-input-row input {
+      flex: 1;
+      background: #071124;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+    .chat-channels-card {
+      background: #081226;
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     /* Admin */
     .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
@@ -748,7 +825,7 @@
     <button class="nav-btn active" data-tab="main" data-target="ordersSection">🏠<span>Home</span></button>
     <button class="nav-btn" data-tab="vip">👑<span>VIP</span></button>
     <button class="nav-donate" id="openDonate">Pay</button>
-    <button class="nav-btn" data-tab="main" data-target="servicesSection">📦<span>Product</span></button>
+    <button class="nav-btn" id="openLiveChatNav">💬<span>লাইভ চ্যাট</span></button>
     <button class="nav-btn" data-tab="account">👤<span>Account</span></button>
   </nav>
 
@@ -1323,6 +1400,109 @@
       showCheck("ok", `✅ ${label}: ${text}`);
     }
 
+    /* ================= LIVE CHAT SUPPORT ================= */
+    const chatHistory = [
+      {
+        sender: "bot",
+        text: "স্বাগতম! আমাদের লাইভ চ্যাটে আপনি জানতে পারবেন:\n• কিভাবে কাজ করবে\n• কিভাবে টাকা তুলবে\n• কিভাবে সাবমিট করবে\n• সাপোর্ট এডমিন চাইলে আমাদের ২টি চ্যানেলের লিংক পাবেন।"
+      }
+    ];
+
+    function buildLiveChatReply(rawText) {
+      const q = String(rawText || "").trim().toLowerCase();
+      const wantsAdmin = /সাপোর্ট|এডমিন|অ্যাডমিন|admin|support|মানুষ|কথা বল|চ্যানেল|channel|telegram|টেলিগ্রাম|যোগাযোগ/.test(q);
+      const wantsWithdraw = /টাকা|উইথড্র|withdraw|pay|বিকাশ|নগদ|binance|চার্জ|fee/.test(q);
+      const wantsSubmit = /সাবমিট|submit|কুকিজ|cookie|2fa|জিমেইল|gmail|ফেসবুক|facebook|ইনস্টাগ্রাম|instagram/.test(q);
+      const wantsWork = /কাজ|work|task|ভেরিফাই|verify|active|অ্যাক্টিভ|রেফার|referral|vip|account|অ্যাকাউন্ট/.test(q);
+
+      const parts = [];
+      if (wantsWork || (!wantsAdmin && !wantsWithdraw && !wantsSubmit)) {
+        parts.push(
+          "কিভাবে কাজ করবে:\n" +
+          "1. প্রথমে 'Active' বাটনে ক্লিক করে ৳30 ফি দিয়ে অ্যাকাউন্ট ভেরিফাই করুন।\n" +
+          "2. ভেরিফাই হলে 'Our Services' থেকে Facebook Job, Instagram Job বা Gmail Job নির্বাচন করুন।\n" +
+          "3. Home বাটনে Recent Orders ও লাইভ ঘড়ি দেখতে পারবেন, VIP বাটনে Top Earners দেখা যায় এবং Account বাটনে প্রোফাইল ছবি, নাম ও পাসওয়ার্ড পরিবর্তন করা যায়।"
+        );
+      }
+      if (wantsSubmit || (!wantsAdmin && !wantsWithdraw && !wantsWork)) {
+        parts.push(
+          "কিভাবে সাবমিট করবে:\n" +
+          "• Facebook / Instagram: Cookies বা 2FA অপশন বেছে UID/Username, Password ও পুরো Cookies/2FA দিয়ে সাবমিট করুন।\n" +
+          "• Gmail Job: দেওয়া নাম, ইমেইল ও পাসওয়ার্ড কপি করে অ্যাকাউন্ট খুলে 2FA Secret দিয়ে কোড জেনারেট করে সাবমিট দিন।"
+        );
+      }
+      if (wantsWithdraw || (!wantsAdmin && !wantsSubmit && !wantsWork)) {
+        parts.push(
+          "কিভাবে টাকা তুলবে:\n" +
+          "1. নিচের 'Pay' বাটনে ক্লিক করুন।\n" +
+          "2. bKash, Nagad বা Binance বেছে অ্যাকাউন্ট/ID ও পরিমাণ (৳100 – ৳50,000) দিন।\n" +
+          "3. যেকোনো উইথড্রে ৳5 চার্জ কাটে; অ্যাপ্রোভ হলে Main Wallet থেকে ব্যালেন্স সমন্বয় হয়।"
+        );
+      }
+
+      let showChannels = false;
+      if (wantsAdmin) {
+        showChannels = true;
+        parts.push("সাপোর্ট এডমিনের জন্য আমাদের ২টি টেলিগ্রাম চ্যানেল নিচে দেওয়া হলো:");
+      }
+
+      return { text: parts.join("\n\n"), showChannels };
+    }
+
+    function renderChatMessagesHtml() {
+      return chatHistory.map(m => {
+        const channelsHtml = m.showChannels
+          ? `<div class="chat-channels-card">
+               <a class="btn-success" href="${TASK_CHANNELS[0].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ১: @EARNING_ZONE_0_1</a>
+               <a class="btn-success" href="${TASK_CHANNELS[1].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ২: @FB_IG_Account_Sale</a>
+             </div>`
+          : "";
+        return `<div class="chat-msg ${m.sender}">${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}${channelsHtml}</div>`;
+      }).join("");
+    }
+
+    function openLiveChatModal() {
+      openCustomModal(
+        "💬 লাইভ চ্যাট",
+        "আমাদের সাইটের বাটন ও নিয়ম সম্পর্কে সরাসরি জানুন",
+        `<div class="chat-quick-grid">
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে কাজ করবে')">কিভাবে কাজ করবে</button>
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে টাকা তুলবে')">কিভাবে টাকা তুলবে</button>
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে সাবমিট করবে')">কিভাবে সাবমিট করবে</button>
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('সাপোর্ট এডমিন')">সাপোর্ট এডমিন</button>
+        </div>
+        <div class="chat-box" id="liveChatBox">${renderChatMessagesHtml()}</div>
+        <div class="chat-input-row">
+          <input type="text" id="liveChatInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter')sendLiveChatFromInput()" />
+          <button type="button" class="btn-success" onclick="sendLiveChatFromInput()">পাঠান</button>
+        </div>`
+      );
+      const box = document.getElementById("liveChatBox");
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function sendLiveChatPrompt(text) {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      chatHistory.push({ sender: "user", text: clean });
+      const reply = buildLiveChatReply(clean);
+      chatHistory.push({ sender: "bot", text: reply.text, showChannels: reply.showChannels });
+      const box = document.getElementById("liveChatBox");
+      if (box) {
+        box.innerHTML = renderChatMessagesHtml();
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function sendLiveChatFromInput() {
+      const inp = document.getElementById("liveChatInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      sendLiveChatPrompt(val);
+    }
+
     /* ================= ACCOUNT SETTINGS MODALS ================= */
     function openProfilePhotoModal() {
       pendingProfilePhotoDataUrl = state.profileAvatar || "";
@@ -1682,7 +1862,8 @@
     document.getElementById("refreshOrders").onclick = () => { renderMember(); syncWorkerConfigAndOrdersSafe(); };
     document.getElementById("openActivate").onclick = openVerifyModal;
     document.getElementById("openDonate").onclick = openWithdrawModal;
-    document.querySelectorAll("#memberNav .nav-btn").forEach(btn => {
+    document.getElementById("openLiveChatNav").onclick = openLiveChatModal;
+    document.querySelectorAll("#memberNav .nav-btn[data-tab]").forEach(btn => {
       btn.onclick = () => setMemberTab(btn.dataset.tab, btn.dataset.target || "");
     });
 
