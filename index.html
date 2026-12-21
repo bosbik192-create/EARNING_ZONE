@@ -27,40 +27,6 @@
       overflow-x: hidden;
     }
 
-    /* Multi-color Falling Flowers Overlay */
-    #flowerFallLayer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
-      overflow: hidden;
-    }
-    .falling-flower {
-      position: fixed;
-      top: -40px;
-      user-select: none;
-      pointer-events: none;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-      animation: flowerFall linear forwards;
-    }
-    @keyframes flowerFall {
-      0% {
-        transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.9);
-        opacity: 0;
-      }
-      10% { opacity: 0.96; }
-      50% {
-        transform: translate3d(var(--drift, 28px), 52vh, 0) rotate(185deg) scale(1.06);
-        opacity: 0.92;
-      }
-      90% { opacity: 0.85; }
-      100% {
-        transform: translate3d(calc(var(--drift, 28px) * -0.55), 108vh, 0) rotate(360deg) scale(0.94);
-        opacity: 0;
-      }
-    }
-
     .hidden { display: none !important; }
 
     /* Auto-rotating per-button colors: লাল, হলুদ, সবুজ, নীল, আকাশি */
@@ -947,9 +913,6 @@
   </style>
 </head>
 <body>
-  <!-- Multi-color Falling Flowers Layer -->
-  <div id="flowerFallLayer" aria-hidden="true"></div>
-
   <!-- ================= LOGIN & CREATE ACCOUNT SCREEN ================= -->
   <div class="login-screen" id="loginScreen">
     <div class="login-box">
@@ -1235,37 +1198,6 @@
         idx++;
       });
     }
-
-    /* ================= MULTI-COLOR FALLING FLOWERS ================= */
-    (function initFallingFlowers() {
-      const layer = document.getElementById("flowerFallLayer");
-      if (!layer) return;
-      const flowers = ["🌸", "🌺", "🌼", "🌻", "🌷", "🪷", "💐", "🌹"];
-      const tints = ["#ff7eb6", "#ffd166", "#7bdff2", "#c77dff", "#ff9f1c", "#80ed99", "#ff5d8f"];
-
-      function spawnFlower() {
-        const el = document.createElement("span");
-        el.className = "falling-flower";
-        el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-        const size = 16 + Math.random() * 14;
-        const left = Math.random() * 100;
-        const duration = 6.5 + Math.random() * 6.5;
-        const drift = (Math.random() * 90 - 45).toFixed(1) + "px";
-        const glow = tints[Math.floor(Math.random() * tints.length)];
-
-        el.style.left = left + "vw";
-        el.style.fontSize = size + "px";
-        el.style.setProperty("--drift", drift);
-        el.style.animationDuration = duration + "s";
-        el.style.textShadow = `0 0 12px ${glow}`;
-        layer.appendChild(el);
-
-        setTimeout(() => el.remove(), (duration + 0.5) * 1000);
-      }
-
-      for (let i = 0; i < 10; i++) setTimeout(spawnFlower, i * 320);
-      setInterval(spawnFlower, 650);
-    })();
 
     const WORKER_API_URL = "https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev";
     const ADMIN_EMAIL = "admin@gmail.com";
