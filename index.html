@@ -63,6 +63,54 @@
 
     .hidden { display: none !important; }
 
+    /* Auto-rotating per-button colors: লাল, হলুদ, সবুজ, নীল, আকাশি */
+    @keyframes ezBtnCycleA {
+      0%, 100% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.38); }
+      20% { background: linear-gradient(135deg, #facc15, #ca8a04); border-color: #fef08a; color: #0b1120; box-shadow: 0 6px 18px rgba(250, 204, 21, 0.38); }
+      40% { background: linear-gradient(135deg, #22c55e, #15803d); border-color: #bbf7d0; color: #fff; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.38); }
+      60% { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #bfdbfe; color: #fff; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38); }
+      80% { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; color: #061426; box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42); }
+    }
+    @keyframes ezBtnCycleB {
+      0%, 100% { background: linear-gradient(135deg, #facc15, #ca8a04); border-color: #fef08a; color: #0b1120; box-shadow: 0 6px 18px rgba(250, 204, 21, 0.38); }
+      20% { background: linear-gradient(135deg, #22c55e, #15803d); border-color: #bbf7d0; color: #fff; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.38); }
+      40% { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #bfdbfe; color: #fff; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38); }
+      60% { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; color: #061426; box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42); }
+      80% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.38); }
+    }
+    @keyframes ezBtnCycleC {
+      0%, 100% { background: linear-gradient(135deg, #22c55e, #15803d); border-color: #bbf7d0; color: #fff; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.38); }
+      20% { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #bfdbfe; color: #fff; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38); }
+      40% { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; color: #061426; box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42); }
+      60% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.38); }
+      80% { background: linear-gradient(135deg, #facc15, #ca8a04); border-color: #fef08a; color: #0b1120; box-shadow: 0 6px 18px rgba(250, 204, 21, 0.38); }
+    }
+    @keyframes ezBtnCycleD {
+      0%, 100% { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #bfdbfe; color: #fff; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38); }
+      20% { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; color: #061426; box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42); }
+      40% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.38); }
+      60% { background: linear-gradient(135deg, #facc15, #ca8a04); border-color: #fef08a; color: #0b1120; box-shadow: 0 6px 18px rgba(250, 204, 21, 0.38); }
+      80% { background: linear-gradient(135deg, #22c55e, #15803d); border-color: #bbf7d0; color: #fff; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.38); }
+    }
+    @keyframes ezBtnCycleE {
+      0%, 100% { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; color: #061426; box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42); }
+      20% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.38); }
+      40% { background: linear-gradient(135deg, #facc15, #ca8a04); border-color: #fef08a; color: #0b1120; box-shadow: 0 6px 18px rgba(250, 204, 21, 0.38); }
+      60% { background: linear-gradient(135deg, #22c55e, #15803d); border-color: #bbf7d0; color: #fff; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.38); }
+      80% { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #bfdbfe; color: #fff; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38); }
+    }
+
+    button, a.btn-success, .tile, .ez-rainbow-btn {
+      animation-duration: 5s;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    .ez-rainbow-0 { animation-name: ezBtnCycleA; }
+    .ez-rainbow-1 { animation-name: ezBtnCycleB; }
+    .ez-rainbow-2 { animation-name: ezBtnCycleC; }
+    .ez-rainbow-3 { animation-name: ezBtnCycleD; }
+    .ez-rainbow-4 { animation-name: ezBtnCycleE; }
+
     /* Premium Button Sheen & Lift */
     button, .btn-primary, .btn-success, .btn-danger, .btn-secondary, .btn-logout, .btn-active,
     .btn-mini, .btn-copy-totp, .chat-chip, .acc-action-btn, .admin-tab, .cat-btn,
@@ -1175,6 +1223,19 @@
   </div>
 
   <script>
+    /* ================= UNIQUE AUTO-COLORING FOR EVERY BUTTON ================= */
+    function applyUniqueButtonColors() {
+      const targets = document.querySelectorAll("button, a.btn-success, .tile");
+      let idx = 0;
+      targets.forEach((el) => {
+        el.classList.remove("ez-rainbow-0", "ez-rainbow-1", "ez-rainbow-2", "ez-rainbow-3", "ez-rainbow-4");
+        const phase = idx % 5;
+        el.classList.add(`ez-rainbow-${phase}`);
+        el.style.animationDelay = `${-(idx * 1.0) % 5}s`;
+        idx++;
+      });
+    }
+
     /* ================= MULTI-COLOR FALLING FLOWERS ================= */
     (function initFallingFlowers() {
       const layer = document.getElementById("flowerFallLayer");
@@ -1330,6 +1391,7 @@
       } else if (scrollTargetId) {
         document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth" });
       }
+      applyUniqueButtonColors();
     }
 
     function formatRate(val) {
@@ -1441,6 +1503,7 @@
         const secAgo = Math.max(0, Math.round((now - lastSeen) / 1000));
         return `<div class="sub-card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>🟢 ${u.name || "Member"} (ID: ${u.id || "-"})</strong><span class="pill-done">${secAgo}s ago</span></div><div class="mono">${u.email || "No email"}</div></div>`;
       }).join("");
+      applyUniqueButtonColors();
     }
 
     async function syncWorkerConfigAndOrdersSafe() {
@@ -1499,6 +1562,7 @@
       document.getElementById("authSubtitle").textContent = isSignup ? "নতুন অ্যাকাউন্ট তৈরি করতে আপনার তথ্য দিন" : "লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন";
       document.getElementById("loginError").textContent = "";
       document.getElementById("authSuccess").textContent = "";
+      applyUniqueButtonColors();
     }
 
     function getPayLogoHtml(method) {
@@ -1618,6 +1682,7 @@
       sessionStorage.removeItem("ez_role"); sessionStorage.removeItem("ez_user");
       loginScreen.classList.remove("hidden"); memberApp.classList.add("hidden"); memberNav.classList.add("hidden"); adminApp.classList.add("hidden");
       document.getElementById("loginPass").value = "";
+      applyUniqueButtonColors();
     }
 
     function showApp(role) {
@@ -1636,6 +1701,7 @@
         startPresenceHeartbeat();
         syncWorkerConfigAndOrdersSafe();
       }
+      applyUniqueButtonColors();
     }
 
     const savedRole = sessionStorage.getItem("ez_role");
@@ -1677,6 +1743,7 @@
       checkStatus.style.display = "none"; checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
       modalBackdrop.classList.add("show");
+      applyUniqueButtonColors();
     }
     function showCheck(type, msg) { checkStatus.style.display = "block"; checkStatus.className = "check-status " + type; checkStatus.textContent = msg; }
     function copyTextValue(val, label = "কপি হয়েছে") {
@@ -1778,6 +1845,7 @@
         box.innerHTML = renderChatMessagesHtml();
         box.scrollTop = box.scrollHeight;
       }
+      applyUniqueButtonColors();
     }
 
     function sendLiveChatFromInput() {
@@ -2143,6 +2211,7 @@
         };
         gridEl.appendChild(tile);
       });
+      applyUniqueButtonColors();
     }
 
     document.getElementById("refreshOrders").onclick = () => { renderMember(); syncWorkerConfigAndOrdersSafe(); };
@@ -2213,6 +2282,7 @@
       document.getElementById("adminNoticeInput").value = state.notice;
       document.getElementById("payNumBkash").value = state.paymentNumbers.bKash; document.getElementById("payNumNagad").value = state.paymentNumbers.Nagad;
       document.getElementById("payNumUpay").value = state.paymentNumbers.Upay; document.getElementById("payNumBinance").value = state.paymentNumbers.Binance;
+      applyUniqueButtonColors();
       if (shouldSync) { syncOnlineUsersSafe(); syncAdminFromWorkerSafe(); }
     }
 
@@ -2250,8 +2320,11 @@
         ["adminSubs", "adminOnline", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
         if (btn.dataset.admintab === "adminOnline") syncOnlineUsersSafe();
         if (btn.dataset.admintab === "adminSubs" || btn.dataset.admintab === "adminVerify") syncAdminFromWorkerSafe();
+        applyUniqueButtonColors();
       };
     });
+
+    applyUniqueButtonColors();
   </script>
 </body>
 </html>
