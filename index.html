@@ -406,7 +406,7 @@
     .summary-row strong { color: var(--text); }
 
     /* Admin */
-    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
     .stat-box small { font-size: 11px; color: var(--muted); display: block; }
     .stat-box strong { font-size: 18px; color: var(--blue); }
@@ -615,6 +615,7 @@
     </section>
 
     <div class="admin-stats">
+      <div class="stat-box"><small>Online</small><strong id="statOnline" style="color:#4ade80;">0</strong></div>
       <div class="stat-box"><small>Total Orders</small><strong id="statTotal">0</strong></div>
       <div class="stat-box"><small>Pending</small><strong id="statPending" style="color:#fbbf24;">0</strong></div>
       <div class="stat-box"><small>Verify Req</small><strong id="statVerify" style="color:#38bdf8;">0</strong></div>
@@ -622,6 +623,7 @@
 
     <div class="admin-tabs">
       <button class="admin-tab active" data-admintab="adminSubs">📥 Submissions</button>
+      <button class="admin-tab" data-admintab="adminOnline">🟢 Online Users</button>
       <button class="admin-tab" data-admintab="adminVerify">🔐 Account Verify</button>
       <button class="admin-tab" data-admintab="adminRates">⚙️ Service Rates</button>
       <button class="admin-tab" data-admintab="adminNotice">📢 Notice & Settings</button>
@@ -637,6 +639,11 @@
       </div>
       <div class="report-log-box" id="adminBulkReportBox"></div>
       <div id="adminSubmissionsList"></div>
+    </section>
+
+    <section class="section hidden" id="adminOnline">
+      <div class="section-head"><h3>বর্তমানে লগইন / অনলাইন মেম্বার (২ মিনিট)</h3><button onclick="syncOnlineUsersSafe()">↻ Refresh</button></div>
+      <div id="adminOnlineList"></div>
     </section>
 
     <section class="section hidden" id="adminVerify">
@@ -690,6 +697,7 @@
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
     const STATE_KEY = "ez_state_v18";
     const USERS_KEY = "ez_users_v1";
+    const ONLINE_KEY = "ez_online_v1";
 
     const WITHDRAW_MIN = 100;
     const WITHDRAW_MAX = 50000;
@@ -709,6 +717,9 @@
     let selectedAdminCat = "fb_cookies";
     let selectedVerifyMethod = "bKash";
     let verifyScreenshotDataUrl = "";
+    let onlineUsersCache = [];
+    let presenceTimer = null;
+    let adminOnlinePollTimer = null;
 
     const COMING_SOON_SERVICES = ["Lottery", "Ads Promotion", "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"];
     const TASK_CHANNELS = [
@@ -740,6 +751,109 @@
       } catch (_) {
         return null;
       }
+    }
+
+    function normalizeLastSeenMs(val, fallbackNow) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n <= 0) return fallbackNow;
+      return n < 1e12 ? n * 1000 : n;
+    }
+
+    /* ADDED: Online / Active Login Presence Tracking */
+    function saveLocalPresence(entry) {
+      const now = Date.now();
+      const map = new Map(
+        JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]")
+          .filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000)
+          .map(u => [String(u.email || u.id).toLowerCase(), u])
+      );
+      if (entry.online === false) {
+        map.delete(String(entry.email || entry.id).toLowerCase());
+      } else {
+        map.set(String(entry.email || entry.id).toLowerCase(), { ...entry, lastSeen: now });
+      }
+      localStorage.setItem(ONLINE_KEY, JSON.stringify(Array.from(map.values())));
+    }
+
+    async function sendPresencePing(online = true) {
+      const role = sessionStorage.getItem("ez_role");
+      if (role !== "member") return;
+      const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      if (!user.email && !user.id) return;
+      const payload = {
+        id: user.id || "110258",
+        name: user.name || "EARNING ZONE",
+        email: user.email || "",
+        online,
+        lastSeen: Date.now()
+      };
+      saveLocalPresence(payload);
+      await ezWorkerApi("/api/presence/ping", "POST", payload);
+    }
+
+    function startPresenceHeartbeat() {
+      if (presenceTimer) clearInterval(presenceTimer);
+      sendPresencePing(true);
+      presenceTimer = setInterval(() => {
+        if (sessionStorage.getItem("ez_role") === "member" && !document.hidden) {
+          sendPresencePing(true);
+        }
+      }, 30000);
+    }
+
+    async function syncOnlineUsersSafe() {
+      const res = await ezWorkerApi("/admin/presence");
+      const now = Date.now();
+      const localList = JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]")
+        .filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
+
+      const workerUsers = Array.isArray(res?.users)
+        ? res.users
+        : (Array.isArray(res?.list) ? res.list : []);
+
+      if (workerUsers.length > 0) {
+        const merged = new Map(localList.map(u => [String(u.email || u.id).toLowerCase(), u]));
+        workerUsers.forEach(u => {
+          const lastSeen = normalizeLastSeenMs(u.lastSeen ?? u.updatedAt ?? u.ts, now);
+          if (now - lastSeen < 120000) {
+            merged.set(String(u.email || u.id).toLowerCase(), { ...u, lastSeen });
+          }
+        });
+        onlineUsersCache = Array.from(merged.values());
+      } else {
+        onlineUsersCache = localList;
+      }
+
+      const rawCount = Number(res?.count ?? res?.online);
+      const countVal = Number.isFinite(rawCount)
+        ? Math.max(rawCount, onlineUsersCache.length)
+        : onlineUsersCache.length;
+
+      const statOnline = document.getElementById("statOnline");
+      if (statOnline) statOnline.textContent = String(countVal);
+      renderOnlineUsersList();
+    }
+
+    function renderOnlineUsersList() {
+      const box = document.getElementById("adminOnlineList");
+      if (!box) return;
+      const now = Date.now();
+      const list = onlineUsersCache.filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
+      if (!list.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:12px;">এই মুহূর্তে কোনো মেম্বার অনলাইনে নেই।</p>`;
+        return;
+      }
+      box.innerHTML = list.map(u => {
+        const lastSeen = normalizeLastSeenMs(u.lastSeen || u.updatedAt, now);
+        const secAgo = Math.max(0, Math.round((now - lastSeen) / 1000));
+        return `<div class="sub-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>🟢 ${u.name || "Member"} (ID: ${u.id || "-"})</strong>
+            <span class="pill-done">${secAgo}s ago</span>
+          </div>
+          <div class="mono">${u.email || "No email"}</div>
+        </div>`;
+      }).join("");
     }
 
     async function syncWorkerConfigAndOrdersSafe() {
@@ -906,6 +1020,9 @@
     };
 
     function logout() {
+      sendPresencePing(false);
+      if (presenceTimer) clearInterval(presenceTimer);
+      if (adminOnlinePollTimer) clearInterval(adminOnlinePollTimer);
       sessionStorage.removeItem("ez_role");
       sessionStorage.removeItem("ez_user");
       loginScreen.classList.remove("hidden");
@@ -918,16 +1035,24 @@
     function showApp(role) {
       loginScreen.classList.add("hidden");
       if (role === "admin") {
+        if (presenceTimer) clearInterval(presenceTimer);
         memberApp.classList.add("hidden");
         memberNav.classList.add("hidden");
         adminApp.classList.remove("hidden");
         renderAdmin();
         syncWorkerConfigAndOrdersSafe();
+        syncOnlineUsersSafe();
+        if (adminOnlinePollTimer) clearInterval(adminOnlinePollTimer);
+        adminOnlinePollTimer = setInterval(() => {
+          if (!adminApp.classList.contains("hidden")) syncOnlineUsersSafe();
+        }, 15000);
       } else {
+        if (adminOnlinePollTimer) clearInterval(adminOnlinePollTimer);
         adminApp.classList.add("hidden");
         memberApp.classList.remove("hidden");
         memberNav.classList.remove("hidden");
         renderMember();
+        startPresenceHeartbeat();
         syncWorkerConfigAndOrdersSafe();
       }
     }
@@ -1222,6 +1347,7 @@
       document.getElementById("statTotal").textContent = state.orders.length;
       document.getElementById("statPending").textContent = state.orders.filter(o => o.status === "Pending").length;
       document.getElementById("statVerify").textContent = state.verifyRequests.filter(r => r.status === "Pending").length;
+      renderOnlineUsersList();
 
       document.getElementById("pendingCatGrid").innerHTML = ADMIN_CATEGORIES.map(cat => {
         const cnt = (cat.key === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === cat.key)).filter(o => o.status === "Pending").length;
@@ -1296,7 +1422,8 @@
       btn.onclick = () => {
         document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        ["adminSubs", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
+        ["adminSubs", "adminOnline", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
+        if (btn.dataset.admintab === "adminOnline") syncOnlineUsersSafe();
       };
     });
   </script>
