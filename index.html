@@ -53,20 +53,7 @@
       box-shadow: 0 0 24px rgba(14, 165, 233, 0.45);
     }
     .login-box h2 { text-align: center; font-size: 21px; margin-bottom: 4px; letter-spacing: 0.5px; }
-    .login-box p.sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 14px; }
-    .worker-link-pill {
-      display: block;
-      text-align: center;
-      font-size: 11px;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 999px;
-      padding: 6px 10px;
-      margin-bottom: 14px;
-      text-decoration: none;
-      word-break: break-all;
-    }
+    .login-box p.sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -484,9 +471,6 @@
       <div class="login-logo">E</div>
       <h2>EARNING ZONE</h2>
       <p class="sub" id="authSubtitle">লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন</p>
-      <a class="worker-link-pill" href="https://earningzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">
-        Worker Server: earningzone.rakiblslim286.workers.dev
-      </a>
 
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
@@ -743,15 +727,10 @@
       ["✅", "Daily Task"], ["🎟️", "Lottery"], ["🔗", "Referral Link"], ["📣", "Ads Promotion"],
       ["🛠️", "Business Tools"], ["🤖", "AI Tools"], ["💾", "Digital Product"], ["💎", "Premium"], ["💼", "Freelance"]
     ];
-    const FULL_NAMES = ["Rakibul Hasan", "Tanvir Ahmed", "Nusrat Jahan", "Mahmudul Karim", "Sadia Afrin", "Mehedi Hasan", "Farhana Yasmin", "Shafiqul Islam", "Mim Akter", "Tariqul Aziz"];
     const IG_HANDLES_BASE = ["rakib_bd", "nusrat_j", "tanvir_m", "sadia_a", "mehedi_h", "farhana_y", "shafiq_i", "mim_akt", "tariq_z", "arafat_r"];
 
-    function loadUsers() {
-      return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
-    }
-    function saveUsers(users) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
+    function loadUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+    function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
 
     function switchAuthTab(mode) {
       const isSignup = mode === "signup";
