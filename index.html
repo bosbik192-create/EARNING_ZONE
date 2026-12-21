@@ -1474,13 +1474,10 @@
       return "other";
     }
 
-    // ================= XLSX / EXCEL DOWNLOADER =================
-    function escapeHtmlCell(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // ================= CSV / SPREADSHEET DOWNLOADER =================
+    function csvCell(val) {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return `"${s}"`;
     }
 
     function downloadXlsxSheet() {
@@ -1492,38 +1489,25 @@
       const is2FA = selectedAdminCat.includes("2fa");
       const thirdColLabel = is2FA ? "2FA" : "Cookies";
 
-      const rowsHtml = filtered.map(o => {
+      const lines = [
+        [csvCell("UID"), csvCell("Password"), csvCell(thirdColLabel)].join(",")
+      ];
+
+      filtered.forEach(o => {
         const extraClean = String(o.extra || "").split(" | Code:")[0];
-        return `<tr>
-          <td>${escapeHtmlCell(o.uid)}</td>
-          <td>${escapeHtmlCell(o.password || FIXED_GMAIL_PASS)}</td>
-          <td>${escapeHtmlCell(extraClean)}</td>
-        </tr>`;
-      }).join("");
+        lines.push([
+          csvCell(o.uid),
+          csvCell(o.password || FIXED_GMAIL_PASS),
+          csvCell(extraClean)
+        ].join(","));
+      });
 
-      const tableXml = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:x="urn:schemas-microsoft-com:office:excel"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="UTF-8" /></head>
-        <body>
-          <table border="1">
-            <thead>
-              <tr>
-                <th>UID</th>
-                <th>Password</th>
-                <th>${thirdColLabel}</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </body></html>`;
-
-      const blob = new Blob([tableXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `earning_zone_${selectedAdminCat}_${Date.now()}.xls`;
+      a.download = `earning_zone_${selectedAdminCat}_${Date.now()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
