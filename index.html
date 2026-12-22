@@ -1047,6 +1047,28 @@
       </section>
     </div>
 
+    <!-- ONLY SHOWN WHEN "লাইভ চ্যাট" IS CLICKED -->
+    <div id="memberLiveChatTab" class="hidden">
+      <section class="section" id="liveChatSection">
+        <div class="section-head">
+          <h3>💬 লাইভ চ্যাট</h3>
+          <span style="font-size:11px;color:#67d392;font-weight:700;">● Live Support</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">আমাদের সাইটের বাটন ও নিয়ম সম্পর্কে সরাসরি জানুন</p>
+        <div class="chat-quick-grid">
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে কাজ করবে')">কিভাবে কাজ করবে</button>
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে টাকা তুলবে')">কিভাবে টাকা তুলবে</button>
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে সাবমিট করবে')">কিভাবে সাবমিট করবে</button>
+          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('সাপোর্ট এডমিন')">সাপোর্ট এডমিন</button>
+        </div>
+        <div class="chat-box" id="liveChatBox" style="max-height:calc(100vh - 300px);min-height:290px;"></div>
+        <div class="chat-input-row">
+          <input type="text" id="liveChatInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter')sendLiveChatFromInput()" />
+          <button type="button" class="btn-success" onclick="sendLiveChatFromInput()">পাঠান</button>
+        </div>
+      </section>
+    </div>
+
     <!-- ONLY SHOWN WHEN "Account" IS CLICKED -->
     <div id="memberAccountTab" class="hidden">
       <section class="section" id="accountSection">
@@ -1098,7 +1120,7 @@
     <button class="nav-btn active" data-tab="main" data-target="ordersSection">🏠<span>Home</span></button>
     <button class="nav-btn" data-tab="vip">👑<span>VIP</span></button>
     <button class="nav-donate" id="openDonate">Pay</button>
-    <button class="nav-btn" id="openLiveChatNav">💬<span>লাইভ চ্যাট</span></button>
+    <button class="nav-btn" id="openLiveChatNav" data-tab="chat">💬<span>লাইভ চ্যাট</span></button>
     <button class="nav-btn" data-tab="account">👤<span>Account</span></button>
   </nav>
 
@@ -1333,8 +1355,10 @@
     function setMemberTab(tabName, scrollTargetId = "") {
       const isAccount = tabName === "account";
       const isVip = tabName === "vip";
-      document.getElementById("memberMainTab").classList.toggle("hidden", isAccount || isVip);
+      const isChat = tabName === "chat";
+      document.getElementById("memberMainTab").classList.toggle("hidden", isAccount || isVip || isChat);
       document.getElementById("memberVipTab").classList.toggle("hidden", !isVip);
+      document.getElementById("memberLiveChatTab").classList.toggle("hidden", !isChat);
       document.getElementById("memberAccountTab").classList.toggle("hidden", !isAccount);
 
       document.querySelectorAll("#memberNav .nav-btn").forEach(btn => {
@@ -1342,6 +1366,8 @@
           btn.classList.toggle("active", btn.dataset.tab === "account");
         } else if (isVip) {
           btn.classList.toggle("active", btn.dataset.tab === "vip");
+        } else if (isChat) {
+          btn.classList.toggle("active", btn.dataset.tab === "chat");
         } else {
           const match = btn.dataset.tab === "main" && (!scrollTargetId || btn.dataset.target === scrollTargetId);
           btn.classList.toggle("active", match);
@@ -1350,6 +1376,9 @@
 
       if (isVip) {
         renderVipLeaderboard();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (isChat) {
+        renderLiveChatPage();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (isAccount) {
         renderAccountSection();
@@ -1781,24 +1810,16 @@
       }).join("");
     }
 
-    function openLiveChatModal() {
-      openCustomModal(
-        "💬 লাইভ চ্যাট",
-        "আমাদের সাইটের বাটন ও নিয়ম সম্পর্কে সরাসরি জানুন",
-        `<div class="chat-quick-grid">
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে কাজ করবে')">কিভাবে কাজ করবে</button>
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে টাকা তুলবে')">কিভাবে টাকা তুলবে</button>
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে সাবমিট করবে')">কিভাবে সাবমিট করবে</button>
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('সাপোর্ট এডমিন')">সাপোর্ট এডমিন</button>
-        </div>
-        <div class="chat-box" id="liveChatBox">${renderChatMessagesHtml()}</div>
-        <div class="chat-input-row">
-          <input type="text" id="liveChatInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter')sendLiveChatFromInput()" />
-          <button type="button" class="btn-success" onclick="sendLiveChatFromInput()">পাঠান</button>
-        </div>`
-      );
+    function renderLiveChatPage() {
       const box = document.getElementById("liveChatBox");
-      if (box) box.scrollTop = box.scrollHeight;
+      if (box) {
+        box.innerHTML = renderChatMessagesHtml();
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function openLiveChatModal() {
+      setMemberTab("chat");
     }
 
     function sendLiveChatPrompt(text) {
@@ -2257,7 +2278,6 @@
     document.getElementById("refreshOrders").onclick = () => { renderMember(); syncWorkerConfigAndOrdersSafe(); };
     document.getElementById("openActivate").onclick = openVerifyModal;
     document.getElementById("openDonate").onclick = openWithdrawModal;
-    document.getElementById("openLiveChatNav").onclick = openLiveChatModal;
     document.querySelectorAll("#memberNav .nav-btn[data-tab]").forEach(btn => {
       btn.onclick = () => setMemberTab(btn.dataset.tab, btn.dataset.target || "");
     });
