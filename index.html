@@ -2413,11 +2413,9 @@
     function generateGmailIdentity(uidSeed = "") {
       const fullName = pickUniqueFemaleName();
       const cleanSeed = String(uidSeed || "").replace(/\D/g, "").slice(-4);
-      const wordCount = Math.random() < 0.5 ? 4 : 5;
-      const baseWord = GM_WORDS[Math.floor(Math.random() * GM_WORDS.length)];
-      const repeatedWords = Array.from({ length: wordCount }, () => baseWord).join("");
-      const suffix = cleanSeed || String(Math.floor(10 + Math.random() * 989));
-      return { fullName, email: `${repeatedWords}${suffix}@gmail.com` };
+      const digits = cleanSeed.length === 4 ? cleanSeed : String(Math.floor(1000 + Math.random() * 9000));
+      const baseSlug = fullName.toLowerCase().replace(/[^a-z0-9]/g, "") || "user";
+      return { fullName, email: `${baseSlug}${digits}@gmil.com` };
     }
 
     function openGmailJobModal() {
@@ -2429,7 +2427,7 @@
         "Gmail Job",
         `রেট: ৳${formatRate(rate)}`,
         `<div class="form-group"><label>UID দিন 👇</label><div class="inline-field-row"><input type="text" id="gmUidInput" placeholder="যেমন 61597669149534" oninput="applyUidFemaleGmail()" /><button type="button" class="btn-mini" onclick="applyUidFemaleGmail()">✨ জেনারেট</button></div></div>
-         <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button></div></div>
+         <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button><button type="button" class="btn-mini" onclick="changeGmailNameOnly()">🔄 চেঞ্জ</button></div></div>
          <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
          <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${activePass}" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
          <div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateGmailTotpPreview()"></textarea></div>
@@ -2460,6 +2458,16 @@
         return;
       }
       const { fullName, email } = generateGmailIdentity(uid);
+      nameEl.value = fullName;
+      emailEl.value = email;
+    }
+
+    function changeGmailNameOnly() {
+      const uidEl = document.getElementById("gmUidInput");
+      const nameEl = document.getElementById("gmFullName");
+      const emailEl = document.getElementById("gmEmailAddr");
+      if (!nameEl || !emailEl) return;
+      const { fullName, email } = generateGmailIdentity(uidEl?.value || "");
       nameEl.value = fullName;
       emailEl.value = email;
     }
