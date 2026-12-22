@@ -30,6 +30,49 @@
 
     .hidden { display: none !important; }
 
+    /* Job Full Page View */
+    .job-page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .job-page-head h3 { font-size: 16px; }
+    .job-page-body .form-group { margin-bottom: 12px; }
+    .job-page-body .form-group label { display: block; font-size: 12px; color: var(--text); margin-bottom: 5px; font-weight: 600; }
+    .job-page-body .form-group input,
+    .job-page-body .form-group textarea {
+      width: 100%;
+      background: #081222;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .job-page-body .form-group input[readonly] {
+      background: #060d19;
+      color: #e9d97a;
+      border-color: rgba(250, 204, 21, 0.28);
+      font-weight: 700;
+    }
+    .job-page-body .form-group textarea { min-height: 80px; resize: vertical; font-family: monospace; font-size: 12px; }
+    .job-page-status {
+      font-size: 12px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.09);
+      color: #92d4f5;
+      display: none;
+    }
+    .job-page-status.ok { background: rgba(22, 163, 74, 0.14); color: #67d392; }
+    .job-page-status.err { background: rgba(239, 68, 68, 0.14); color: #e58383; }
+
     /* Auto-rotating per-button colors: লাল, হলুদ, সবুজ, নীল, আকাশি */
     @keyframes ezBtnCycleA {
       0%, 100% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28); }
@@ -389,7 +432,6 @@
       background: var(--card); border: 1px solid rgba(255,255,255,0.06);
       border-radius: 18px; padding: 14px;
     }
-    /* শুধু আকাশী রঙ (নীল বাদ দিয়ে) + ২৫% কম রঙের পাওয়ার */
     #ordersSection {
       background: linear-gradient(145deg, #2794c4 0%, #1c769e 55%, #124d69 100%);
       border-color: rgba(125, 211, 252, 0.45);
@@ -1039,6 +1081,19 @@
       </section>
     </div>
 
+    <!-- SEPARATE FULL PAGE: FACEBOOK / INSTAGRAM / GMAIL JOB -->
+    <div id="memberJobPageTab" class="hidden">
+      <section class="section" id="jobPageSection">
+        <div class="job-page-head">
+          <h3 id="jobPageTitle">Job Page</h3>
+          <button type="button" class="btn-secondary" onclick="closeJobPage()">← ফিরে যান</button>
+        </div>
+        <p id="jobPageSubtitle" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></p>
+        <div id="jobPageBody" class="job-page-body"></div>
+        <div id="jobPageStatus" class="job-page-status"></div>
+      </section>
+    </div>
+
     <!-- ONLY SHOWN WHEN "VIP" IS CLICKED -->
     <div id="memberVipTab" class="hidden">
       <section class="section" id="leaderSection">
@@ -1189,7 +1244,6 @@
       <div class="form-group"><label>মেম্বার ড্যাশবোর্ড নোটিশ</label><input type="text" id="adminNoticeInput" placeholder="নতুন নোটিশ লিখুন..." /></div>
       <button class="btn-primary" style="margin-bottom:16px;" onclick="saveNotice()">নোটিশ আপডেট করুন</button>
 
-      <!-- পাসওয়ার্ড সেট করার জন্য এডমিন প্যানেলে বাটন -->
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;margin-bottom:16px;">
         <div class="section-head"><h3>🔑 পাসওয়ার্ড সেট</h3></div>
         <div class="form-group">
@@ -1290,6 +1344,7 @@
     let presenceTimer = null;
     let adminPollTimer = null;
     let igTotpTimer = null;
+    let activeJobPageType = "";
 
     const COMING_SOON_SERVICES = ["Lottery", "Ads Promotion", "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"];
     const TASK_CHANNELS = [
@@ -1353,10 +1408,13 @@
     }
 
     function setMemberTab(tabName, scrollTargetId = "") {
+      clearTotpTimer();
+      const isJobPage = tabName === "job";
       const isAccount = tabName === "account";
       const isVip = tabName === "vip";
       const isChat = tabName === "chat";
-      document.getElementById("memberMainTab").classList.toggle("hidden", isAccount || isVip || isChat);
+      document.getElementById("memberMainTab").classList.toggle("hidden", isJobPage || isAccount || isVip || isChat);
+      document.getElementById("memberJobPageTab").classList.toggle("hidden", !isJobPage);
       document.getElementById("memberVipTab").classList.toggle("hidden", !isVip);
       document.getElementById("memberLiveChatTab").classList.toggle("hidden", !isChat);
       document.getElementById("memberAccountTab").classList.toggle("hidden", !isAccount);
@@ -1368,13 +1426,17 @@
           btn.classList.toggle("active", btn.dataset.tab === "vip");
         } else if (isChat) {
           btn.classList.toggle("active", btn.dataset.tab === "chat");
+        } else if (isJobPage) {
+          btn.classList.remove("active");
         } else {
           const match = btn.dataset.tab === "main" && (!scrollTargetId || btn.dataset.target === scrollTargetId);
           btn.classList.toggle("active", match);
         }
       });
 
-      if (isVip) {
+      if (isJobPage) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (isVip) {
         renderVipLeaderboard();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (isChat) {
@@ -1387,6 +1449,37 @@
         document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth" });
       }
       applyUniqueButtonColors();
+    }
+
+    function openJobPage(title, subtitle, bodyHtml) {
+      document.getElementById("jobPageTitle").textContent = title;
+      document.getElementById("jobPageSubtitle").textContent = subtitle;
+      document.getElementById("jobPageBody").innerHTML = bodyHtml;
+      const statusEl = document.getElementById("jobPageStatus");
+      statusEl.style.display = "none";
+      statusEl.className = "job-page-status";
+      statusEl.textContent = "";
+      setMemberTab("job");
+    }
+
+    function closeJobPage() {
+      activeJobPageType = "";
+      setMemberTab("main", "servicesSection");
+    }
+
+    function showJobStatus(type, msg) {
+      const el = document.getElementById("jobPageStatus");
+      if (!el) return;
+      el.style.display = "block";
+      el.className = "job-page-status " + type;
+      el.textContent = msg;
+    }
+
+    function copyJobTextValue(val, label = "কপি হয়েছে") {
+      const text = String(val || "").trim();
+      if (!text) return showJobStatus("err", "❌ কপি করার মতো কিছু নেই।");
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showJobStatus("ok", `✅ ${label}: ${text}`);
     }
 
     function formatRate(val) {
@@ -1960,64 +2053,114 @@
     function openReferralModal() { openCustomModal("Referral Link", `রেট: ৳${formatRate(getServiceRate("Referral Link"))}`, `<div class="ref-card"><div class="ref-heading">রেফার করুন ইনকাম করুন</div><div class="ref-link-box">${REFERRAL_URL}</div></div>`); }
     function showServiceDisabledModal(label) { openCustomModal("⛔ সাময়িক বন্ধ", "", `<div class="coming-soon-box">${label} বর্তমানে এডমিন থেকে বন্ধ রাখা হয়েছে।</div>`); }
 
+    /* ================= FULL-PAGE FACEBOOK / INSTAGRAM / GMAIL JOBS ================= */
     function openFacebookOptions() {
+      activeJobPageType = "facebook";
       const fbCookieRate = getServiceRate("Facebook Cookies"); const fb2faRate = getServiceRate("Facebook 2FA");
       const cookieOn = isServiceEnabled("Facebook Cookies"); const fa2On = isServiceEnabled("Facebook 2FA");
-      openCustomModal("Facebook Job", `নিচের যেকোনো একটি অপশন নির্বাচন করুন`, `<div class="choice-grid"><button class="choice-btn ${cookieOn ? "" : "disabled-service"}" onclick="${cookieOn ? "openFacebookCookiesModal()" : "showServiceDisabledModal('Facebook Cookies')"}"><span>🍪</span>Facebook Cookies<small>৳${formatRate(fbCookieRate)} ${cookieOn ? "" : "• OFF"}</small></button><button class="choice-btn ${fa2On ? "" : "disabled-service"}" onclick="${fa2On ? "openFacebook2FAModal()" : "showServiceDisabledModal('Facebook 2FA')"}"><span>🔐</span>Facebook 2FA<small>৳${formatRate(fb2faRate)} ${fa2On ? "" : "• OFF"}</small></button></div>`);
+      openJobPage(
+        "Facebook Job",
+        "নিচের যেকোনো একটি অপশন নির্বাচন করুন",
+        `<div class="choice-grid">
+          <button type="button" class="choice-btn ${cookieOn ? "" : "disabled-service"}" onclick="${cookieOn ? "openFacebookCookiesModal()" : "showServiceDisabledModal('Facebook Cookies')"}"><span>🍪</span>Facebook Cookies<small>৳${formatRate(fbCookieRate)} ${cookieOn ? "" : "• OFF"}</small></button>
+          <button type="button" class="choice-btn ${fa2On ? "" : "disabled-service"}" onclick="${fa2On ? "openFacebook2FAModal()" : "showServiceDisabledModal('Facebook 2FA')"}"><span>🔐</span>Facebook 2FA<small>৳${formatRate(fb2faRate)} ${fa2On ? "" : "• OFF"}</small></button>
+        </div>`
+      );
     }
     function openFacebookCookiesModal() {
+      activeJobPageType = "fb_cookies";
       const rate = getServiceRate("Facebook Cookies");
-      openCustomModal("Facebook Cookies", `রেট: ৳${formatRate(rate)}`, `<div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbCookieUid" placeholder="যেমন 61597669149534" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbCookiePass" placeholder="যেমন rakib@22" /></div><div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbCookieData" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div>`, `<button type="button" class="btn-success" id="fbCookieSubmitBtn" onclick="submitFacebookCookies()">সাবমিট করুন ✅</button>`);
+      openJobPage(
+        "Facebook Cookies",
+        `রেট: ৳${formatRate(rate)}`,
+        `<div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbCookieUid" placeholder="যেমন 61597669149534" /></div>
+         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbCookiePass" placeholder="যেমন rakib@22" /></div>
+         <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbCookieData" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+           <button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button>
+           <button type="button" class="btn-success" style="flex:1;" id="fbCookieSubmitBtn" onclick="submitFacebookCookies()">সাবমিট করুন ✅</button>
+         </div>`
+      );
     }
     async function submitFacebookCookies() {
       const uid = document.getElementById("fbCookieUid").value.trim(); const pass = document.getElementById("fbCookiePass").value; const cookies = document.getElementById("fbCookieData").value.trim(); const btn = document.getElementById("fbCookieSubmitBtn");
-      if (!/^\d{5,20}$/.test(uid)) return showCheck("err", "❌ সঠিক ফেসবুক UID দিন।");
-      if (isDuplicateUid(uid)) return showCheck("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || cookies.length < 10) return showCheck("err", "❌ পাসওয়ার্ড ও পুরো কুকিজ দিন।");
-      btn.disabled = true; showCheck("", "⏳ কুকিজ ঠিক আছে কি না চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
-      if (!(cookies.includes("c_user=") || cookies.length >= 25)) { btn.disabled = false; return showCheck("err", "❌ কুকিজ ঠিক নেই।"); }
+      if (!/^\d{5,20}$/.test(uid)) return showJobStatus("err", "❌ সঠিক ফেসবুক UID দিন।");
+      if (isDuplicateUid(uid)) return showJobStatus("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
+      if (!pass || cookies.length < 10) return showJobStatus("err", "❌ পাসওয়ার্ড ও পুরো কুকিজ দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ কুকিজ ঠিক আছে কি না চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
+      if (!(cookies.includes("c_user=") || cookies.length >= 25)) { btn.disabled = false; return showJobStatus("err", "❌ কুকিজ ঠিক নেই।"); }
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook Cookies", uid, password: pass, extra: cookies, amount: getServiceRate("Facebook Cookies"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeModal, 1200);
+      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
     }
     function openFacebook2FAModal() {
+      activeJobPageType = "fb_2fa";
       const rate = getServiceRate("Facebook 2FA");
-      openCustomModal("Facebook 2FA", `রেট: ৳${formatRate(rate)}`, `<div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fb2faUid" placeholder="যেমন 61597669149534" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fb2faPass" placeholder="যেমন rakib@22" /></div><div class="form-group"><label>পুরো ফেসবুক 2FA দিন 👇</label><textarea id="fb2faSecret" placeholder="পুরো 2FA কী / কোড এখানে দিন"></textarea></div>`, `<button type="button" class="btn-success" id="fb2faSubmitBtn" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button>`);
+      openJobPage(
+        "Facebook 2FA",
+        `রেট: ৳${formatRate(rate)}`,
+        `<div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fb2faUid" placeholder="যেমন 61597669149534" /></div>
+         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fb2faPass" placeholder="যেমন rakib@22" /></div>
+         <div class="form-group"><label>পুরো ফেসবুক 2FA দিন 👇</label><textarea id="fb2faSecret" placeholder="পুরো 2FA কী / কোড এখানে দিন"></textarea></div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+           <button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button>
+           <button type="button" class="btn-success" style="flex:1;" id="fb2faSubmitBtn" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button>
+         </div>`
+      );
     }
     async function submitFacebook2FA() {
       const uid = document.getElementById("fb2faUid").value.trim(); const pass = document.getElementById("fb2faPass").value; const secret = document.getElementById("fb2faSecret").value.trim(); const btn = document.getElementById("fb2faSubmitBtn");
-      if (!/^\d{5,20}$/.test(uid)) return showCheck("err", "❌ সঠিক ফেসবুক UID দিন।");
-      if (isDuplicateUid(uid)) return showCheck("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || secret.length < 6) return showCheck("err", "❌ পাসওয়ার্ড ও 2FA দিন।");
-      btn.disabled = true; showCheck("", "⏳ 2FA চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
+      if (!/^\d{5,20}$/.test(uid)) return showJobStatus("err", "❌ সঠিক ফেসবুক UID দিন।");
+      if (isDuplicateUid(uid)) return showJobStatus("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
+      if (!pass || secret.length < 6) return showJobStatus("err", "❌ পাসওয়ার্ড ও 2FA দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ 2FA চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA", uid, password: pass, extra: secret, amount: getServiceRate("Facebook 2FA"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeModal, 1200);
+      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
     }
 
     function openInstagramOptions() {
+      activeJobPageType = "instagram";
       const igCookieRate = getServiceRate("Instagram Cookies"); const ig2faRate = getServiceRate("Instagram 2FA");
       const cookieOn = isServiceEnabled("Instagram Cookies"); const fa2On = isServiceEnabled("Instagram 2FA");
-      openCustomModal("Instagram Job", `নিচের যেকোনো একটি অপশন নির্বাচন করুন`, `<div class="choice-grid"><button class="choice-btn ${cookieOn ? "" : "disabled-service"}" onclick="${cookieOn ? "openInstagramCookiesModal()" : "showServiceDisabledModal('Instagram Cookies')"}"><span>🍪</span>Instagram Cookies<small>৳${formatRate(igCookieRate)} ${cookieOn ? "" : "• OFF"}</small></button><button class="choice-btn ${fa2On ? "" : "disabled-service"}" onclick="${fa2On ? "openInstagram2FAModal()" : "showServiceDisabledModal('Instagram 2FA')"}"><span>🔐</span>Instagram 2FA<small>৳${formatRate(ig2faRate)} ${fa2On ? "" : "• OFF"}</small></button></div>`);
+      openJobPage(
+        "Instagram Job",
+        "নিচের যেকোনো একটি অপশন নির্বাচন করুন",
+        `<div class="choice-grid">
+          <button type="button" class="choice-btn ${cookieOn ? "" : "disabled-service"}" onclick="${cookieOn ? "openInstagramCookiesModal()" : "showServiceDisabledModal('Instagram Cookies')"}"><span>🍪</span>Instagram Cookies<small>৳${formatRate(igCookieRate)} ${cookieOn ? "" : "• OFF"}</small></button>
+          <button type="button" class="choice-btn ${fa2On ? "" : "disabled-service"}" onclick="${fa2On ? "openInstagram2FAModal()" : "showServiceDisabledModal('Instagram 2FA')"}"><span>🔐</span>Instagram 2FA<small>৳${formatRate(ig2faRate)} ${fa2On ? "" : "• OFF"}</small></button>
+        </div>`
+      );
     }
     function openInstagramCookiesModal() {
+      activeJobPageType = "ig_cookies";
       const rate = getServiceRate("Instagram Cookies");
-      openCustomModal("Instagram Cookies", `রেট: ৳${formatRate(rate)}`, `<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igCookieUser" placeholder="যেমন rakib_bd" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="igCookiePass" placeholder="পাসওয়ার্ড দিন" /></div><div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookieData" placeholder="পুরো Instagram কুকিজ এখানে পেস্ট করুন"></textarea></div>`, `<button type="button" class="btn-success" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button>`);
+      openJobPage(
+        "Instagram Cookies",
+        `রেট: ৳${formatRate(rate)}`,
+        `<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igCookieUser" placeholder="যেমন rakib_bd" /></div>
+         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="igCookiePass" placeholder="পাসওয়ার্ড দিন" /></div>
+         <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookieData" placeholder="পুরো Instagram কুকিজ এখানে পেস্ট করুন"></textarea></div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+           <button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button>
+           <button type="button" class="btn-success" style="flex:1;" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button>
+         </div>`
+      );
     }
     async function submitInstagramCookies() {
       const username = document.getElementById("igCookieUser").value.trim(); const pass = document.getElementById("igCookiePass").value; const cookies = document.getElementById("igCookieData").value.trim(); const btn = document.getElementById("igCookieSubmitBtn");
-      if (!username || username.length < 2) return showCheck("err", "❌ সঠিক ইউজার নেম দিন।");
-      if (isDuplicateUid(username)) return showCheck("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || cookies.length < 10) return showCheck("err", "❌ পাসওয়ার্ড ও পুরো কুকিজ দিন।");
-      btn.disabled = true; showCheck("", "⏳ কুকিজ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
-      if (!(cookies.includes("sessionid=") || cookies.includes("ds_user_id=") || cookies.length >= 25)) { btn.disabled = false; return showCheck("err", "❌ কুকিজ ঠিক নেই।"); }
+      if (!username || username.length < 2) return showJobStatus("err", "❌ সঠিক ইউজার নেম দিন।");
+      if (isDuplicateUid(username)) return showJobStatus("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে!");
+      if (!pass || cookies.length < 10) return showJobStatus("err", "❌ পাসওয়ার্ড ও পুরো কুকিজ দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ কুকিজ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
+      if (!(cookies.includes("sessionid=") || cookies.includes("ds_user_id=") || cookies.length >= 25)) { btn.disabled = false; return showJobStatus("err", "❌ কুকিজ ঠিক নেই।"); }
       const cleanUser = username.startsWith("@") ? username : `@${username}`;
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram Cookies", uid: cleanUser, password: pass, extra: cookies, amount: getServiceRate("Instagram Cookies"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeModal, 1200);
+      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
     }
 
     function base32ToBytes(base32) {
@@ -2037,8 +2180,21 @@
       return { code: String(binary % 1000000).padStart(6, "0"), remain };
     }
     function openInstagram2FAModal() {
+      activeJobPageType = "ig_2fa";
+      clearTotpTimer();
       const rate = getServiceRate("Instagram 2FA");
-      openCustomModal("Instagram 2FA", `রেট: ৳${formatRate(rate)}`, `<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2faUser" placeholder="যেমন rakib_bd" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="ig2faPass" placeholder="পাসওয়ার্ড দিন" /></div><div class="form-group"><label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label><textarea id="ig2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateIgTotpPreview()"></textarea></div><div class="totp-box"><div><div class="totp-code" id="igTotpCode">------</div><div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button></div>`, `<button type="button" class="btn-success" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button>`);
+      openJobPage(
+        "Instagram 2FA",
+        `রেট: ৳${formatRate(rate)}`,
+        `<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2faUser" placeholder="যেমন rakib_bd" /></div>
+         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="ig2faPass" placeholder="পাসওয়ার্ড দিন" /></div>
+         <div class="form-group"><label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label><textarea id="ig2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateIgTotpPreview()"></textarea></div>
+         <div class="totp-box"><div><div class="totp-code" id="igTotpCode">------</div><div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button></div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+           <button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button>
+           <button type="button" class="btn-success" style="flex:1;" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button>
+         </div>`
+      );
       const tick = async () => {
         const secretEl = document.getElementById("ig2faSecret"); const codeEl = document.getElementById("igTotpCode"); const remEl = document.getElementById("igTotpRemain");
         if (!secretEl || !codeEl || !remEl) return; const secret = secretEl.value.trim();
@@ -2049,19 +2205,19 @@
       };
       window.updateIgTotpPreview = tick; igTotpTimer = setInterval(tick, 1000);
     }
-    function copyIgTotpCode() { const code = document.getElementById("igTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showCheck("err", "❌ আগে সঠিক 2FA কী দিন।"); copyTextValue(code, "কোড কপি হয়েছে"); }
+    function copyIgTotpCode() { const code = document.getElementById("igTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showJobStatus("err", "❌ আগে সঠিক 2FA কী দিন।"); copyJobTextValue(code, "কোড কপি হয়েছে"); }
     async function submitInstagram2FA() {
       const username = document.getElementById("ig2faUser").value.trim(); const pass = document.getElementById("ig2faPass").value; const secret = document.getElementById("ig2faSecret").value.trim(); const btn = document.getElementById("ig2faSubmitBtn");
-      if (!username || username.length < 2) return showCheck("err", "❌ সঠিক ইউজার নেম দিন।");
-      if (isDuplicateUid(username)) return showCheck("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || secret.length < 8) return showCheck("err", "❌ পাসওয়ার্ড ও 2FA দিন।");
-      btn.disabled = true; showCheck("", "⏳ 2FA চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); await new Promise(r => setTimeout(r, 1100));
-      if (!totp) { btn.disabled = false; return showCheck("err", "❌ 2FA ঠিক নেই।"); }
+      if (!username || username.length < 2) return showJobStatus("err", "❌ সঠিক ইউজার নেম দিন।");
+      if (isDuplicateUid(username)) return showJobStatus("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে!");
+      if (!pass || secret.length < 8) return showJobStatus("err", "❌ পাসওয়ার্ড ও 2FA দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ 2FA চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); await new Promise(r => setTimeout(r, 1100));
+      if (!totp) { btn.disabled = false; return showJobStatus("err", "❌ 2FA ঠিক নেই।"); }
       const cleanUser = username.startsWith("@") ? username : `@${username}`;
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram 2FA", uid: cleanUser, password: pass, extra: `${secret} | Code: ${totp.code}`, amount: getServiceRate("Instagram 2FA"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", `✅ সাবমিট সম্পন্ন হয়েছে!`); setTimeout(closeModal, 1200);
+      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
     }
 
     const FEMALE_FIRST_NAMES = [
@@ -2115,18 +2271,20 @@
     }
 
     function openGmailJobModal() {
+      activeJobPageType = "gmail";
+      clearTotpTimer();
       const rate = getServiceRate("Gmail Job");
       const activePass = getActiveGmailPassword();
-      openCustomModal(
+      openJobPage(
         "Gmail Job",
         `রেট: ৳${formatRate(rate)}`,
         `<div class="form-group"><label>UID দিন 👇</label><div class="inline-field-row"><input type="text" id="gmUidInput" placeholder="যেমন 61597669149534" oninput="applyUidFemaleGmail()" /><button type="button" class="btn-mini" onclick="applyUidFemaleGmail()">✨ জেনারেট</button></div></div>
-         <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button></div></div>
-         <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" value="" readonly /><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
-         <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${activePass}" readonly /><button type="button" class="btn-mini" onclick="copyTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
+         <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button></div></div>
+         <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
+         <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${activePass}" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
          <div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateGmailTotpPreview()"></textarea></div>
-         <div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-copy-totp" onclick="updateGmailTotpPreview()">🔑 জেনারেট</button><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div></div>`,
-        `<button type="button" class="btn-success" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`
+         <div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-copy-totp" onclick="updateGmailTotpPreview()">🔑 জেনারেট</button><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div></div>
+         <button type="button" class="btn-success" style="width:100%;" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`
       );
       const tick = async () => {
         const secretEl = document.getElementById("gm2faSecret"); const codeEl = document.getElementById("gmTotpCode"); const remEl = document.getElementById("gmTotpRemain");
@@ -2155,7 +2313,7 @@
       emailEl.value = email;
     }
 
-    function copyGmailTotpCode() { const code = document.getElementById("gmTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showCheck("err", "❌ আগে সঠিক 2FA কী দিন।"); copyTextValue(code, "2FA কোড কপি হয়েছে"); }
+    function copyGmailTotpCode() { const code = document.getElementById("gmTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showJobStatus("err", "❌ আগে সঠিক 2FA কী দিন।"); copyJobTextValue(code, "2FA কোড কপি হয়েছে"); }
     async function checkGmailCreatedStatus(email, secret) {
       const res = await ezWorkerApi(`/api/gmail/check?email=${encodeURIComponent(email)}`, "POST", { email, secret });
       if (res && typeof res.created === "boolean") return res.created;
@@ -2168,13 +2326,13 @@
       const secret = document.getElementById("gm2faSecret")?.value.trim() || "";
       const activePass = getActiveGmailPassword();
       const btn = document.getElementById("gmSubmitBtn");
-      if (!uid || !email || isDuplicateUid(email) || secret.length < 8) return showCheck("err", "❌ UID ও সঠিক তথ্য দিন।");
-      btn.disabled = true; showCheck("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); const isCreated = await checkGmailCreatedStatus(email, secret); await new Promise(r => setTimeout(r, 900));
-      if (!totp || !isCreated) { btn.disabled = false; return showCheck("err", "⚠️ যাচাই সম্পন্ন হয়নি।"); }
+      if (!uid || !email || isDuplicateUid(email) || secret.length < 8) return showJobStatus("err", "❌ UID ও সঠিক তথ্য দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); const isCreated = await checkGmailCreatedStatus(email, secret); await new Promise(r => setTimeout(r, 900));
+      if (!totp || !isCreated) { btn.disabled = false; return showJobStatus("err", "⚠️ যাচাই সম্পন্ন হয়নি।"); }
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: activePass, extra: `UID: ${uid} | Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", `✅ সাবমিট সম্পন্ন হয়েছে!`); setTimeout(closeModal, 1200);
+      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
     }
 
     function openGenericTask(serviceName) { openCustomModal(serviceName, `রেট: ৳${formatRate(getServiceRate(serviceName))}`, `<div class="form-group"><label>আইডি / ইউজারনেম</label><input type="text" id="genUid" /></div><div class="form-group"><label>প্রুফ / কুকিজ / 2FA</label><textarea id="genProof"></textarea></div>`, `<button class="btn-success" onclick="submitGenericTask('${serviceName}')">সাবমিট করুন ✅</button>`); }
