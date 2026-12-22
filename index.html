@@ -140,31 +140,13 @@
       font-size: 14px;
       border-radius: 14px;
     }
-    #memberWithdrawTab .form-group {
-      margin-bottom: 16px;
-    }
-    #memberWithdrawTab .form-group label {
-      font-size: 14px;
-      margin-bottom: 7px;
-    }
-    #memberWithdrawTab .form-group input {
-      padding: 14px 14px;
-      font-size: 15px;
-      border-radius: 12px;
-    }
-    #memberWithdrawTab .summary-box {
-      padding: 14px 14px;
-      font-size: 14px;
-      gap: 8px;
-      margin-top: 12px;
-      margin-bottom: 16px;
-    }
-    #withdrawPageStatus {
-      margin-top: 12px;
-      font-size: 13px;
-    }
+    #memberWithdrawTab .form-group { margin-bottom: 16px; }
+    #memberWithdrawTab .form-group label { font-size: 14px; margin-bottom: 7px; }
+    #memberWithdrawTab .form-group input { padding: 14px 14px; font-size: 15px; border-radius: 12px; }
+    #memberWithdrawTab .summary-box { padding: 14px 14px; font-size: 14px; gap: 8px; margin-top: 12px; margin-bottom: 16px; }
+    #withdrawPageStatus { margin-top: 12px; font-size: 13px; }
 
-    /* Auto-rotating per-button colors: লাল, হলুদ, সবুজ, নীল, আকাশি */
+    /* Auto-rotating per-button colors */
     @keyframes ezBtnCycleA {
       0%, 100% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28); }
       20% { background: linear-gradient(135deg, #facc15, #ca8a04); border-color: #fef08a; color: #0b1120; box-shadow: 0 6px 18px rgba(250, 204, 21, 0.28); }
@@ -212,7 +194,6 @@
     .ez-rainbow-3 { animation-name: ezBtnCycleD; }
     .ez-rainbow-4 { animation-name: ezBtnCycleE; }
 
-    /* Premium Button Sheen & Lift */
     button, .btn-primary, .btn-success, .btn-danger, .btn-secondary, .btn-logout, .btn-active,
     .btn-mini, .btn-copy-totp, .chat-chip, .acc-action-btn, .admin-tab, .cat-btn,
     .method-chip, .choice-btn, .nav-donate, .btn-toggle {
@@ -220,383 +201,161 @@
       overflow: hidden;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, filter 0.2s ease;
     }
-    button::after, .btn-success::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.21), transparent);
-      transform: skewX(-22deg);
-      transition: left 0.55s ease;
-      pointer-events: none;
-    }
-    button:hover::after, .btn-success:hover::after { left: 160%; }
     button:active, .btn-success:active { transform: scale(0.96) !important; }
 
     /* Login & Create Account Screen */
-    .login-screen {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-    }
+    .login-screen { min-height: 100vh; display: grid; place-items: center; padding: 18px; }
     .login-box {
-      width: 100%;
-      max-width: 410px;
+      width: 100%; max-width: 410px;
       background: linear-gradient(180deg, rgba(16, 31, 58, 0.96), rgba(10, 19, 36, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 22px;
-      padding: 28px 20px;
+      border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 22px; padding: 28px 20px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
     }
     .login-logo {
       width: 72px; height: 72px; border-radius: 50%;
       background: linear-gradient(135deg, #22d3ee, #3b82f6, #6366f1);
-      display: grid; place-items: center;
-      font-size: 32px; font-weight: 800; color: #fff;
-      margin: 0 auto 14px;
-      box-shadow: 0 0 32px rgba(56, 189, 248, 0.34);
+      display: grid; place-items: center; font-size: 32px; font-weight: 800; color: #fff;
+      margin: 0 auto 14px; box-shadow: 0 0 32px rgba(56, 189, 248, 0.34);
     }
     .login-box h2 { text-align: center; font-size: 21px; margin-bottom: 4px; letter-spacing: 0.5px; }
     .login-box p.sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
     .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #081222;
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #081222; padding: 5px; border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.18); margin-bottom: 16px;
     }
     .auth-tab {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 10px; padding: 10px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .auth-tab.active {
       background: linear-gradient(135deg, #06b6d4, #3b82f6, #6366f1);
-      color: #fff;
-      border-color: rgba(255,255,255,0.22);
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.34);
+      color: #fff; border-color: rgba(255,255,255,0.22); box-shadow: 0 6px 18px rgba(59, 130, 246, 0.34);
     }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; color: var(--text); margin-bottom: 5px; font-weight: 600; }
     .form-group input, .form-group textarea, .form-group select {
-      width: 100%;
-      background: #081222;
-      border: 1px solid rgba(255,255,255,0.11);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
+      width: 100%; background: #081222; border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 13px; outline: none;
     }
     .form-group input[readonly] {
-      background: #060d19;
-      color: #e9d97a;
-      border-color: rgba(250, 204, 21, 0.28);
-      font-weight: 700;
+      background: #060d19; color: #e9d97a; border-color: rgba(250, 204, 21, 0.28); font-weight: 700;
     }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--blue); }
     .form-group textarea { min-height: 80px; resize: vertical; font-family: monospace; font-size: 12px; }
 
     .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #7c3aed 100%);
-      color: #fff;
-      border: 1px solid rgba(186, 230, 253, 0.28);
-      border-radius: 13px;
-      padding: 11px 16px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255,255,255,0.22);
+      width: 100%; background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #7c3aed 100%);
+      color: #fff; border: 1px solid rgba(186, 230, 253, 0.28); border-radius: 13px;
+      padding: 11px 16px; font-weight: 800; font-size: 14px; cursor: pointer;
     }
-    .btn-primary:hover { transform: translateY(-1.5px); box-shadow: 0 12px 26px rgba(56, 189, 248, 0.38); }
-
     .btn-success {
       background: linear-gradient(135deg, #10b981 0%, #16a34a 55%, #0f766e 100%);
-      color: #fff;
-      border: 1px solid rgba(134, 239, 172, 0.28);
-      border-radius: 11px;
-      padding: 9px 13px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.26), inset 0 1px 0 rgba(255,255,255,0.18);
+      color: #fff; border: 1px solid rgba(134, 239, 172, 0.28); border-radius: 11px;
+      padding: 9px 13px; font-weight: 800; font-size: 12px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
-    .btn-success:hover { transform: translateY(-1.5px); box-shadow: 0 10px 22px rgba(34, 197, 94, 0.35); }
-
     .btn-danger {
       background: linear-gradient(135deg, #f43f5e 0%, #dc2626 60%, #991b1b 100%);
-      color: #fff;
-      border: 1px solid rgba(254, 202, 202, 0.26);
-      border-radius: 11px;
-      padding: 8px 13px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.26), inset 0 1px 0 rgba(255,255,255,0.16);
+      color: #fff; border: 1px solid rgba(254, 202, 202, 0.26); border-radius: 11px;
+      padding: 8px 13px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
-    .btn-danger:hover { transform: translateY(-1.5px); box-shadow: 0 10px 20px rgba(239, 68, 68, 0.36); }
-
     .error-msg { color: #e58383; font-size: 12px; margin-top: 8px; text-align: center; }
     .ok-msg { color: #67d392; font-size: 12px; margin-top: 8px; text-align: center; }
 
     /* App Layout */
-    .app {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .app { max-width: 520px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
 
     /* Profile Card */
     .profile-card {
-      background: linear-gradient(135deg, #152b4f, #0c1626);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.11);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      background: linear-gradient(135deg, #152b4f, #0c1626); border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.11); border-radius: 18px; padding: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .profile-left { display: flex; align-items: center; gap: 14px; }
     .avatar {
       width: 56px; height: 56px; border-radius: 50%;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      display: grid; place-items: center;
-      font-size: 24px; font-weight: 800; color: #fff;
-      position: relative; flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(14, 165, 233, 0.26);
-      overflow: visible;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); display: grid; place-items: center;
+      font-size: 24px; font-weight: 800; color: #fff; position: relative; flex-shrink: 0;
     }
-    .avatar img.avatar-img {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
-    }
+    .avatar img.avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
     .crown {
       position: absolute; top: -10px; right: -4px;
-      background: linear-gradient(135deg, #facc15, #f59e0b);
-      color: #111; font-size: 10px;
-      padding: 2px 6px; border-radius: 999px; font-weight: 800;
-      z-index: 2;
+      background: linear-gradient(135deg, #facc15, #f59e0b); color: #111; font-size: 10px;
+      padding: 2px 6px; border-radius: 999px; font-weight: 800; z-index: 2;
     }
     .profile-meta h2 { font-size: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .badge-online {
-      font-size: 10px; background: rgba(22, 163, 74, 0.16);
-      color: #67d392; border: 1px solid rgba(74, 222, 128, 0.32);
-      padding: 2px 7px; border-radius: 999px;
-    }
-    .badge-verified {
-      font-size: 10px; background: rgba(56, 189, 248, 0.16);
-      color: #92d4f5; border: 1px solid rgba(56, 189, 248, 0.34);
-      padding: 2px 7px; border-radius: 999px; font-weight: 700;
-    }
+    .badge-online { font-size: 10px; background: rgba(22, 163, 74, 0.16); color: #67d392; border: 1px solid rgba(74, 222, 128, 0.32); padding: 2px 7px; border-radius: 999px; }
+    .badge-verified { font-size: 10px; background: rgba(56, 189, 248, 0.16); color: #92d4f5; border: 1px solid rgba(56, 189, 248, 0.34); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
     .profile-meta p { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .profile-meta a { color: #92d4f5; text-decoration: none; }
     .btn-logout {
       background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(153, 27, 27, 0.34));
-      color: #f3cfd6;
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.18), inset 0 1px 0 rgba(255,255,255,0.12);
+      color: #f3cfd6; border: 1px solid rgba(251, 113, 133, 0.4); border-radius: 12px;
+      padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .btn-logout:hover { transform: translateY(-1px); border-color: rgba(254, 205, 211, 0.65); }
 
     /* Activation Banner */
     .activation {
-      background: linear-gradient(135deg, #14223b, #0e192c);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.08);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      background: linear-gradient(135deg, #14223b, #0e192c); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .activation.verified {
-      border-color: rgba(34, 197, 94, 0.38);
-      background: linear-gradient(135deg, rgba(20, 83, 45, 0.34), rgba(14, 25, 44, 0.95));
-      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.11);
-    }
+    .activation.verified { border-color: rgba(34, 197, 94, 0.38); background: linear-gradient(135deg, rgba(20, 83, 45, 0.34), rgba(14, 25, 44, 0.95)); }
     .activation strong { display: block; font-size: 14px; }
     .activation span { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
-    .btn-active {
-      background: linear-gradient(135deg, #fef08a 0%, #facc15 45%, #f59e0b 100%);
-      color: #0b1120;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 13px;
-      padding: 10px 15px;
-      font-weight: 900;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255,255,255,0.42);
-    }
-    .btn-active:hover { transform: translateY(-1.5px); box-shadow: 0 10px 26px rgba(250, 204, 21, 0.46); }
     .verified-pill {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(21, 128, 61, 0.3));
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: #9be8b8;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.19);
+      border: 1px solid rgba(74, 222, 128, 0.45); color: #9be8b8; padding: 7px 13px;
+      border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
     }
 
-    /* Premium Digital Wallets */
+    /* Wallets */
     .wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .wallet {
-      border-radius: 18px;
-      padding: 16px 14px;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.23);
-    }
-    .wallet::after {
-      content: "";
-      position: absolute;
-      width: 90px; height: 90px;
-      border-radius: 50%;
-      right: -25px; top: -25px;
-      background: rgba(255,255,255,0.06);
-    }
-    .wallet.main {
-      background: linear-gradient(135deg, #095b45 0%, #094a39 60%, #052a21 100%);
-      border-color: rgba(52, 211, 153, 0.34);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
-    }
-    .wallet.today {
-      background: linear-gradient(135deg, #8c381b 0%, #712f18 60%, #3d180c 100%);
-      border-color: rgba(251, 146, 60, 0.34);
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.14);
-    }
+    .wallet { border-radius: 18px; padding: 16px 14px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
+    .wallet.main { background: linear-gradient(135deg, #095b45 0%, #094a39 60%, #052a21 100%); border-color: rgba(52, 211, 153, 0.34); }
+    .wallet.today { background: linear-gradient(135deg, #8c381b 0%, #712f18 60%, #3d180c 100%); border-color: rgba(251, 146, 60, 0.34); }
     .wallet-top { display: flex; justify-content: space-between; align-items: center; }
     .wallet-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.88; }
-    .wallet-icon {
-      width: 28px; height: 28px; border-radius: 9px;
-      background: rgba(255,255,255,0.11);
-      display: grid; place-items: center; font-size: 14px;
-    }
+    .wallet-icon { width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,0.11); display: grid; place-items: center; font-size: 14px; }
     .wallet .amount { font-size: 26px; font-weight: 800; margin-top: 8px; letter-spacing: 0.3px; }
     .wallet-sub { font-size: 10px; opacity: 0.74; margin-top: 4px; display: block; }
 
     /* Slider */
-    .slider {
-      background: linear-gradient(120deg, #2552b8, #6b2ea8);
-      border-radius: 18px; padding: 18px; position: relative;
-      box-shadow: 0 8px 24px rgba(126, 34, 206, 0.19);
-    }
+    .slider { background: linear-gradient(120deg, #2552b8, #6b2ea8); border-radius: 18px; padding: 18px; }
     .slider h3 { font-size: 16px; margin-bottom: 4px; }
     .slider p { font-size: 13px; opacity: 0.88; }
     .dots { display: flex; gap: 6px; margin-top: 12px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.28); cursor: pointer; }
     .dot.active { width: 22px; border-radius: 999px; background: #e8f4fa; }
 
-    /* Card Section */
-    .section {
-      background: var(--card); border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 18px; padding: 14px;
-    }
-    #ordersSection {
-      background: linear-gradient(145deg, #2794c4 0%, #1c769e 55%, #124d69 100%);
-      border-color: rgba(125, 211, 252, 0.45);
-      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.22);
-    }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px;
-    }
+    /* Sections */
+    .section { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; padding: 14px; }
+    #ordersSection { background: linear-gradient(145deg, #2794c4 0%, #1c769e 55%, #124d69 100%); border-color: rgba(125, 211, 252, 0.45); }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .section-head h3 { font-size: 15px; }
     .section-head button {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(2, 132, 199, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      color: #c8e9f8;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.34); color: #c8e9f8; font-size: 12px;
+      font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
     }
-    .section-head button:hover { transform: translateY(-1px); border-color: #92d4f5; color: #fff; }
 
-    /* Account Hub Section */
-    .acc-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-    .acc-stat-card {
-      background: var(--card-2);
-      border: 1px solid rgba(56, 189, 248, 0.15);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-    }
+    /* Account Hub */
+    .acc-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+    .acc-stat-card { background: var(--card-2); border: 1px solid rgba(56, 189, 248, 0.15); border-radius: 14px; padding: 12px 8px; text-align: center; }
     .acc-stat-card small { font-size: 11px; color: var(--muted); display: block; margin-bottom: 5px; }
     .acc-stat-card strong { font-size: 16px; font-weight: 800; color: #eef5fa; }
-    .acc-approved-box {
-      background: #091426;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
+    .acc-approved-box { background: #091426; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .acc-approved-title { font-size: 12px; font-weight: 700; color: #c8e9f8; margin-bottom: 9px; }
     .acc-id-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .acc-id-card {
-      background: var(--card-2);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
+    .acc-id-card { background: var(--card-2); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px 6px; text-align: center; }
     .acc-id-card span { font-size: 11px; color: var(--muted); display: block; }
     .acc-id-card strong { font-size: 19px; color: #67d392; display: block; margin-top: 3px; }
     .acc-actions { display: flex; flex-direction: column; gap: 8px; }
     .acc-action-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #182b4d 0%, #101e38 100%);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 13px 15px;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(2, 8, 23, 0.26), inset 0 1px 0 rgba(255,255,255,0.08);
+      width: 100%; background: linear-gradient(135deg, #182b4d 0%, #101e38 100%);
+      border: 1px solid rgba(56, 189, 248, 0.26); color: var(--text); border-radius: 14px;
+      padding: 13px 15px; font-size: 13px; font-weight: 800; display: flex;
+      justify-content: space-between; align-items: center; cursor: pointer;
     }
-    .acc-action-btn:hover { transform: translateY(-1.5px); border-color: #92d4f5; box-shadow: 0 10px 22px rgba(56, 189, 248, 0.19); }
     .acc-action-btn span.arr { color: #92d4f5; font-size: 18px; font-weight: 900; }
 
     /* Table */
@@ -605,66 +364,19 @@
     th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
     th { color: #c8e9f8; font-weight: 600; }
     .type-cell { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-    .net-badge {
-      width: 18px; height: 18px; border-radius: 5px;
-      display: inline-grid; place-items: center;
-      font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0;
-    }
+    .net-badge { width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0; }
     .net-fb { background: linear-gradient(135deg, #2794c4, #146285); }
     .net-ig { background: linear-gradient(135deg, #d89b3c, #c85a8d, #795ac4); }
     .net-gm { background: linear-gradient(135deg, #cc564a, #d89b3c); }
-    .pill-done {
-      background: rgba(34, 197, 94, 0.16); color: #75d99c;
-      padding: 2px 8px; border-radius: 999px; font-weight: 600;
-    }
-    .pill-pending {
-      background: rgba(245, 158, 11, 0.16); color: #e7be58;
-      padding: 2px 8px; border-radius: 999px; font-weight: 600;
-    }
-    .pill-reject {
-      background: rgba(239, 68, 68, 0.16); color: #e58383;
-      padding: 2px 8px; border-radius: 999px; font-weight: 600;
-    }
+    .pill-done { background: rgba(34, 197, 94, 0.16); color: #75d99c; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .pill-pending { background: rgba(245, 158, 11, 0.16); color: #e7be58; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .pill-reject { background: rgba(239, 68, 68, 0.16); color: #e58383; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
 
-    /* Bangladesh Live Clock */
-    .bd-clock-card {
-      background: linear-gradient(145deg, #0d1d36, #132b4f 55%, #0b1628);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      border-radius: 18px;
-      padding: 20px 16px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(2, 8, 23, 0.38), inset 0 0 24px rgba(56, 189, 248, 0.06);
-    }
-    .bd-clock-day {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: #e9d97a;
-      background: rgba(250, 204, 21, 0.09);
-      border: 1px solid rgba(250, 204, 21, 0.26);
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .bd-clock-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(36px, 9vw, 52px);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: 1.5px;
-      color: #edf3f8;
-      text-shadow: 0 0 22px rgba(56, 189, 248, 0.34);
-    }
-    .bd-clock-ampm {
-      font-size: 16px;
-      font-weight: 800;
-      color: #54b7e6;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
+    /* BD Clock */
+    .bd-clock-card { background: linear-gradient(145deg, #0d1d36, #132b4f 55%, #0b1628); border: 1px solid rgba(56, 189, 248, 0.26); border-radius: 18px; padding: 20px 16px; text-align: center; }
+    .bd-clock-day { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #e9d97a; background: rgba(250, 204, 21, 0.09); border: 1px solid rgba(250, 204, 21, 0.26); padding: 4px 14px; border-radius: 999px; margin-bottom: 12px; }
+    .bd-clock-time { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: clamp(36px, 9vw, 52px); font-weight: 900; line-height: 1.08; color: #edf3f8; }
+    .bd-clock-ampm { font-size: 16px; font-weight: 800; color: #54b7e6; margin-left: 6px; vertical-align: middle; }
     .bd-clock-date { margin-top: 10px; font-size: 15px; font-weight: 700; color: #c8e9f8; }
     .bd-clock-zone { margin-top: 6px; font-size: 11px; color: var(--muted); }
 
@@ -673,65 +385,24 @@
     @media (min-width: 480px) { .grid { grid-template-columns: repeat(4, 1fr); } }
     .tile {
       background: linear-gradient(145deg, #1b3158 0%, #12213d 65%, #0e182d 100%);
-      border: 1px solid rgba(56, 189, 248, 0.21);
-      border-radius: 16px;
-      padding: 13px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 18px rgba(2, 8, 23, 0.26), inset 0 1px 0 rgba(255,255,255,0.09);
+      border: 1px solid rgba(56, 189, 248, 0.21); border-radius: 16px; padding: 13px 8px;
+      text-align: center; cursor: pointer; position: relative; overflow: hidden;
     }
-    .tile::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.13), transparent 65%);
-      pointer-events: none;
-    }
-    .tile:hover { transform: translateY(-2px); border-color: rgba(125, 211, 252, 0.54); box-shadow: 0 12px 24px rgba(56, 189, 248, 0.18); }
-    .tile:active { transform: scale(0.95); }
     .tile.disabled-service { opacity: 0.45; border-color: rgba(239, 68, 68, 0.3); }
     .tile .icon { font-size: 22px; margin-bottom: 6px; height: 30px; display: flex; align-items: center; justify-content: center; }
     .tile .icon svg { width: 28px; height: 28px; display: block; }
     .tile span { font-size: 11px; font-weight: 700; display: block; }
     .tile small { font-size: 10px; color: #67d392; display: block; margin-top: 3px; font-weight: 800; }
 
-    /* Payment Number Box & Logos */
-    .pay-info-box {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.1));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: center;
-    }
-    .pay-fee-tag {
-      display: inline-block; background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.34); color: #e9d97a;
-      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
-    }
-    .pay-num { font-family: monospace; font-size: 18px; font-weight: 800; color: #e9d97a; margin: 6px 0; letter-spacing: 0.8px; word-break: break-all; }
     .ss-preview { width: 100%; max-height: 150px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); margin-top: 8px; display: none; background: #060b14; }
     .pay-logo { width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center; font-size: 10px; font-weight: 900; color: #fff; flex-shrink: 0; }
     .pay-logo.bkash { background: linear-gradient(135deg, #c6276c, #8a184a); }
     .pay-logo.nagad { background: linear-gradient(135deg, #d87233, #b5342a); }
-    .pay-logo.upay { background: linear-gradient(135deg, #e2be34, #3463c8); color: #0b1120; }
     .pay-logo.binance { background: rgba(240, 185, 11, 0.12); border: 1px solid rgba(240, 185, 11, 0.38); }
 
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-    .choice-btn {
-      background: linear-gradient(145deg, #1b3157, #12203b);
-      border: 1px solid rgba(56, 189, 248, 0.27);
-      color: var(--text);
-      border-radius: 15px;
-      padding: 16px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 13px;
-      box-shadow: 0 8px 18px rgba(2, 8, 23, 0.28), inset 0 1px 0 rgba(255,255,255,0.1);
-    }
+    .choice-btn { background: linear-gradient(145deg, #1b3157, #12203b); border: 1px solid rgba(56, 189, 248, 0.27); color: var(--text); border-radius: 15px; padding: 16px 10px; text-align: center; cursor: pointer; font-weight: 800; font-size: 13px; }
     .choice-btn.full-span { grid-column: 1 / -1; }
-    .choice-btn:hover { transform: translateY(-2px); border-color: #92d4f5; box-shadow: 0 12px 24px rgba(56, 189, 248, 0.19); }
     .choice-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
     .choice-btn small { display: block; font-size: 11px; color: #67d392; margin-top: 4px; }
     .choice-btn.disabled-service { opacity: 0.4; border-color: rgba(239, 68, 68, 0.34); cursor: not-allowed; }
@@ -746,158 +417,30 @@
     .withdraw-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(239, 68, 68, 0.1)); border: 1px solid rgba(250, 204, 21, 0.34); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #e9d97a; font-weight: 700; text-align: center; }
     .method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .method-grid.three { grid-template-columns: repeat(3, 1fr); }
-    .method-chip {
-      background: linear-gradient(145deg, #192d52, #101d38);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      color: var(--text);
-      border-radius: 13px;
-      padding: 10px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      box-shadow: 0 5px 14px rgba(2, 8, 23, 0.22);
-    }
-    .method-chip:hover { border-color: rgba(125, 211, 252, 0.45); transform: translateY(-1px); }
-    .method-chip.active {
-      border-color: #92d4f5;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.26));
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.26);
-    }
+    .method-chip { background: linear-gradient(145deg, #192d52, #101d38); border: 1px solid rgba(56, 189, 248, 0.18); color: var(--text); border-radius: 13px; padding: 10px 8px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    .method-chip.active { border-color: #92d4f5; background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.26)); color: #fff; }
     .summary-box { background: #060d19; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px; font-size: 12px; display: grid; gap: 5px; margin-top: 8px; }
     .summary-row { display: flex; justify-content: space-between; color: var(--muted); }
     .summary-row strong { color: var(--text); }
 
     .inline-field-row { display: flex; gap: 6px; align-items: center; }
     .inline-field-row input { flex: 1; }
-    .btn-mini {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.21), rgba(37, 99, 235, 0.26));
-      border: 1px solid rgba(125, 211, 252, 0.41);
-      color: #d6eef9;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
-    }
-    .btn-mini:hover { transform: translateY(-1px); color: #fff; }
-    .totp-box {
-      background: #060d19;
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .totp-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: #e9d97a;
-    }
+    .btn-mini { background: linear-gradient(135deg, rgba(56, 189, 248, 0.21), rgba(37, 99, 235, 0.26)); border: 1px solid rgba(125, 211, 252, 0.41); color: #d6eef9; border-radius: 10px; padding: 9px 11px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .totp-box { background: #060d19; border: 1px solid rgba(56, 189, 248, 0.26); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .totp-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 20px; font-weight: 900; letter-spacing: 3px; color: #e9d97a; }
     .totp-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .btn-copy-totp {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.27));
-      border: 1px solid rgba(125, 211, 252, 0.41);
-      color: #d6eef9;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.16);
-    }
-    .btn-copy-totp:hover { transform: translateY(-1px); color: #fff; }
+    .btn-copy-totp { background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.27)); border: 1px solid rgba(125, 211, 252, 0.41); color: #d6eef9; border-radius: 10px; padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 
-    /* Live Chat Styles */
-    .chat-box {
-      background: #060d19;
-      border: 1px solid rgba(56, 189, 248, 0.19);
-      border-radius: 14px;
-      padding: 10px;
-      max-height: 290px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .chat-msg {
-      background: var(--card-2);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 9px 11px;
-      font-size: 12px;
-      line-height: 1.45;
-      white-space: pre-line;
-    }
-    .chat-msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #2794c4, #3463c8);
-      color: #fff;
-      max-width: 85%;
-    }
-    .chat-msg.bot {
-      align-self: flex-start;
-      background: #0e1e3a;
-      border-color: rgba(56, 189, 248, 0.22);
-      color: var(--text);
-      max-width: 92%;
-    }
-    .chat-quick-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .chat-chip {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(124, 58, 237, 0.18));
-      border: 1px solid rgba(125, 211, 252, 0.37);
-      color: #d6eef9;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.13);
-    }
-    .chat-chip:hover { transform: translateY(-1px); color: #fff; }
-    .chat-input-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .chat-input-row input {
-      flex: 1;
-      background: #081222;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 9px 11px;
-      color: var(--text);
-      font-size: 12px;
-      outline: none;
-    }
-    .chat-channels-card {
-      background: #091426;
-      border: 1px solid rgba(250, 204, 21, 0.28);
-      border-radius: 12px;
-      padding: 10px;
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    /* Live Chat */
+    .chat-box { background: #060d19; border: 1px solid rgba(56, 189, 248, 0.19); border-radius: 14px; padding: 10px; max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .chat-msg { background: var(--card-2); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 9px 11px; font-size: 12px; line-height: 1.45; white-space: pre-line; }
+    .chat-msg.user { align-self: flex-end; background: linear-gradient(135deg, #2794c4, #3463c8); color: #fff; max-width: 85%; }
+    .chat-msg.bot { align-self: flex-start; background: #0e1e3a; border-color: rgba(56, 189, 248, 0.22); color: var(--text); max-width: 92%; }
+    .chat-quick-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chat-chip { background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(124, 58, 237, 0.18)); border: 1px solid rgba(125, 211, 252, 0.37); color: #d6eef9; border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .chat-input-row { display: flex; gap: 6px; align-items: center; }
+    .chat-input-row input { flex: 1; background: #081222; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 11px; color: var(--text); font-size: 12px; outline: none; }
+    .chat-channels-card { background: #091426; border: 1px solid rgba(250, 204, 21, 0.28); border-radius: 12px; padding: 10px; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 
     /* Admin */
     .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -909,49 +452,11 @@
     .sub-card img.verify-ss { width: 100%; max-height: 200px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(56,189,248,0.22); margin-top: 8px; background: #050c17; }
     .sub-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     .admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-    .admin-tab {
-      background: linear-gradient(145deg, #182a4d, #0f1c35);
-      color: var(--muted);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      border-radius: 12px;
-      padding: 8px 13px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(2, 8, 23, 0.22);
-    }
-    .admin-tab:hover { color: #d6eef9; border-color: rgba(125, 211, 252, 0.41); }
-    .admin-tab.active {
-      background: linear-gradient(135deg, #38bdf8, #2563eb, #7c3aed);
-      color: #fff;
-      border-color: rgba(255,255,255,0.22);
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.31);
-    }
+    .admin-tab { background: linear-gradient(145deg, #182a4d, #0f1c35); color: var(--muted); border: 1px solid rgba(56, 189, 248, 0.16); border-radius: 12px; padding: 8px 13px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .admin-tab.active { background: linear-gradient(135deg, #38bdf8, #2563eb, #7c3aed); color: #fff; border-color: rgba(255,255,255,0.22); }
     .pending-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-    .cat-btn {
-      background: linear-gradient(145deg, #192d52, #0f1b33);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      color: var(--text);
-      border-radius: 13px;
-      padding: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      text-align: left;
-      box-shadow: 0 5px 14px rgba(2, 8, 23, 0.22);
-    }
-    .cat-btn:hover { transform: translateY(-1px); border-color: rgba(125, 211, 252, 0.41); }
-    .cat-btn.active {
-      border-color: #92d4f5;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.28));
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.24);
-    }
+    .cat-btn { background: linear-gradient(145deg, #192d52, #0f1b33); border: 1px solid rgba(56, 189, 248, 0.16); color: var(--text); border-radius: 13px; padding: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 6px; text-align: left; }
+    .cat-btn.active { border-color: #92d4f5; background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.28)); color: #fff; }
     .cat-badge { background: rgba(245, 158, 11, 0.16); color: #e7be58; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; flex-shrink: 0; }
     .sheet-bar { background: #081324; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sheet-bar span { font-size: 12px; color: var(--muted); }
@@ -960,26 +465,15 @@
     .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px; }
     .rate-row input { width: 100px; background: #091426; border: 1px solid rgba(255,255,255,0.11); color: var(--text); border-radius: 8px; padding: 6px 8px; text-align: right; }
 
-    /* Service Toggle Buttons in Admin */
     .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px; }
     .btn-toggle { border-radius: 999px; padding: 6px 13px; font-size: 11px; font-weight: 800; cursor: pointer; min-width: 82px; }
-    .btn-toggle.on {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(21, 128, 61, 0.32));
-      color: #9be8b8;
-      border: 1px solid rgba(74, 222, 128, 0.49);
-      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.21);
-    }
-    .btn-toggle.off {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.26), rgba(153, 27, 27, 0.32));
-      color: #f3cfd6;
-      border: 1px solid rgba(248, 113, 113, 0.49);
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.21);
-    }
+    .btn-toggle.on { background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(21, 128, 61, 0.32)); color: #9be8b8; border: 1px solid rgba(74, 222, 128, 0.49); }
+    .btn-toggle.off { background: linear-gradient(135deg, rgba(244, 63, 94, 0.26), rgba(153, 27, 27, 0.32)); color: #f3cfd6; border: 1px solid rgba(248, 113, 113, 0.49); }
 
     /* Leaderboard */
     .leader-list { display: flex; flex-direction: column; gap: 10px; }
     .leader-card { background: linear-gradient(135deg, rgba(21, 36, 61, 0.95), rgba(12, 22, 40, 0.95)); border: 1px solid rgba(56, 189, 248, 0.16); border-radius: 14px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .leader-card.rank-1 { border-color: rgba(250, 204, 21, 0.49); box-shadow: 0 0 18px rgba(250, 204, 21, 0.11); }
+    .leader-card.rank-1 { border-color: rgba(250, 204, 21, 0.49); }
     .leader-card.rank-2 { border-color: rgba(148, 163, 184, 0.41); }
     .leader-card.rank-3 { border-color: rgba(249, 115, 22, 0.38); }
     .leader-left { display: flex; align-items: center; gap: 12px; }
@@ -993,41 +487,9 @@
 
     /* Bottom Nav */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10, 18, 34, 0.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(56, 189, 248, 0.16); display: flex; justify-content: space-around; align-items: center; padding: 10px 6px; z-index: 20; }
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 9px 14px;
-      border-radius: 14px;
-    }
-    .nav-btn:hover { color: #d6eef9; background: rgba(56, 189, 248, 0.08); }
-    .nav-btn.active {
-      color: #fff;
-      font-weight: 800;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.21));
-      border-color: rgba(125, 211, 252, 0.34);
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.18);
-    }
-    .nav-donate {
-      background: linear-gradient(135deg, #22d3ee 0%, #2563eb 55%, #9333ea 100%);
-      color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.34);
-      border-radius: 50%;
-      width: 64px;
-      height: 64px;
-      font-size: 14px;
-      font-weight: 900;
-      transform: translateY(-18px);
-      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.41), inset 0 1px 0 rgba(255,255,255,0.34);
-      cursor: pointer;
-    }
-    .nav-donate:hover { transform: translateY(-21px) scale(1.04); box-shadow: 0 14px 30px rgba(147, 51, 234, 0.41); }
+    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 9px 14px; border-radius: 14px; }
+    .nav-btn.active { color: #fff; font-weight: 800; background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.21)); border-color: rgba(125, 211, 252, 0.34); }
+    .nav-donate { background: linear-gradient(135deg, #22d3ee 0%, #2563eb 55%, #9333ea 100%); color: #fff; border: 2px solid rgba(255, 255, 255, 0.34); border-radius: 50%; width: 64px; height: 64px; font-size: 14px; font-weight: 900; transform: translateY(-18px); cursor: pointer; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; place-items: center; padding: 16px; z-index: 50; }
     .modal-backdrop.show { display: grid; }
@@ -1035,47 +497,15 @@
     .modal h3 { margin-bottom: 6px; font-size: 16px; }
     .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
-    .btn-secondary {
-      background: linear-gradient(135deg, #334155, #1e293b);
-      color: #edf3f8;
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      border-radius: 11px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-    }
-    .btn-secondary:hover { transform: translateY(-1px); border-color: rgba(203, 213, 225, 0.49); }
+    .btn-secondary { background: linear-gradient(135deg, #334155, #1e293b); color: #edf3f8; border: 1px solid rgba(148, 163, 184, 0.26); border-radius: 11px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .check-status { font-size: 12px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(56, 189, 248, 0.09); color: #92d4f5; display: none; }
     .check-status.ok { background: rgba(22, 163, 74, 0.14); color: #67d392; }
     .check-status.err { background: rgba(239, 68, 68, 0.14); color: #e58383; }
 
-    /* Instant Welcome & Prayer Reminder Toast */
-    .ez-toast-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 8, 23, 0.72);
-      display: none;
-      place-items: center;
-      padding: 16px;
-      z-index: 90;
-    }
+    .ez-toast-overlay { position: fixed; inset: 0; background: rgba(2, 8, 23, 0.72); display: none; place-items: center; padding: 16px; z-index: 90; }
     .ez-toast-overlay.show { display: grid; }
-    .ez-toast-card {
-      width: 100%;
-      max-width: 390px;
-      background: linear-gradient(155deg, #102447 0%, #091529 100%);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 20px;
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-    .ez-toast-card.prayer {
-      border-color: rgba(250, 204, 21, 0.55);
-      background: linear-gradient(155deg, #12332a 0%, #0a1b1e 100%);
-    }
+    .ez-toast-card { width: 100%; max-width: 390px; background: linear-gradient(155deg, #102447 0%, #091529 100%); border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 20px; padding: 22px 18px; text-align: center; }
+    .ez-toast-card.prayer { border-color: rgba(250, 204, 21, 0.55); background: linear-gradient(155deg, #12332a 0%, #0a1b1e 100%); }
     .ez-toast-icon { font-size: 36px; margin-bottom: 10px; }
     .ez-toast-title { font-size: 20px; font-weight: 800; color: #e9d97a; margin-bottom: 8px; line-height: 1.35; }
     .ez-toast-text { font-size: 14px; color: var(--text); line-height: 1.55; margin-bottom: 16px; }
@@ -1201,7 +631,6 @@
       </section>
     </div>
 
-    <!-- SEPARATE FULL PAGE: FACEBOOK / INSTAGRAM / GMAIL JOB -->
     <div id="memberJobPageTab" class="hidden">
       <section class="section" id="jobPageSection">
         <div class="job-page-head">
@@ -1214,7 +643,6 @@
       </section>
     </div>
 
-    <!-- SEPARATE FULL PAGE: WITHDRAW (PAY) -->
     <div id="memberWithdrawTab" class="hidden">
       <section class="section" id="withdrawPageSection">
         <div class="job-page-head">
@@ -1227,7 +655,6 @@
       </section>
     </div>
 
-    <!-- ONLY SHOWN WHEN "VIP" IS CLICKED -->
     <div id="memberVipTab" class="hidden">
       <section class="section" id="leaderSection">
         <div class="section-head"><h3>Top Earners</h3><span style="font-size:11px;color:#e9d97a;font-weight:700;">👑 VIP Ranking</span></div>
@@ -1235,7 +662,6 @@
       </section>
     </div>
 
-    <!-- ONLY SHOWN WHEN "লাইভ চ্যাট" IS CLICKED -->
     <div id="memberLiveChatTab" class="hidden">
       <section class="section" id="liveChatSection">
         <div class="section-head">
@@ -1257,29 +683,17 @@
       </section>
     </div>
 
-    <!-- ONLY SHOWN WHEN "Account" IS CLICKED -->
     <div id="memberAccountTab" class="hidden">
       <section class="section" id="accountSection">
         <div class="section-head">
           <h3>Account Overview</h3>
           <span style="font-size:11px;color:#92d4f5;font-weight:700;">👤 Profile &amp; Stats</span>
         </div>
-
         <div class="acc-stats-grid">
-          <div class="acc-stat-card">
-            <small>আজকের ইনকাম</small>
-            <strong id="accTodayIncome">৳0.00</strong>
-          </div>
-          <div class="acc-stat-card">
-            <small>আগামী দিনের ইনকাম</small>
-            <strong id="accTomorrowIncome">৳0.00</strong>
-          </div>
-          <div class="acc-stat-card">
-            <small>মোট উইথড্র</small>
-            <strong id="accTotalWithdraw">৳0.00</strong>
-          </div>
+          <div class="acc-stat-card"><small>আজকের ইনকাম</small><strong id="accTodayIncome">৳0.00</strong></div>
+          <div class="acc-stat-card"><small>আগামী দিনের ইনকাম</small><strong id="accTomorrowIncome">৳0.00</strong></div>
+          <div class="acc-stat-card"><small>মোট উইথড্র</small><strong id="accTotalWithdraw">৳0.00</strong></div>
         </div>
-
         <div class="acc-approved-box">
           <div class="acc-approved-title">যত গুলো আইডি অ্যাপ্রুভ হচ্ছে</div>
           <div class="acc-id-grid">
@@ -1288,17 +702,10 @@
             <div class="acc-id-card"><span>ইনস্টাগ্রাম</span><strong id="accIgApproved">0</strong></div>
           </div>
         </div>
-
         <div class="acc-actions">
-          <button type="button" class="acc-action-btn" onclick="openProfilePhotoModal()">
-            <span>🖼️ প্রোফাইল ছবি সেট করা</span><span class="arr">›</span>
-          </button>
-          <button type="button" class="acc-action-btn" onclick="openChangeNameModal()">
-            <span>✏️ নাম চেঞ্জ</span><span class="arr">›</span>
-          </button>
-          <button type="button" class="acc-action-btn" onclick="openChangePasswordModal()">
-            <span>🔑 পাসওয়ার্ড চেঞ্জ</span><span class="arr">›</span>
-          </button>
+          <button type="button" class="acc-action-btn" onclick="openProfilePhotoModal()"><span>🖼️ প্রোফাইল ছবি সেট করা</span><span class="arr">›</span></button>
+          <button type="button" class="acc-action-btn" onclick="openChangeNameModal()"><span>✏️ নাম চেঞ্জ</span><span class="arr">›</span></button>
+          <button type="button" class="acc-action-btn" onclick="openChangePasswordModal()"><span>🔑 পাসওয়ার্ড চেঞ্জ</span><span class="arr">›</span></button>
         </div>
       </section>
     </div>
@@ -1319,7 +726,7 @@
         <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div>
         <div class="profile-meta">
           <h2>ADMIN PANEL <span class="badge-online">Live</span></h2>
-          <p>admin@gmail.com • <a href="https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker URL</a></p>
+          <p>admin@gmail.com • <span id="adminSyncStatus" style="color:#67d392;">Synced</span></p>
         </div>
       </div>
       <button class="btn-logout" onclick="logout()">Logout</button>
@@ -1341,7 +748,7 @@
     </div>
 
     <section class="section" id="adminSubs">
-      <div class="section-head"><h3>কাজের পেন্ডিং ক্যাটাগরি</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe();">↻ Refresh</button></div>
+      <div class="section-head"><h3>কাজের পেন্ডিং ক্যাটাগরি</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe(true);">↻ Refresh</button></div>
       <div class="pending-cat-grid" id="pendingCatGrid"></div>
       <div class="sheet-bar" id="sheetDownloadBar"></div>
       <div class="bulk-bar">
@@ -1358,7 +765,7 @@
     </section>
 
     <section class="section hidden" id="adminVerify">
-      <div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (আনলকড)</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe();">↻ Refresh</button></div>
+      <div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (আনলকড)</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe(true);">↻ Refresh</button></div>
       <div id="adminVerifyList"></div>
     </section>
 
@@ -1379,26 +786,11 @@
 
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;margin-bottom:16px;">
         <div class="section-head"><h3>🔑 পাসওয়ার্ড সেট</h3></div>
-        <div class="form-group">
-          <label>Facebook কুকিজ পাসওয়ার্ড</label>
-          <input type="text" id="adminSetFbCookiePassInput" placeholder="যেমন: rakib@22" />
-        </div>
-        <div class="form-group">
-          <label>Facebook টু এফ এ পাসওয়ার্ড</label>
-          <input type="text" id="adminSetFb2faPassInput" placeholder="যেমন: rakib@22" />
-        </div>
-        <div class="form-group">
-          <label>Instagram কুকিজ পাসওয়ার্ড</label>
-          <input type="text" id="adminSetIgCookiePassInput" placeholder="যেমন: rakib@22" />
-        </div>
-        <div class="form-group">
-          <label>Instagram টু এফ এ পাসওয়ার্ড</label>
-          <input type="text" id="adminSetIg2faPassInput" placeholder="যেমন: rakib@22" />
-        </div>
-        <div class="form-group">
-          <label>জিমেইল পাসওয়ার্ড</label>
-          <input type="text" id="adminSetGmailPassInput" placeholder="যেমন: rakib@57" />
-        </div>
+        <div class="form-group"><label>Facebook কুকিজ পাসওয়ার্ড</label><input type="text" id="adminSetFbCookiePassInput" placeholder="যেমন: rakib@22" /></div>
+        <div class="form-group"><label>Facebook টু এফ এ পাসওয়ার্ড</label><input type="text" id="adminSetFb2faPassInput" placeholder="যেমন: rakib@22" /></div>
+        <div class="form-group"><label>Instagram কুকিজ পাসওয়ার্ড</label><input type="text" id="adminSetIgCookiePassInput" placeholder="যেমন: rakib@22" /></div>
+        <div class="form-group"><label>Instagram টু এফ এ পাসওয়ার্ড</label><input type="text" id="adminSetIg2faPassInput" placeholder="যেমন: rakib@22" /></div>
+        <div class="form-group"><label>জিমেইল পাসওয়ার্ড</label><input type="text" id="adminSetGmailPassInput" placeholder="যেমন: rakib@57" /></div>
         <button class="btn-success" style="width:100%;padding:11px;" id="adminSetPassBtn" onclick="saveAdminGmailPassword()">🔑 পাসওয়ার্ড সেট</button>
       </div>
 
@@ -1439,7 +831,6 @@
   </div>
 
   <script>
-    /* ================= INSTANT WELCOME & 5-MIN PRAYER REMINDER ================= */
     const EZ_WELCOME_TEXT = "স্বাগতম আর্নিং জোনে! আপনার যাত্রা সফল ও আনন্দদায়ক হোক।";
     const EZ_PRAYER_TEXT = "ওয়াক্ত হয়েছে, নামাজের প্রস্তুতি নিন। মনে রাখবেন, নামাজ জান্নাতের চাবিকাঠি।";
     const BD_AZAN_TIMES = [
@@ -1465,44 +856,32 @@
     function showEzToast(title, text, isPrayer = false) {
       const overlay = document.getElementById("ezToastOverlay");
       const card = document.getElementById("ezToastCard");
-      const iconEl = document.getElementById("ezToastIcon");
-      const titleEl = document.getElementById("ezToastTitle");
-      const textEl = document.getElementById("ezToastText");
       if (!overlay || !card) return;
       card.classList.toggle("prayer", Boolean(isPrayer));
-      iconEl.textContent = isPrayer ? "🕌" : "🎉";
-      titleEl.textContent = title;
-      textEl.textContent = text;
+      document.getElementById("ezToastIcon").textContent = isPrayer ? "🕌" : "🎉";
+      document.getElementById("ezToastTitle").textContent = title;
+      document.getElementById("ezToastText").textContent = text;
       overlay.classList.add("show");
       speakBangla(text);
     }
 
     function closeEzToast() {
-      const overlay = document.getElementById("ezToastOverlay");
-      if (overlay) overlay.classList.remove("show");
+      document.getElementById("ezToastOverlay")?.classList.remove("show");
       try { window.speechSynthesis?.cancel(); } catch (_) {}
     }
 
     function checkPrayerReminder() {
       const now = new Date();
-      const tz = "Asia/Dhaka";
       const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: tz,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
+        timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
       }).formatToParts(now);
       const get = t => parts.find(p => p.type === t)?.value || "00";
       const dateKey = `${get("year")}-${get("month")}-${get("day")}`;
       const nowMinutes = Number(get("hour")) * 60 + Number(get("minute"));
-
       for (const p of BD_AZAN_TIMES) {
         const [h, m] = p.time.split(":").map(Number);
-        const azanMinutes = h * 60 + m;
-        if (nowMinutes === azanMinutes - 5) {
+        if (nowMinutes === h * 60 + m - 5) {
           const alertKey = `${dateKey}_${p.name}`;
           if (lastPrayerAlertKey !== alertKey) {
             lastPrayerAlertKey = alertKey;
@@ -1514,14 +893,12 @@
     }
     setInterval(checkPrayerReminder, 15000);
 
-    /* ================= UNIQUE AUTO-COLORING FOR EVERY BUTTON ================= */
     function applyUniqueButtonColors() {
       const targets = document.querySelectorAll("button, a.btn-success, .tile");
       let idx = 0;
       targets.forEach((el) => {
         el.classList.remove("ez-rainbow-0", "ez-rainbow-1", "ez-rainbow-2", "ez-rainbow-3", "ez-rainbow-4");
-        const phase = idx % 5;
-        el.classList.add(`ez-rainbow-${phase}`);
+        el.classList.add(`ez-rainbow-${idx % 5}`);
         el.style.animationDelay = `${-(idx * 1.0) % 5}s`;
         idx++;
       });
@@ -1535,13 +912,24 @@
     const FIXED_GMAIL_PASS = "rakib@57";
     const FIXED_SOCIAL_PASS = "rakib@22";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
-    const STATE_KEY = "ez_state_v20";
+    const STATE_KEY = "ez_state_v21";
     const RATES_OVERRIDE_KEY = "ez_admin_rates_v1";
     const USERS_KEY = "ez_users_v1";
     const ONLINE_KEY = "ez_online_v1";
     const USED_FEMALE_NAMES_KEY = "ez_used_female_names_v1";
     const GMAIL_PASS_OVERRIDE_KEY = "ez_admin_gmail_pass_v1";
     const SERVICE_PASS_OVERRIDE_KEY = "ez_admin_service_passes_v1";
+    const DECIDED_IDS_KEY = "ez_decided_order_ids_v1";
+
+    function loadDecidedIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(DECIDED_IDS_KEY) || "[]").map(String)); }
+      catch (_) { return new Set(); }
+    }
+    function markOrderDecided(id) {
+      const set = loadDecidedIds();
+      set.add(String(id));
+      localStorage.setItem(DECIDED_IDS_KEY, JSON.stringify(Array.from(set).slice(-500)));
+    }
 
     function loadServicePasswords() {
       try {
@@ -1554,24 +942,11 @@
           gmail: (localStorage.getItem(GMAIL_PASS_OVERRIDE_KEY) || saved.gmail || FIXED_GMAIL_PASS).trim()
         };
       } catch (_) {
-        return {
-          fb_cookies: FIXED_SOCIAL_PASS,
-          fb_2fa: FIXED_SOCIAL_PASS,
-          ig_cookies: FIXED_SOCIAL_PASS,
-          ig_2fa: FIXED_SOCIAL_PASS,
-          gmail: FIXED_GMAIL_PASS
-        };
+        return { fb_cookies: FIXED_SOCIAL_PASS, fb_2fa: FIXED_SOCIAL_PASS, ig_cookies: FIXED_SOCIAL_PASS, ig_2fa: FIXED_SOCIAL_PASS, gmail: FIXED_GMAIL_PASS };
       }
     }
-
-    function getActiveGmailPassword() {
-      return loadServicePasswords().gmail;
-    }
-
-    function getServicePassword(serviceKey) {
-      const map = loadServicePasswords();
-      return map[serviceKey] || map.gmail;
-    }
+    function getActiveGmailPassword() { return loadServicePasswords().gmail; }
+    function getServicePassword(serviceKey) { const map = loadServicePasswords(); return map[serviceKey] || map.gmail; }
 
     function saveAdminGmailPassword() {
       const fbCookiePass = (document.getElementById("adminSetFbCookiePassInput")?.value || "").trim();
@@ -1579,26 +954,15 @@
       const igCookiePass = (document.getElementById("adminSetIgCookiePassInput")?.value || "").trim();
       const ig2faPass = (document.getElementById("adminSetIg2faPassInput")?.value || "").trim();
       const gmailPass = (document.getElementById("adminSetGmailPassInput")?.value || "").trim();
-      if (!fbCookiePass || !fb2faPass || !igCookiePass || !ig2faPass || !gmailPass) {
-        return alert("❌ সবগুলো পাসওয়ার্ড ফিল্ড পূরণ করুন!");
-      }
-      const nextPasses = {
-        fb_cookies: fbCookiePass,
-        fb_2fa: fb2faPass,
-        ig_cookies: igCookiePass,
-        ig_2fa: ig2faPass,
-        gmail: gmailPass
-      };
+      if (!fbCookiePass || !fb2faPass || !igCookiePass || !ig2faPass || !gmailPass) return alert("❌ সবগুলো পাসওয়ার্ড ফিল্ড পূরণ করুন!");
+      const nextPasses = { fb_cookies: fbCookiePass, fb_2fa: fb2faPass, ig_cookies: igCookiePass, ig_2fa: ig2faPass, gmail: gmailPass };
       localStorage.setItem(SERVICE_PASS_OVERRIDE_KEY, JSON.stringify(nextPasses));
       localStorage.setItem(GMAIL_PASS_OVERRIDE_KEY, gmailPass);
       ezWorkerApi("/admin/config", "POST", { gmailPassword: gmailPass, servicePasswords: nextPasses });
       alert("✅ সব সার্ভিসের পাসওয়ার্ড সেট হয়েছে!");
     }
 
-    const WITHDRAW_MIN = 100;
-    const WITHDRAW_MAX = 50000;
-    const WITHDRAW_FEE = 5;
-
+    const WITHDRAW_MIN = 100, WITHDRAW_MAX = 50000, WITHDRAW_FEE = 5;
     const DEFAULT_PAYMENT_NUMBERS = { bKash: "01337026799", Nagad: "01337026799", Upay: "01337026799", Binance: "941520834" };
     const ADMIN_CATEGORIES = [
       { key: "all", label: "সব সাবমিশন" },
@@ -1610,7 +974,7 @@
       { key: "gmail", label: "জিমেইল" },
       { key: "withdraw", label: "উইথড্র" }
     ];
-    let selectedAdminCat = "fb_cookies";
+    let selectedAdminCat = "all";
     let pendingProfilePhotoDataUrl = "";
     let onlineUsersCache = [];
     let presenceTimer = null;
@@ -1623,7 +987,6 @@
       { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/EARNING_ZONE_0_1" },
       { label: "টেলিগ্ৰ্যাম চ্যানেল জয়েন।", url: "https://t.me/FB_IG_Account_Sale" }
     ];
-
     const DEFAULT_RATES = {
       "Facebook Job": 4.80, "Instagram Job": 4, "Gmail Job": 15, "Daily Task": 0, "Lottery": 50,
       "Referral Link": 0, "Ads Promotion": 30, "Business Tools": 20, "AI Tools": 20,
@@ -1631,14 +994,12 @@
       "Facebook Cookies": 4.80, "Facebook 2FA": 6, "Facebook 2FA+Cookies": 10,
       "Instagram Cookies": 4, "Instagram 2FA": 4
     };
-
     const TOGGLEABLE_KEYS = [
       "Facebook Cookies", "Facebook 2FA", "Facebook 2FA+Cookies",
       "Instagram Cookies", "Instagram 2FA",
       "Gmail Job", "Daily Task", "Referral Link", "Lottery", "Ads Promotion",
       "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"
     ];
-
     const SERVICES = [
       [`<svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`, "Facebook Job"],
       [`<svg viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.85-.15 3.227-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`, "Instagram Job"],
@@ -1653,77 +1014,39 @@
       { rank: 2, badge: "TOP 2", initials: "NJ", name: "Nusrat Jahan", role: "Verified Member", amount: "৳3,620", bg: "linear-gradient(135deg,#ec4899,#8b5cf6)" },
       { rank: 3, badge: "TOP 3", initials: "TA", name: "Tanvir Ahmed", role: "Verified Member", amount: "৳2,910", bg: "linear-gradient(135deg,#10b981,#0d9488)" },
       { rank: 4, badge: "VIP", initials: "SA", name: "Sadia Afrin", role: "Verified Member", amount: "৳2,740", bg: "linear-gradient(135deg,#6366f1,#3b82f6)" },
-      { rank: 5, badge: "VIP", initials: "MH", name: "Mehedi Hasan", role: "Top Digital Earner", amount: "৳2,615", bg: "linear-gradient(135deg,#f59e0b,#ea580c)" },
-      { rank: 6, badge: "VIP", initials: "FY", name: "Farhana Yasmin", role: "Verified Member", amount: "৳2,490", bg: "linear-gradient(135deg,#14b8a6,#0284c7)" },
-      { rank: 7, badge: "VIP", initials: "SI", name: "Shafiqul Islam", role: "Verified Member", amount: "৳2,360", bg: "linear-gradient(135deg,#8b5cf6,#ec4899)" },
-      { rank: 8, badge: "VIP", initials: "MA", name: "Mim Akter", role: "Top Digital Earner", amount: "৳2,240", bg: "linear-gradient(135deg,#0ea5e9,#10b981)" },
-      { rank: 9, badge: "VIP", initials: "TZ", name: "Tariqul Zaman", role: "Verified Member", amount: "৳2,125", bg: "linear-gradient(135deg,#f97316,#e11d48)" },
-      { rank: 10, badge: "VIP", initials: "AR", name: "Arafat Rahman", role: "Verified Member", amount: "৳2,010", bg: "linear-gradient(135deg,#3b82f6,#6366f1)" },
-      { rank: 11, badge: "VIP", initials: "SK", name: "Sumaiya Khatun", role: "Verified Member", amount: "৳1,895", bg: "linear-gradient(135deg,#06b6d4,#2563eb)" },
-      { rank: 12, badge: "VIP", initials: "NH", name: "Nabil Hossain", role: "Top Digital Earner", amount: "৳1,780", bg: "linear-gradient(135deg,#a855f7,#6366f1)" },
-      { rank: 13, badge: "VIP", initials: "RB", name: "Rafiul Islam", role: "Verified Member", amount: "৳1,660", bg: "linear-gradient(135deg,#16a34a,#0f766e)" },
-      { rank: 14, badge: "VIP", initials: "TB", name: "Tasnim Begum", role: "Verified Member", amount: "৳1,545", bg: "linear-gradient(135deg,#ec4899,#f43f5e)" },
-      { rank: 15, badge: "VIP", initials: "IM", name: "Imran Mahmud", role: "Verified Member", amount: "৳1,430", bg: "linear-gradient(135deg,#0284c7,#4f46e5)" },
-      { rank: 16, badge: "VIP", initials: "JN", name: "Jannatul Naim", role: "Top Digital Earner", amount: "৳1,320", bg: "linear-gradient(135deg,#d97706,#b45309)" },
-      { rank: 17, badge: "VIP", initials: "HS", name: "Hasibul Sarkar", role: "Verified Member", amount: "৳1,215", bg: "linear-gradient(135deg,#0d9488,#1d4ed8)" },
-      { rank: 18, badge: "VIP", initials: "LB", name: "Lamia Akter", role: "Verified Member", amount: "৳1,110", bg: "linear-gradient(135deg,#7c3aed,#db2777)" },
-      { rank: 19, badge: "VIP", initials: "SD", name: "Sajib Das", role: "Verified Member", amount: "৳1,005", bg: "linear-gradient(135deg,#2563eb,#0891b2)" },
-      { rank: 20, badge: "VIP", initials: "MR", name: "Mahmudul Hasan", role: "Verified Member", amount: "৳920", bg: "linear-gradient(135deg,#ea580c,#9333ea)" }
+      { rank: 5, badge: "VIP", initials: "MH", name: "Mehedi Hasan", role: "Top Digital Earner", amount: "৳2,615", bg: "linear-gradient(135deg,#f59e0b,#ea580c)" }
     ];
 
     function renderVipLeaderboard() {
       const box = document.getElementById("vipLeaderboardList");
       if (!box) return;
       box.innerHTML = VIP_EARNERS.map(u => {
-        const rankClass = u.rank === 1 ? " rank-1" : (u.rank === 2 ? " rank-2" : (u.rank === 3 ? " rank-3" : ""));
-        const pillColor = u.rank === 1 ? "" : (u.rank === 2 ? ' style="color:#cbd5e1;"' : (u.rank === 3 ? ' style="color:#fdba74;"' : ""));
-        return `<div class="leader-card${rankClass}"><div class="leader-left"><div class="leader-rank-pill"${pillColor}>#${u.rank}</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">${u.badge}</span><div class="leader-avatar" style="background:${u.bg};">${u.initials}</div></div><div class="leader-info"><strong>${u.name}</strong><small>${u.role}</small></div></div><div class="leader-amt">${u.amount}</div></div>`;
+        const rankClass = u.rank <= 3 ? ` rank-${u.rank}` : "";
+        return `<div class="leader-card${rankClass}"><div class="leader-left"><div class="leader-rank-pill">#${u.rank}</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">${u.badge}</span><div class="leader-avatar" style="background:${u.bg};">${u.initials}</div></div><div class="leader-info"><strong>${u.name}</strong><small>${u.role}</small></div></div><div class="leader-amt">${u.amount}</div></div>`;
       }).join("");
     }
 
     function setMemberTab(tabName, scrollTargetId = "") {
       clearTotpTimer();
-      const isJobPage = tabName === "job";
-      const isWithdraw = tabName === "withdraw";
-      const isAccount = tabName === "account";
-      const isVip = tabName === "vip";
-      const isChat = tabName === "chat";
+      const isJobPage = tabName === "job", isWithdraw = tabName === "withdraw", isAccount = tabName === "account", isVip = tabName === "vip", isChat = tabName === "chat";
       document.getElementById("memberMainTab").classList.toggle("hidden", isJobPage || isWithdraw || isAccount || isVip || isChat);
       document.getElementById("memberJobPageTab").classList.toggle("hidden", !isJobPage);
       document.getElementById("memberWithdrawTab").classList.toggle("hidden", !isWithdraw);
       document.getElementById("memberVipTab").classList.toggle("hidden", !isVip);
       document.getElementById("memberLiveChatTab").classList.toggle("hidden", !isChat);
       document.getElementById("memberAccountTab").classList.toggle("hidden", !isAccount);
-
       document.querySelectorAll("#memberNav .nav-btn").forEach(btn => {
-        if (isAccount) {
-          btn.classList.toggle("active", btn.dataset.tab === "account");
-        } else if (isVip) {
-          btn.classList.toggle("active", btn.dataset.tab === "vip");
-        } else if (isChat) {
-          btn.classList.toggle("active", btn.dataset.tab === "chat");
-        } else if (isJobPage || isWithdraw) {
-          btn.classList.remove("active");
-        } else {
-          const match = btn.dataset.tab === "main" && (!scrollTargetId || btn.dataset.target === scrollTargetId);
-          btn.classList.toggle("active", match);
-        }
+        if (isAccount) btn.classList.toggle("active", btn.dataset.tab === "account");
+        else if (isVip) btn.classList.toggle("active", btn.dataset.tab === "vip");
+        else if (isChat) btn.classList.toggle("active", btn.dataset.tab === "chat");
+        else if (isJobPage || isWithdraw) btn.classList.remove("active");
+        else btn.classList.toggle("active", btn.dataset.tab === "main" && (!scrollTargetId || btn.dataset.target === scrollTargetId));
       });
-
-      if (isJobPage || isWithdraw) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (isVip) {
-        renderVipLeaderboard();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (isChat) {
-        renderLiveChatPage();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (isAccount) {
-        renderAccountSection();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (scrollTargetId) {
-        document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth" });
-      }
+      if (isJobPage || isWithdraw || isVip || isChat || isAccount) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (isVip) renderVipLeaderboard();
+      if (isChat) renderLiveChatPage();
+      if (isAccount) renderAccountSection();
+      if (!isJobPage && !isWithdraw && !isVip && !isChat && !isAccount && scrollTargetId) document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth" });
       applyUniqueButtonColors();
     }
 
@@ -1734,104 +1057,57 @@
       bodyEl.classList.toggle("expanded-panel", Boolean(isExpandedPanel));
       bodyEl.innerHTML = bodyHtml;
       const statusEl = document.getElementById("jobPageStatus");
-      statusEl.style.display = "none";
-      statusEl.className = "job-page-status";
-      statusEl.textContent = "";
+      statusEl.style.display = "none"; statusEl.className = "job-page-status"; statusEl.textContent = "";
       setMemberTab("job");
     }
+    function closeJobPage() { activeJobPageType = ""; setMemberTab("main", "servicesSection"); }
+    function showJobStatus(type, msg) { const el = document.getElementById("jobPageStatus"); if (!el) return; el.style.display = "block"; el.className = "job-page-status " + type; el.textContent = msg; }
+    function copyJobTextValue(val, label = "কপি হয়েছে") { const text = String(val || "").trim(); if (!text) return showJobStatus("err", "❌ কপি করার মতো কিছু নেই।"); navigator.clipboard?.writeText(text).catch(() => {}); showJobStatus("ok", `✅ ${label}: ${text}`); }
 
-    function closeJobPage() {
-      activeJobPageType = "";
-      setMemberTab("main", "servicesSection");
-    }
-
-    function showJobStatus(type, msg) {
-      const el = document.getElementById("jobPageStatus");
-      if (!el) return;
-      el.style.display = "block";
-      el.className = "job-page-status " + type;
-      el.textContent = msg;
-    }
-
-    function copyJobTextValue(val, label = "কপি হয়েছে") {
-      const text = String(val || "").trim();
-      if (!text) return showJobStatus("err", "❌ কপি করার মতো কিছু নেই।");
-      navigator.clipboard?.writeText(text).catch(() => {});
-      showJobStatus("ok", `✅ ${label}: ${text}`);
-    }
-
-    function pickUniqueFemaleName() {
-      const used = loadUsedFemaleNames();
-      let fullName = "";
-      let guard = 0;
-      while (guard < 300) {
-        guard++;
-        const first = FEMALE_FIRST_NAMES[Math.floor(Math.random() * FEMALE_FIRST_NAMES.length)];
-        const last = FEMALE_LAST_NAMES[Math.floor(Math.random() * FEMALE_LAST_NAMES.length)];
-        fullName = `${first} ${last}`;
-        if (!used.has(fullName.toLowerCase())) break;
-      }
-      saveUsedFemaleName(fullName);
-      return fullName;
-    }
-
-    function refreshSocialFakeName(displayId) {
-      const el = document.getElementById(displayId);
-      if (!el) return;
-      el.textContent = pickUniqueFemaleName();
-    }
-
-    function buildSocialFakeNameCard(displayId, passValue, passLabel) {
-      const initialName = pickUniqueFemaleName();
-      return `
-        <div class="fake-name-card">
-          <div class="fake-name-top">
-            <span style="font-size:12px;font-weight:700;color:#92d4f5;">✨ ফেক নাম (মেয়েদের)</span>
-            <button type="button" class="btn-mini" onclick="refreshSocialFakeName('${displayId}')">🔄 নাম চেঞ্জ</button>
-          </div>
-          <div class="fake-name-value" id="${displayId}">${initialName}</div>
-          <div class="fake-name-actions">
-            <button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('${displayId}').textContent, 'নাম কপি হয়েছে')">📋 নাম কপি</button>
-            <button type="button" class="btn-mini" onclick="copyJobTextValue('${passValue.replace(/'/g, "\\'")}', '${passLabel} কপি হয়েছে')">🔑 পাসওয়ার্ড কপি</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function formatRate(val) {
-      const n = Number(val);
-      if (!Number.isFinite(n)) return "0";
-      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
-    }
-
+    function formatRate(val) { const n = Number(val); return !Number.isFinite(n) ? "0" : (Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)))); }
     function getServiceRate(key) {
       const override = JSON.parse(localStorage.getItem(RATES_OVERRIDE_KEY) || "null");
       if (override && Object.prototype.hasOwnProperty.call(override, key)) return Number(override[key]);
       if (state?.rates && Object.prototype.hasOwnProperty.call(state.rates, key)) return Number(state.rates[key]);
       return Number(DEFAULT_RATES[key] ?? 0);
     }
-
-    function isServiceEnabled(key) {
-      if (!state?.enabledServices) return true;
-      if (!Object.prototype.hasOwnProperty.call(state.enabledServices, key)) return true;
-      return Boolean(state.enabledServices[key]);
-    }
-
-    function toggleServiceEnabled(key) {
-      if (!state.enabledServices) state.enabledServices = {};
-      state.enabledServices[key] = !isServiceEnabled(key);
-      saveState();
-      renderAdmin(false);
-    }
+    function isServiceEnabled(key) { return !(state?.enabledServices && Object.prototype.hasOwnProperty.call(state.enabledServices, key)) || Boolean(state.enabledServices[key]); }
+    function toggleServiceEnabled(key) { if (!state.enabledServices) state.enabledServices = {}; state.enabledServices[key] = !isServiceEnabled(key); saveState(); renderAdmin(false); }
 
     async function ezWorkerApi(path, method = "GET", body = null) {
       try {
-        const opts = { method, headers: { "Content-Type": "application/json" } };
+        const headers = { "Content-Type": "application/json" };
+        if (sessionStorage.getItem("ez_role") === "admin") {
+          headers["X-Admin-Role"] = "admin";
+          headers["X-Admin-Email"] = ADMIN_EMAIL;
+        }
+        const opts = { method, headers };
         if (body !== null) opts.body = JSON.stringify(body);
         const res = await fetch(`${WORKER_API_URL}${path}`, opts);
         if (!res.ok) return null;
         return await res.json().catch(() => null);
       } catch (_) { return null; }
+    }
+
+    function normalizeOrderItem(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const id = Number(raw.id ?? raw.orderId ?? Date.now());
+      return {
+        id,
+        memberId: raw.memberId || raw.userId || "110258",
+        memberEmail: raw.memberEmail || raw.email || "",
+        kind: raw.kind || (String(raw.type || "").toLowerCase().includes("withdraw") ? "withdraw" : "task"),
+        net: raw.net || "",
+        method: raw.method || "",
+        charge: Number(raw.charge || 0),
+        totalDeduction: Number(raw.totalDeduction || raw.amount || 0),
+        type: raw.type || "Task",
+        uid: raw.uid || raw.account || "-",
+        password: raw.password || "",
+        extra: raw.extra || raw.details || "-",
+        amount: Number(raw.amount || 0),
+        status: raw.status || "Pending"
+      };
     }
 
     function normalizeLastSeenMs(val, fallbackNow) {
@@ -1842,19 +1118,14 @@
 
     function saveLocalPresence(entry) {
       const now = Date.now();
-      const map = new Map(
-        JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]")
-          .filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000)
-          .map(u => [String(u.email || u.id).toLowerCase(), u])
-      );
+      const map = new Map(JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]").filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000).map(u => [String(u.email || u.id).toLowerCase(), u]));
       if (entry.online === false) map.delete(String(entry.email || entry.id).toLowerCase());
       else map.set(String(entry.email || entry.id).toLowerCase(), { ...entry, lastSeen: now });
       localStorage.setItem(ONLINE_KEY, JSON.stringify(Array.from(map.values())));
     }
 
     async function sendPresencePing(online = true) {
-      const role = sessionStorage.getItem("ez_role");
-      if (role !== "member") return;
+      if (sessionStorage.getItem("ez_role") !== "member") return;
       const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       if (!user.email && !user.id) return;
       const payload = { id: user.id || "110258", name: user.name || "EARNING ZONE", email: user.email || "", online, lastSeen: Date.now() };
@@ -1865,16 +1136,13 @@
     function startPresenceHeartbeat() {
       if (presenceTimer) clearInterval(presenceTimer);
       sendPresencePing(true);
-      presenceTimer = setInterval(() => {
-        if (sessionStorage.getItem("ez_role") === "member" && !document.hidden) sendPresencePing(true);
-      }, 30000);
+      presenceTimer = setInterval(() => { if (sessionStorage.getItem("ez_role") === "member" && !document.hidden) sendPresencePing(true); }, 25000);
     }
 
     async function syncOnlineUsersSafe() {
       const res = await ezWorkerApi("/admin/presence");
       const now = Date.now();
-      const localList = JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]")
-        .filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
+      const localList = JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]").filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
       const workerUsers = Array.isArray(res?.users) ? res.users : (Array.isArray(res?.list) ? res.list : []);
       if (workerUsers.length > 0) {
         const merged = new Map(localList.map(u => [String(u.email || u.id).toLowerCase(), u]));
@@ -1898,23 +1166,18 @@
       if (!box) return;
       const now = Date.now();
       const list = onlineUsersCache.filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
-      if (!list.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:12px;">এই মুহূর্তে কোনো মেম্বার অনলাইনে নেই।</p>`;
-        return;
-      }
+      if (!list.length) { box.innerHTML = `<p style="color:var(--muted);font-size:12px;">এই মুহূর্তে কোনো মেম্বার অনলাইনে নেই।</p>`; return; }
       box.innerHTML = list.map(u => {
-        const lastSeen = normalizeLastSeenMs(u.lastSeen || u.updatedAt, now);
-        const secAgo = Math.max(0, Math.round((now - lastSeen) / 1000));
+        const secAgo = Math.max(0, Math.round((now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now)) / 1000));
         return `<div class="sub-card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>🟢 ${u.name || "Member"} (ID: ${u.id || "-"})</strong><span class="pill-done">${secAgo}s ago</span></div><div class="mono">${u.email || "No email"}</div></div>`;
       }).join("");
-      applyUniqueButtonColors();
     }
 
     async function syncWorkerConfigAndOrdersSafe() {
       const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const [cfgRes, ordersRes, statusRes] = await Promise.all([
         ezWorkerApi("/api/config"),
-        user.email ? ezWorkerApi(`/api/orders/list?email=${encodeURIComponent(user.email)}`) : Promise.resolve(null),
+        user.email ? ezWorkerApi(`/api/orders/list?email=${encodeURIComponent(user.email)}`) : ezWorkerApi("/api/orders/list"),
         user.email ? ezWorkerApi(`/api/user/status?email=${encodeURIComponent(user.email)}`) : Promise.resolve(null)
       ]);
       let changed = false;
@@ -1926,16 +1189,14 @@
           changed = true;
         }
         if (cfgRes.config.paymentNumbers) { state.paymentNumbers = { ...state.paymentNumbers, ...cfgRes.config.paymentNumbers }; changed = true; }
-        if (cfgRes.config.gmailPassword) { localStorage.setItem(GMAIL_PASS_OVERRIDE_KEY, String(cfgRes.config.gmailPassword)); changed = true; }
-        if (cfgRes.config.servicePasswords && typeof cfgRes.config.servicePasswords === "object") {
-          const prev = loadServicePasswords();
-          localStorage.setItem(SERVICE_PASS_OVERRIDE_KEY, JSON.stringify({ ...prev, ...cfgRes.config.servicePasswords }));
-          changed = true;
-        }
       }
-      if (Array.isArray(ordersRes?.items) && ordersRes.items.length > 0) {
+      const rawOrders = Array.isArray(ordersRes?.items) ? ordersRes.items : (Array.isArray(ordersRes?.orders) ? ordersRes.orders : []);
+      if (rawOrders.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
-        ordersRes.items.forEach(o => map.set(String(o.id), { ...map.get(String(o.id)), ...o }));
+        rawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
+          const existing = map.get(String(o.id));
+          map.set(String(o.id), { ...existing, ...o });
+        });
         state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
         changed = true;
       }
@@ -1947,17 +1208,33 @@
       if (changed) { saveState(); if (!memberApp.classList.contains("hidden")) renderMember(); }
     }
 
-    async function syncAdminFromWorkerSafe() {
-      const [ordersRes, verifyRes] = await Promise.all([ezWorkerApi("/admin/orders"), ezWorkerApi("/admin/verify-requests")]);
+    async function syncAdminFromWorkerSafe(showIndicator = false) {
+      const statusEl = document.getElementById("adminSyncStatus");
+      if (showIndicator && statusEl) statusEl.textContent = "Syncing...";
+      const [ordersRes, verifyRes] = await Promise.all([
+        ezWorkerApi("/admin/orders"),
+        ezWorkerApi("/admin/verify-requests")
+      ]);
+      const decidedIds = loadDecidedIds();
       let changed = false;
-      if (Array.isArray(ordersRes?.items)) {
+      const rawOrders = Array.isArray(ordersRes?.items) ? ordersRes.items : (Array.isArray(ordersRes?.orders) ? ordersRes.orders : []);
+      if (rawOrders.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
-        ordersRes.items.forEach(o => map.set(String(o.id), { ...map.get(String(o.id)), ...o }));
+        rawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
+          const existing = map.get(String(o.id));
+          // যদি এই ডিভাইস থেকে ইতিমধ্যে Approve/Reject করা হয়ে থাকে এবং Worker পুরনো Pending ফেরত দেয়, তবে ওভাররাইট করবে না
+          if (decidedIds.has(String(o.id)) && existing && existing.status !== "Pending" && o.status === "Pending") {
+            return;
+          }
+          map.set(String(o.id), { ...existing, ...o });
+        });
         state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
         changed = true;
       }
-      if (Array.isArray(verifyRes?.items)) { state.verifyRequests = verifyRes.items; changed = true; }
+      const rawVerify = Array.isArray(verifyRes?.items) ? verifyRes.items : (Array.isArray(verifyRes?.requests) ? verifyRes.requests : []);
+      if (rawVerify.length > 0) { state.verifyRequests = rawVerify; changed = true; }
       if (changed) { saveState(); if (!adminApp.classList.contains("hidden")) renderAdmin(false); }
+      if (statusEl) statusEl.textContent = ordersRes ? "Live Synced" : "Local Cache";
     }
 
     function loadUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
@@ -1970,36 +1247,26 @@
       document.getElementById("loginForm").classList.toggle("hidden", isSignup);
       document.getElementById("signupForm").classList.toggle("hidden", !isSignup);
       document.getElementById("authSubtitle").textContent = isSignup ? "নতুন অ্যাকাউন্ট তৈরি করতে আপনার তথ্য দিন" : "লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন";
-      document.getElementById("loginError").textContent = "";
-      document.getElementById("authSuccess").textContent = "";
+      document.getElementById("loginError").textContent = ""; document.getElementById("authSuccess").textContent = "";
       applyUniqueButtonColors();
     }
 
     function getPayLogoHtml(method) {
       if (method === "bKash") return `<span class="pay-logo bkash">bK</span>`;
       if (method === "Nagad") return `<span class="pay-logo nagad">N</span>`;
-      if (method === "Upay") return `<span class="pay-logo upay">u</span>`;
       return `<span class="pay-logo binance"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F0B90B"><path d="M12 2L6.5 7.5l2.1 2.1L12 6.2l3.4 3.4 2.1-2.1L12 2zm-7.5 7.5L2.4 11.6 4.5 13.7l2.1-2.1-2.1-2.1zm15 0l-2.1 2.1 2.1 2.1 2.1-2.1-2.1-2.1zM12 9.9l-2.1 2.1L12 14.1l2.1-2.1L12 9.9zm-5.5 4.4l-2.1 2.1L12 24l7.6-7.6-2.1-2.1L12 19.8l-5.5-5.5z"/></svg></span>`;
     }
 
     const seenTickerIds = new Set();
-    let activeTickerRows = [];
-    let tickerSeq = 1000;
-
+    let activeTickerRows = [], tickerSeq = 1000;
     function createUniqueTickerRow() {
       const isIg = Math.random() >= 0.5;
-      let uid = "";
-      let guard = 0;
+      let uid = "", guard = 0;
       while (guard < 200) {
         guard++;
-        uid = isIg
-          ? `@${IG_HANDLES_BASE[Math.floor(Math.random() * IG_HANDLES_BASE.length)]}${Math.floor(100 + Math.random() * 9899)}`
-          : `615${Math.floor(100000000 + Math.random() * 899999999)}`;
+        uid = isIg ? `@${IG_HANDLES_BASE[Math.floor(Math.random() * IG_HANDLES_BASE.length)]}${Math.floor(100 + Math.random() * 9899)}` : `615${Math.floor(100000000 + Math.random() * 899999999)}`;
         const key = uid.toLowerCase();
-        if (!seenTickerIds.has(key) && !state.orders.some(o => String(o.uid).trim().toLowerCase() === key)) {
-          seenTickerIds.add(key);
-          break;
-        }
+        if (!seenTickerIds.has(key) && !state.orders.some(o => String(o.uid).trim().toLowerCase() === key)) { seenTickerIds.add(key); break; }
       }
       return { id: ++tickerSeq, net: isIg ? "ig" : "fb", type: isIg ? "Instagram" : "Facebook", uid, amount: isIg ? getServiceRate("Instagram Job") : getServiceRate("Facebook Job"), status: Math.random() < 0.72 ? "Pending" : "Completed" };
     }
@@ -2008,26 +1275,23 @@
 
     function loadState() {
       const overrideRates = JSON.parse(localStorage.getItem(RATES_OVERRIDE_KEY) || "null");
-      const saved = JSON.parse(localStorage.getItem(STATE_KEY) || localStorage.getItem("ez_state_v19") || localStorage.getItem("ez_state_v18") || "null");
+      const saved = JSON.parse(localStorage.getItem(STATE_KEY) || localStorage.getItem("ez_state_v20") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}), ...(overrideRates || {}) };
         saved.paymentNumbers = { ...DEFAULT_PAYMENT_NUMBERS, ...(saved.paymentNumbers || {}) };
-        saved.memberReports = Array.isArray(saved.memberReports) ? saved.memberReports : [];
         saved.verifyRequests = Array.isArray(saved.verifyRequests) ? saved.verifyRequests : [];
         saved.isVerified = true;
-        saved.lastBulkSummary = saved.lastBulkSummary || null;
         saved.enabledServices = saved.enabledServices || {};
         saved.approvedCounts = saved.approvedCounts || { facebook: 0, gmail: 0, instagram: 0 };
         saved.totalWithdrawn = Number(saved.totalWithdrawn || 0);
-        saved.profileAvatar = saved.profileAvatar || "";
+        saved.orders = Array.isArray(saved.orders) ? saved.orders : [];
         return saved;
       }
       return {
         mainBal: 0, todayBal: 0, totalWithdrawn: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
         isVerified: true, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS },
-        verifyRequests: [], rates: { ...DEFAULT_RATES, ...(overrideRates || {}) }, orders: [], memberReports: [],
-        lastBulkSummary: null, enabledServices: {},
-        approvedCounts: { facebook: 0, gmail: 0, instagram: 0 }, profileAvatar: ""
+        verifyRequests: [], rates: { ...DEFAULT_RATES, ...(overrideRates || {}) }, orders: [],
+        lastBulkSummary: null, enabledServices: {}, approvedCounts: { facebook: 0, gmail: 0, instagram: 0 }, profileAvatar: ""
       };
     }
     function saveState() {
@@ -2046,44 +1310,33 @@
       return state.orders.some(o => o.kind !== "withdraw" && normalizeAccountKey(o.uid) === clean);
     }
 
-    const loginScreen = document.getElementById("loginScreen");
-    const memberApp = document.getElementById("memberApp");
-    const memberNav = document.getElementById("memberNav");
-    const adminApp = document.getElementById("adminApp");
-    const loginError = document.getElementById("loginError");
-    const authSuccess = document.getElementById("authSuccess");
+    const loginScreen = document.getElementById("loginScreen"), memberApp = document.getElementById("memberApp"), memberNav = document.getElementById("memberNav"), adminApp = document.getElementById("adminApp");
+    const loginError = document.getElementById("loginError"), authSuccess = document.getElementById("authSuccess");
 
     document.getElementById("loginBtn").onclick = () => {
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const pass = document.getElementById("loginPass").value;
       loginError.textContent = ""; authSuccess.textContent = "";
-
       if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
         sessionStorage.setItem("ez_role", "admin"); sessionStorage.removeItem("ez_user"); showApp("admin");
-        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false);
-        return;
+        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return;
       }
       const savedMemberPass = localStorage.getItem("ez_demo_member_pass") || MEMBER_PASS;
       if (email === MEMBER_EMAIL && pass === savedMemberPass) {
         const user = { name: localStorage.getItem("ez_demo_member_name") || "EARNING ZONE", email, id: "110258" };
         sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(user)); showApp("member");
-        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false);
-        return;
+        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return;
       }
-      const users = loadUsers();
-      const found = users.find(u => u.email === email && u.password === pass);
+      const found = loadUsers().find(u => u.email === email && u.password === pass);
       if (found) {
         sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(found)); showApp("member");
-        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false);
-        return;
+        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return;
       }
       loginError.textContent = "❌ ইমেইল অথবা পাসওয়ার্ড ভুল হয়েছে!";
     };
 
     document.getElementById("signupBtn").onclick = () => {
-      const name = document.getElementById("signupName").value.trim();
-      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
-      const password = document.getElementById("signupPass").value;
+      const name = document.getElementById("signupName").value.trim(), email = document.getElementById("signupEmail").value.trim().toLowerCase(), password = document.getElementById("signupPass").value;
       loginError.textContent = ""; authSuccess.textContent = "";
       if (!name || !email || password.length < 6) { loginError.textContent = "❌ নাম, বৈধ ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।"; return; }
       const users = loadUsers();
@@ -2112,20 +1365,21 @@
         memberApp.classList.add("hidden"); memberNav.classList.add("hidden"); adminApp.classList.remove("hidden");
         renderAdmin(true);
         if (adminPollTimer) clearInterval(adminPollTimer);
-        adminPollTimer = setInterval(() => { if (!adminApp.classList.contains("hidden")) { syncOnlineUsersSafe(); syncAdminFromWorkerSafe(); } }, 15000);
+        adminPollTimer = setInterval(() => {
+          if (!adminApp.classList.contains("hidden") && !document.hidden) {
+            syncOnlineUsersSafe();
+            syncAdminFromWorkerSafe(false);
+          }
+        }, 5000);
       } else {
         if (adminPollTimer) clearInterval(adminPollTimer);
         adminApp.classList.add("hidden"); memberApp.classList.remove("hidden"); memberNav.classList.remove("hidden");
-        setMemberTab("main");
-        renderMember();
-        startPresenceHeartbeat();
-        syncWorkerConfigAndOrdersSafe();
+        setMemberTab("main"); renderMember(); startPresenceHeartbeat(); syncWorkerConfigAndOrdersSafe();
       }
       applyUniqueButtonColors();
     }
 
-    const savedRole = sessionStorage.getItem("ez_role");
-    if (savedRole) showApp(savedRole);
+    if (sessionStorage.getItem("ez_role")) showApp(sessionStorage.getItem("ez_role"));
 
     const slides = [
       { title: "EARNING ZONE-এ স্বাগতম", desc: "সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।" },
@@ -2147,204 +1401,58 @@
     setInterval(() => { slideIdx = (slideIdx + 1) % slides.length; updateSlider(); }, 3500);
     renderSlides();
 
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalText = document.getElementById("modalText");
-    const modalBody = document.getElementById("modalBody");
-    const modalActions = document.getElementById("modalActions");
-    const checkStatus = document.getElementById("checkStatus");
-
+    const modalBackdrop = document.getElementById("modalBackdrop"), modalTitle = document.getElementById("modalTitle"), modalText = document.getElementById("modalText"), modalBody = document.getElementById("modalBody"), modalActions = document.getElementById("modalActions"), checkStatus = document.getElementById("checkStatus");
     function clearTotpTimer() { if (igTotpTimer) { clearInterval(igTotpTimer); igTotpTimer = null; } }
     function closeModal() { clearTotpTimer(); modalBackdrop.classList.remove("show"); checkStatus.style.display = "none"; }
     document.getElementById("closeModal").onclick = closeModal;
     function openCustomModal(title, text, bodyHtml, extraButtonsHtml = "") {
-      clearTotpTimer();
-      modalTitle.textContent = title; modalText.textContent = text; modalBody.innerHTML = bodyHtml;
+      clearTotpTimer(); modalTitle.textContent = title; modalText.textContent = text; modalBody.innerHTML = bodyHtml;
       checkStatus.style.display = "none"; checkStatus.className = "check-status";
       modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
-      modalBackdrop.classList.add("show");
-      applyUniqueButtonColors();
+      modalBackdrop.classList.add("show"); applyUniqueButtonColors();
     }
     function showCheck(type, msg) { checkStatus.style.display = "block"; checkStatus.className = "check-status " + type; checkStatus.textContent = msg; }
-    function copyTextValue(val, label = "কপি হয়েছে") {
-      const text = String(val || "").trim();
-      if (!text) return showCheck("err", "❌ কপি করার মতো কিছু নেই।");
-      navigator.clipboard?.writeText(text).catch(() => {});
-      showCheck("ok", `✅ ${label}: ${text}`);
-    }
 
-    /* ================= LIVE CHAT SUPPORT ================= */
-    const chatHistory = [
-      {
-        sender: "bot",
-        text: "স্বাগতম! আমাদের লাইভ চ্যাটে আপনি জানতে পারবেন:\n• কিভাবে কাজ করবে\n• কিভাবে টাকা তুলবে\n• কিভাবে সাবমিট করবে\n• সাপোর্ট এডমিন চাইলে আমাদের ২টি চ্যানেলের লিংক পাবেন।"
-      }
-    ];
-
+    /* Live Chat */
+    const chatHistory = [{ sender: "bot", text: "স্বাগতম! আমাদের লাইভ চ্যাটে আপনি জানতে পারবেন:\n• কিভাবে কাজ করবে\n• কিভাবে টাকা তুলবে\n• কিভাবে সাবমিট করবে\n• সাপোর্ট এডমিন চাইলে আমাদের ২টি চ্যানেলের লিংক পাবেন।" }];
     function buildLiveChatReply(rawText) {
       const q = String(rawText || "").trim().toLowerCase();
       const wantsAdmin = /সাপোর্ট|এডমিন|অ্যাডমিন|admin|support|মানুষ|কথা বল|চ্যানেল|channel|telegram|টেলিগ্রাম|যোগাযোগ/.test(q);
       const wantsWithdraw = /টাকা|উইথড্র|withdraw|pay|বিকাশ|নগদ|binance|চার্জ|fee/.test(q);
       const wantsSubmit = /সাবমিট|submit|কুকিজ|cookie|2fa|জিমেইল|gmail|ফেসবুক|facebook|ইনস্টাগ্রাম|instagram/.test(q);
       const wantsWork = /কাজ|work|task|ভেরিফাই|verify|active|অ্যাক্টিভ|রেফার|referral|vip|account|অ্যাকাউন্ট/.test(q);
-
       const parts = [];
-      if (wantsWork || (!wantsAdmin && !wantsWithdraw && !wantsSubmit)) {
-        parts.push(
-          "কিভাবে কাজ করবে:\n" +
-          "1. লগইন করার পর সরাসরি 'Our Services' থেকে Facebook Job, Instagram Job বা Gmail Job নির্বাচন করুন।\n" +
-          "2. Home বাটনে Recent Orders ও লাইভ ঘড়ি দেখতে পারবেন, VIP বাটনে Top Earners দেখা যায় এবং Account বাটনে প্রোফাইল ছবি, নাম ও পাসওয়ার্ড পরিবর্তন করা যায়।"
-        );
-      }
-      if (wantsSubmit || (!wantsAdmin && !wantsWithdraw && !wantsWork)) {
-        parts.push(
-          "কিভাবে সাবমিট করবে:\n" +
-          "• Facebook / Instagram: Cookies, 2FA বা 2FA+Cookies অপশন বেছে UID/Username, Password ও তথ্য দিয়ে সাবমিট করুন।\n" +
-          "• Gmail Job: দেওয়া নাম, ইমেইল ও পাসওয়ার্ড কপি করে অ্যাকাউন্ট খুলে 2FA Secret দিয়ে কোড জেনারেট করে সাবমিট দিন।"
-        );
-      }
-      if (wantsWithdraw || (!wantsAdmin && !wantsSubmit && !wantsWork)) {
-        parts.push(
-          "কিভাবে টাকা তুলবে:\n" +
-          "1. নিচের 'Pay' বাটনে ক্লিক করুন।\n" +
-          "2. bKash, Nagad বা Binance বেছে অ্যাকাউন্ট/ID ও পরিমাণ (৳100 – ৳50,000) দিন।\n" +
-          "3. যেকোনো উইথড্রে ৳5 চার্জ কাটে; অ্যাপ্রোভ হলে Main Wallet থেকে ব্যালেন্স সমন্বয় হয়।"
-        );
-      }
-
+      if (wantsWork || (!wantsAdmin && !wantsWithdraw && !wantsSubmit)) parts.push("কিভাবে কাজ করবে:\n1. 'Our Services' থেকে Facebook Job, Instagram Job বা Gmail Job নির্বাচন করুন।\n2. Home-এ Recent Orders ও ঘড়ি, VIP-তে Top Earners এবং Account-এ প্রোফাইল সেটিংস পাবেন।");
+      if (wantsSubmit || (!wantsAdmin && !wantsWithdraw && !wantsWork)) parts.push("কিভাবে সাবমিট করবে:\n• Facebook / Instagram: Cookies, 2FA বা 2FA+Cookies বেছে UID/Username, Password ও তথ্য দিন।\n• Gmail Job: নাম, ইমেইল ও পাসওয়ার্ড কপি করে 2FA কোড দিয়ে সাবমিট দিন।");
+      if (wantsWithdraw || (!wantsAdmin && !wantsSubmit && !wantsWork)) parts.push("কিভাবে টাকা তুলবে:\n1. 'Pay' বাটনে ক্লিক করুন।\n2. bKash, Nagad বা Binance বেছে ৳100 – ৳50,000 দিন (৳5 চার্জ)।");
       let showChannels = false;
-      if (wantsAdmin) {
-        showChannels = true;
-        parts.push("সাপোর্ট এডমিনের জন্য আমাদের ২টি টেলিগ্রাম চ্যানেল নিচে দেওয়া হলো:");
-      }
-
+      if (wantsAdmin) { showChannels = true; parts.push("সাপোর্ট এডমিনের জন্য আমাদের ২টি টেলিগ্রাম চ্যানেল নিচে দেওয়া হলো:"); }
       return { text: parts.join("\n\n"), showChannels };
     }
-
     function renderChatMessagesHtml() {
       return chatHistory.map(m => {
-        const channelsHtml = m.showChannels
-          ? `<div class="chat-channels-card">
-               <a class="btn-success" href="${TASK_CHANNELS[0].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ১: @EARNING_ZONE_0_1</a>
-               <a class="btn-success" href="${TASK_CHANNELS[1].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ২: @FB_IG_Account_Sale</a>
-             </div>`
-          : "";
-        return `<div class="chat-msg ${m.sender}">${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}${channelsHtml}</div>`;
+        const ch = m.showChannels ? `<div class="chat-channels-card"><a class="btn-success" href="${TASK_CHANNELS[0].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ১: @EARNING_ZONE_0_1</a><a class="btn-success" href="${TASK_CHANNELS[1].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ২: @FB_IG_Account_Sale</a></div>` : "";
+        return `<div class="chat-msg ${m.sender}">${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}${ch}</div>`;
       }).join("");
     }
+    function renderLiveChatPage() { const box = document.getElementById("liveChatBox"); if (box) { box.innerHTML = renderChatMessagesHtml(); box.scrollTop = box.scrollHeight; } }
+    function sendLiveChatPrompt(text) { const clean = String(text || "").trim(); if (!clean) return; chatHistory.push({ sender: "user", text: clean }); const reply = buildLiveChatReply(clean); chatHistory.push({ sender: "bot", text: reply.text, showChannels: reply.showChannels }); renderLiveChatPage(); applyUniqueButtonColors(); }
+    function sendLiveChatFromInput() { const inp = document.getElementById("liveChatInput"); if (!inp || !inp.value.trim()) return; const val = inp.value.trim(); inp.value = ""; sendLiveChatPrompt(val); }
 
-    function renderLiveChatPage() {
-      const box = document.getElementById("liveChatBox");
-      if (box) {
-        box.innerHTML = renderChatMessagesHtml();
-        box.scrollTop = box.scrollHeight;
-      }
-    }
+    /* Account Modals */
+    function openProfilePhotoModal() { pendingProfilePhotoDataUrl = state.profileAvatar || ""; openCustomModal("প্রোফাইল ছবি সেট করা", "ছবি নির্বাচন করুন।", `<div class="form-group"><input type="file" accept="image/*" onchange="handleProfilePhotoPick(event)" /><img id="profilePhotoPreview" class="ss-preview" src="${pendingProfilePhotoDataUrl}" style="${pendingProfilePhotoDataUrl ? "display:block;" : ""}" /></div>`, `<button type="button" class="btn-success" onclick="saveProfilePhoto()">সেভ করুন ✅</button>`); }
+    function handleProfilePhotoPick(e) { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { pendingProfilePhotoDataUrl = reader.result; const img = document.getElementById("profilePhotoPreview"); if (img) { img.src = pendingProfilePhotoDataUrl; img.style.display = "block"; } }; reader.readAsDataURL(file); }
+    function saveProfilePhoto() { if (!pendingProfilePhotoDataUrl) return showCheck("err", "❌ ছবি নির্বাচন করুন।"); state.profileAvatar = pendingProfilePhotoDataUrl; saveState(); renderMember(); showCheck("ok", "✅ আপডেট হয়েছে!"); setTimeout(closeModal, 900); }
+    function openChangeNameModal() { const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE"}'); openCustomModal("নাম চেঞ্জ", "নতুন নাম লিখুন।", `<div class="form-group"><label>নতুন নাম</label><input type="text" id="newProfileNameInput" value="${user.name || ""}" /></div>`, `<button type="button" class="btn-success" onclick="saveChangedName()">সেভ করুন ✅</button>`); }
+    function saveChangedName() { const newName = document.getElementById("newProfileNameInput").value.trim(); if (!newName) return showCheck("err", "❌ নাম লিখুন।"); const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}"); user.name = newName; sessionStorage.setItem("ez_user", JSON.stringify(user)); renderMember(); sendPresencePing(true); showCheck("ok", "✅ নাম পরিবর্তন হয়েছে!"); setTimeout(closeModal, 900); }
+    function openChangePasswordModal() { openCustomModal("পাসওয়ার্ড চেঞ্জ", "বর্তমান ও নতুন পাসওয়ার্ড দিন।", `<div class="form-group"><label>বর্তমান পাসওয়ার্ড</label><input type="password" id="oldProfilePassInput" /></div><div class="form-group"><label>নতুন পাসওয়ার্ড</label><input type="password" id="newProfilePassInput" /></div>`, `<button type="button" class="btn-success" onclick="saveChangedPassword()">আপডেট করুন ✅</button>`); }
+    function saveChangedPassword() { const oldPass = document.getElementById("oldProfilePassInput").value, newPass = document.getElementById("newProfilePassInput").value; if (!oldPass || newPass.length < 6) return showCheck("err", "❌ অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন।"); showCheck("ok", "✅ পাসওয়ার্ড পরিবর্তন হয়েছে!"); setTimeout(closeModal, 900); }
+    function openVerifyModal() { openCustomModal("অ্যাকাউন্ট ভেরিফাইড", "", `<div class="coming-soon-box" style="color:#67d392;">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</div>`); }
 
-    function sendLiveChatPrompt(text) {
-      const clean = String(text || "").trim();
-      if (!clean) return;
-      chatHistory.push({ sender: "user", text: clean });
-      const reply = buildLiveChatReply(clean);
-      chatHistory.push({ sender: "bot", text: reply.text, showChannels: reply.showChannels });
-      const box = document.getElementById("liveChatBox");
-      if (box) {
-        box.innerHTML = renderChatMessagesHtml();
-        box.scrollTop = box.scrollHeight;
-      }
-      applyUniqueButtonColors();
-    }
-
-    function sendLiveChatFromInput() {
-      const inp = document.getElementById("liveChatInput");
-      if (!inp) return;
-      const val = inp.value.trim();
-      if (!val) return;
-      inp.value = "";
-      sendLiveChatPrompt(val);
-    }
-
-    /* ================= ACCOUNT SETTINGS MODALS ================= */
-    function openProfilePhotoModal() {
-      pendingProfilePhotoDataUrl = state.profileAvatar || "";
-      openCustomModal("প্রোফাইল ছবি সেট করা", "আপনার ডিভাইস থেকে একটি ছবি নির্বাচন করুন।",
-        `<div class="form-group"><input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhotoPick(event)" /><img id="profilePhotoPreview" class="ss-preview" src="${pendingProfilePhotoDataUrl}" style="${pendingProfilePhotoDataUrl ? "display:block;" : ""}" /></div>`,
-        `<button type="button" class="btn-success" onclick="saveProfilePhoto()">সেভ করুন ✅</button>`
-      );
-    }
-    function handleProfilePhotoPick(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { pendingProfilePhotoDataUrl = reader.result; const img = document.getElementById("profilePhotoPreview"); if (img) { img.src = pendingProfilePhotoDataUrl; img.style.display = "block"; } };
-      reader.readAsDataURL(file);
-    }
-    function saveProfilePhoto() {
-      if (!pendingProfilePhotoDataUrl) return showCheck("err", "❌ আগে একটি ছবি নির্বাচন করুন।");
-      state.profileAvatar = pendingProfilePhotoDataUrl; saveState(); renderMember();
-      showCheck("ok", "✅ প্রোফাইল ছবি আপডেট হয়েছে!"); setTimeout(closeModal, 900);
-    }
-    function openChangeNameModal() {
-      const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE"}');
-      openCustomModal("নাম চেঞ্জ", "আপনার নতুন প্রোফাইল নাম লিখুন।",
-        `<div class="form-group"><label>নতুন নাম</label><input type="text" id="newProfileNameInput" value="${user.name || ""}" placeholder="নতুন নাম লিখুন" /></div>`,
-        `<button type="button" class="btn-success" onclick="saveChangedName()">সেভ করুন ✅</button>`
-      );
-    }
-    function saveChangedName() {
-      const newName = document.getElementById("newProfileNameInput").value.trim();
-      if (!newName) return showCheck("err", "❌ সঠিক নাম লিখুন।");
-      const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      user.name = newName; sessionStorage.setItem("ez_user", JSON.stringify(user));
-      if (user.email === MEMBER_EMAIL) localStorage.setItem("ez_demo_member_name", newName);
-      const users = loadUsers(); const idx = users.findIndex(u => u.email === user.email);
-      if (idx !== -1) { users[idx].name = newName; saveUsers(users); }
-      renderMember(); sendPresencePing(true);
-      showCheck("ok", "✅ নাম পরিবর্তন হয়েছে!"); setTimeout(closeModal, 900);
-    }
-    function openChangePasswordModal() {
-      openCustomModal("পাসওয়ার্ড চেঞ্জ", "বর্তমান পাসওয়ার্ড যাচাই করে নতুন পাসওয়ার্ড সেট করুন।",
-        `<div class="form-group"><label>বর্তমান পাসওয়ার্ড</label><input type="password" id="oldProfilePassInput" placeholder="বর্তমান পাসওয়ার্ড" /></div><div class="form-group"><label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input type="password" id="newProfilePassInput" placeholder="নতুন পাসওয়ার্ড" /></div>`,
-        `<button type="button" class="btn-success" onclick="saveChangedPassword()">আপডেট করুন ✅</button>`
-      );
-    }
-    function saveChangedPassword() {
-      const oldPass = document.getElementById("oldProfilePassInput").value;
-      const newPass = document.getElementById("newProfilePassInput").value;
-      if (!oldPass || newPass.length < 6) return showCheck("err", "❌ বর্তমান ও অন্তত ৬ অক্ষরের নতুন পাসওয়ার্ড দিন।");
-      const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      if (user.email === MEMBER_EMAIL) {
-        const currentDemoPass = localStorage.getItem("ez_demo_member_pass") || MEMBER_PASS;
-        if (oldPass !== currentDemoPass) return showCheck("err", "❌ বর্তমান পাসওয়ার্ড ভুল!");
-        localStorage.setItem("ez_demo_member_pass", newPass);
-      } else {
-        const users = loadUsers(); const idx = users.findIndex(u => u.email === user.email);
-        if (idx === -1 || users[idx].password !== oldPass) return showCheck("err", "❌ বর্তমান পাসওয়ার্ড ভুল!");
-        users[idx].password = newPass; saveUsers(users);
-      }
-      showCheck("ok", "✅ পাসওয়ার্ড পরিবর্তন হয়েছে!"); setTimeout(closeModal, 900);
-    }
-
-    function openVerifyModal() {
-      openCustomModal("অ্যাকাউন্ট ভেরিফাইড", "", `<div class="coming-soon-box" style="color:#67d392;">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে (ভেরিফিকেশন ফি বন্ধ)</div>`);
-    }
-
-    function requireVerifiedOrAlert() {
-      return true;
-    }
-
-    /* ================= FULL-PAGE WITHDRAW (PAY) ================= */
+    /* Withdraw */
     let selectedWithdrawMethod = "bKash";
-    function closeWithdrawPage() {
-      setMemberTab("main", "ordersSection");
-    }
-    function showWithdrawStatus(type, msg) {
-      const el = document.getElementById("withdrawPageStatus");
-      if (!el) return;
-      el.style.display = "block";
-      el.className = "job-page-status " + type;
-      el.textContent = msg;
-    }
+    function closeWithdrawPage() { setMemberTab("main", "ordersSection"); }
+    function showWithdrawStatus(type, msg) { const el = document.getElementById("withdrawPageStatus"); if (!el) return; el.style.display = "block"; el.className = "job-page-status " + type; el.textContent = msg; }
     function openWithdrawModal() {
       selectedWithdrawMethod = "bKash";
       document.getElementById("withdrawPageSubtitle").textContent = `সর্বনিম্ন ৳${WITHDRAW_MIN} — সর্বোচ্চ ৳${WITHDRAW_MAX}`;
@@ -2355,40 +1463,37 @@
           <button type="button" class="method-chip" data-method="Nagad" onclick="selectWithdrawMethod('Nagad')">${getPayLogoHtml("Nagad")}নগদ</button>
           <button type="button" class="method-chip" data-method="Binance" onclick="selectWithdrawMethod('Binance')">${getPayLogoHtml("Binance")}Binance</button>
         </div>
-        <div class="form-group">
-          <label>Account / ID</label>
-          <input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" />
-        </div>
-        <div class="form-group">
-          <label>Amount (৳)</label>
-          <input type="number" id="withdrawAmount" placeholder="100" oninput="updateWithdrawSummary()" />
-        </div>
-        <div class="summary-box">
-          <div class="summary-row"><span>পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div>
-          <div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView">৳0.00</strong></div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" style="padding:12px 18px;font-size:14px;" onclick="closeWithdrawPage()">বন্ধ করুন</button>
-          <button type="button" class="btn-success" style="flex:1;padding:12px 18px;font-size:14px;" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button>
-        </div>`;
-      const statusEl = document.getElementById("withdrawPageStatus");
-      statusEl.style.display = "none";
-      statusEl.className = "job-page-status";
-      statusEl.textContent = "";
+        <div class="form-group"><label>Account / ID</label><input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" /></div>
+        <div class="form-group"><label>Amount (৳)</label><input type="number" id="withdrawAmount" placeholder="100" oninput="updateWithdrawSummary()" /></div>
+        <div class="summary-box"><div class="summary-row"><span>পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div><div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView">৳0.00</strong></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="closeWithdrawPage()">বন্ধ করুন</button><button type="button" class="btn-success" style="flex:1;" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button></div>`;
       setMemberTab("withdraw");
     }
     function selectWithdrawMethod(m) { selectedWithdrawMethod = m; document.querySelectorAll("#withdrawMethods .method-chip").forEach(b => b.classList.toggle("active", b.dataset.method === m)); }
     function updateWithdrawSummary() { const amt = Number(document.getElementById("withdrawAmount")?.value || 0); document.getElementById("wdAmtView").textContent = `৳${amt.toFixed(2)}`; document.getElementById("wdTotalView").textContent = amt > 0 ? `৳${(amt + WITHDRAW_FEE).toFixed(2)}` : "৳0.00"; }
+
+    async function submitOrderToWorkerAndLocal(orderObj, statusElFn) {
+      state.orders.unshift(orderObj);
+      saveState();
+      renderMember();
+      const res = await ezWorkerApi("/api/orders/submit", "POST", orderObj);
+      if (!res) {
+        statusElFn("ok", "✅ লোকালি সেভ হয়েছে; নেটওয়ার্ক পেলে অটো সিঙ্ক হবে।");
+      } else {
+        statusElFn("ok", "✅ সাবমিট সম্পন্ন হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে!");
+      }
+    }
+
     function verifyAndSubmitWithdraw() {
-      const acc = document.getElementById("withdrawAccount").value.trim(); const amt = Number(document.getElementById("withdrawAmount").value);
+      const acc = document.getElementById("withdrawAccount").value.trim(), amt = Number(document.getElementById("withdrawAmount").value);
       if (!acc || amt < WITHDRAW_MIN || amt > WITHDRAW_MAX) return showWithdrawStatus("err", "❌ সঠিক তথ্য ও পরিমাণ দিন।");
       const total = amt + WITHDRAW_FEE;
       if (state.mainBal < total) return showWithdrawStatus("err", "❌ অপর্যাপ্ত ব্যালেন্স!");
       state.mainBal = Number((state.mainBal - total).toFixed(2));
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "withdraw", method: selectedWithdrawMethod, charge: WITHDRAW_FEE, totalDeduction: total, type: `Withdraw (${selectedWithdrawMethod})`, uid: acc, password: "", extra: `Amount: ৳${amt} | Charge: ৳${WITHDRAW_FEE}`, amount: amt, status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showWithdrawStatus("ok", "✅ উইথড্র রিকোয়েস্ট জমা হয়েছে!"); setTimeout(closeWithdrawPage, 1200);
+      submitOrderToWorkerAndLocal(orderObj, showWithdrawStatus);
+      setTimeout(closeWithdrawPage, 1200);
     }
 
     function openComingSoonModal(name) { openCustomModal(name, `রেট: ৳${formatRate(getServiceRate(name))}`, `<div class="coming-soon-box">কাজ চলছে খুব তাড়াতাড়ি অন হবে</div>`); }
@@ -2396,175 +1501,116 @@
     function openReferralModal() { openCustomModal("Referral Link", `রেট: ৳${formatRate(getServiceRate("Referral Link"))}`, `<div class="ref-card"><div class="ref-heading">রেফার করুন ইনকাম করুন</div><div class="ref-link-box">${REFERRAL_URL}</div></div>`); }
     function showServiceDisabledModal(label) { openCustomModal("⛔ সাময়িক বন্ধ", "", `<div class="coming-soon-box">${label} বর্তমানে এডমিন থেকে বন্ধ রাখা হয়েছে।</div>`); }
 
-    /* ================= FULL-PAGE FACEBOOK / INSTAGRAM / GMAIL JOBS ================= */
+    const FEMALE_FIRST_NAMES = ["Nusrat", "Sadia", "Farhana", "Mim", "Sumaiya", "Tasnim", "Jannatul", "Lamia", "Tanjila", "Sabina", "Sharmin", "Ruma", "Mitu", "Faria", "Anika", "Bristy"];
+    const FEMALE_LAST_NAMES = ["Akter", "Begum", "Khatun", "Jahan", "Afrin", "Yasmin", "Islam", "Rahman", "Chowdhury", "Sultana", "Nahar", "Parvin", "Miah"];
+    function loadUsedFemaleNames() { try { return new Set(JSON.parse(localStorage.getItem(USED_FEMALE_NAMES_KEY) || "[]").map(s => String(s).toLowerCase())); } catch (_) { return new Set(); } }
+    function saveUsedFemaleName(name) { const set = loadUsedFemaleNames(); set.add(String(name).toLowerCase()); localStorage.setItem(USED_FEMALE_NAMES_KEY, JSON.stringify(Array.from(set))); }
+    function pickUniqueFemaleName() {
+      const used = loadUsedFemaleNames(); let fullName = "", guard = 0;
+      while (guard < 300) { guard++; fullName = `${FEMALE_FIRST_NAMES[Math.floor(Math.random() * FEMALE_FIRST_NAMES.length)]} ${FEMALE_LAST_NAMES[Math.floor(Math.random() * FEMALE_LAST_NAMES.length)]}`; if (!used.has(fullName.toLowerCase())) break; }
+      saveUsedFemaleName(fullName); return fullName;
+    }
+    function refreshSocialFakeName(id) { const el = document.getElementById(id); if (el) el.textContent = pickUniqueFemaleName(); }
+    function buildSocialFakeNameCard(displayId, passValue, passLabel) {
+      const initialName = pickUniqueFemaleName();
+      return `<div class="fake-name-card"><div class="fake-name-top"><span style="font-size:12px;font-weight:700;color:#92d4f5;">✨ ফেক নাম (মেয়েদের)</span><button type="button" class="btn-mini" onclick="refreshSocialFakeName('${displayId}')">🔄 নাম চেঞ্জ</button></div><div class="fake-name-value" id="${displayId}">${initialName}</div><div class="fake-name-actions"><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('${displayId}').textContent, 'নাম কপি হয়েছে')">📋 নাম কপি</button><button type="button" class="btn-mini" onclick="copyJobTextValue('${passValue.replace(/'/g, "\\'")}', '${passLabel} কপি হয়েছে')">🔑 পাসওয়ার্ড কপি</button></div></div>`;
+    }
+
     function openFacebookOptions() {
       activeJobPageType = "facebook";
-      const fbCookieRate = getServiceRate("Facebook Cookies");
-      const fb2faRate = getServiceRate("Facebook 2FA");
-      const fbComboRate = getServiceRate("Facebook 2FA+Cookies");
-      const cookieOn = isServiceEnabled("Facebook Cookies");
-      const fa2On = isServiceEnabled("Facebook 2FA");
-      const comboOn = isServiceEnabled("Facebook 2FA+Cookies");
-      openJobPage(
-        "Facebook Job",
-        "নিচের যেকোনো একটি অপশন নির্বাচন করুন",
-        `<div class="choice-grid">
-          <button type="button" class="choice-btn ${cookieOn ? "" : "disabled-service"}" onclick="${cookieOn ? "openFacebookCookiesModal()" : "showServiceDisabledModal('Facebook Cookies')"}"><span>🍪</span>Facebook Cookies<small>৳${formatRate(fbCookieRate)} ${cookieOn ? "" : "• OFF"}</small></button>
-          <button type="button" class="choice-btn ${fa2On ? "" : "disabled-service"}" onclick="${fa2On ? "openFacebook2FAModal()" : "showServiceDisabledModal('Facebook 2FA')"}"><span>🔐</span>Facebook 2FA<small>৳${formatRate(fb2faRate)} ${fa2On ? "" : "• OFF"}</small></button>
-          <button type="button" class="choice-btn full-span ${comboOn ? "" : "disabled-service"}" onclick="${comboOn ? "openFacebookComboModal()" : "showServiceDisabledModal('Facebook 2FA+Cookies')"}"><span>🍪</span>2FA+Cookies 🍪<small>৳${formatRate(fbComboRate)} ${comboOn ? "" : "• OFF"}</small></button>
-        </div>`,
-        false
-      );
+      openJobPage("Facebook Job", "নিচের যেকোনো একটি অপশন নির্বাচন করুন", `<div class="choice-grid">
+        <button type="button" class="choice-btn ${isServiceEnabled("Facebook Cookies") ? "" : "disabled-service"}" onclick="${isServiceEnabled("Facebook Cookies") ? "openFacebookCookiesModal()" : "showServiceDisabledModal('Facebook Cookies')"}"><span>🍪</span>Facebook Cookies<small>৳${formatRate(getServiceRate("Facebook Cookies"))}</small></button>
+        <button type="button" class="choice-btn ${isServiceEnabled("Facebook 2FA") ? "" : "disabled-service"}" onclick="${isServiceEnabled("Facebook 2FA") ? "openFacebook2FAModal()" : "showServiceDisabledModal('Facebook 2FA')"}"><span>🔐</span>Facebook 2FA<small>৳${formatRate(getServiceRate("Facebook 2FA"))}</small></button>
+        <button type="button" class="choice-btn full-span ${isServiceEnabled("Facebook 2FA+Cookies") ? "" : "disabled-service"}" onclick="${isServiceEnabled("Facebook 2FA+Cookies") ? "openFacebookComboModal()" : "showServiceDisabledModal('Facebook 2FA+Cookies')"}"><span>🍪</span>2FA+Cookies 🍪<small>৳${formatRate(getServiceRate("Facebook 2FA+Cookies"))}</small></button>
+      </div>`, false);
     }
     function openFacebookCookiesModal() {
-      activeJobPageType = "fb_cookies";
-      const rate = getServiceRate("Facebook Cookies");
-      const fbCookiePass = getServicePassword("fb_cookies");
-      openJobPage(
-        "Facebook Cookies",
-        `রেট: ৳${formatRate(rate)}`,
-        `${buildSocialFakeNameCard("fbCookieFakeName", fbCookiePass, "Facebook কুকিজ পাসওয়ার্ড")}
-         <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbCookieUid" placeholder="যেমন 61597669149534" /></div>
-         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbCookiePass" placeholder="যেমন rakib@22" /></div>
-         <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbCookieData" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div>
-         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-           <button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button>
-           <button type="button" class="btn-success" style="flex:1;" id="fbCookieSubmitBtn" onclick="submitFacebookCookies()">সাবমিট করুন ✅</button>
-         </div>`,
-        true
-      );
+      openJobPage("Facebook Cookies", `রেট: ৳${formatRate(getServiceRate("Facebook Cookies"))}`, `${buildSocialFakeNameCard("fbCookieFakeName", getServicePassword("fb_cookies"), "FB Cookies Pass")}
+        <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbCookieUid" placeholder="61597669149534" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbCookiePass" placeholder="rakib@22" /></div>
+        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbCookieData" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fbCookieSubmitBtn" onclick="submitFacebookCookies()">সাবমিট করুন ✅</button></div>`, true);
     }
     async function submitFacebookCookies() {
-      const uid = document.getElementById("fbCookieUid").value.trim(); const pass = document.getElementById("fbCookiePass").value; const cookies = document.getElementById("fbCookieData").value.trim(); const btn = document.getElementById("fbCookieSubmitBtn");
-      if (!/^\d{5,20}$/.test(uid)) return showJobStatus("err", "❌ সঠিক ফেসবুক UID দিন।");
-      if (isDuplicateUid(uid)) return showJobStatus("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || cookies.length < 10) return showJobStatus("err", "❌ পাসওয়ার্ড ও পুরো কুকিজ দিন।");
-      btn.disabled = true; showJobStatus("", "⏳ কুকিজ ঠিক আছে কি না চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
-      if (!(cookies.includes("c_user=") || cookies.length >= 25)) { btn.disabled = false; return showJobStatus("err", "❌ কুকিজ ঠিক নেই।"); }
+      const uid = document.getElementById("fbCookieUid").value.trim(), pass = document.getElementById("fbCookiePass").value, cookies = document.getElementById("fbCookieData").value.trim(), btn = document.getElementById("fbCookieSubmitBtn");
+      if (!/^\d{5,20}$/.test(uid) || isDuplicateUid(uid) || !pass || cookies.length < 10) return showJobStatus("err", "❌ সঠিক UID, পাসওয়ার্ড ও কুকিজ দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
       const fakeName = document.getElementById("fbCookieFakeName")?.textContent?.trim() || "";
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook Cookies", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${cookies}`, amount: getServiceRate("Facebook Cookies"), status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
+      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      setTimeout(closeJobPage, 1200);
     }
     function openFacebook2FAModal() {
-      activeJobPageType = "fb_2fa";
-      const rate = getServiceRate("Facebook 2FA");
-      const fb2faPass = getServicePassword("fb_2fa");
-      openJobPage(
-        "Facebook 2FA",
-        `রেট: ৳${formatRate(rate)}`,
-        `${buildSocialFakeNameCard("fb2faFakeName", fb2faPass, "Facebook টু এফ এ পাসওয়ার্ড")}
-         <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fb2faUid" placeholder="যেমন 61597669149534" /></div>
-         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fb2faPass" placeholder="যেমন rakib@22" /></div>
-         <div class="form-group"><label>পুরো ফেসবুক 2FA দিন 👇</label><textarea id="fb2faSecret" placeholder="পুরো 2FA কী / কোড এখানে দিন"></textarea></div>
-         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-           <button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button>
-           <button type="button" class="btn-success" style="flex:1;" id="fb2faSubmitBtn" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button>
-         </div>`,
-        true
-      );
+      openJobPage("Facebook 2FA", `রেট: ৳${formatRate(getServiceRate("Facebook 2FA"))}`, `${buildSocialFakeNameCard("fb2faFakeName", getServicePassword("fb_2fa"), "FB 2FA Pass")}
+        <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fb2faUid" placeholder="61597669149534" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fb2faPass" placeholder="rakib@22" /></div>
+        <div class="form-group"><label>পুরো ফেসবুক 2FA দিন 👇</label><textarea id="fb2faSecret" placeholder="2FA কী / কোড"></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fb2faSubmitBtn" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button></div>`, true);
     }
     async function submitFacebook2FA() {
-      const uid = document.getElementById("fb2faUid").value.trim(); const pass = document.getElementById("fb2faPass").value; const secret = document.getElementById("fb2faSecret").value.trim(); const btn = document.getElementById("fb2faSubmitBtn");
-      if (!/^\d{5,20}$/.test(uid)) return showJobStatus("err", "❌ সঠিক ফেসবুক UID দিন।");
-      if (isDuplicateUid(uid)) return showJobStatus("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || secret.length < 6) return showJobStatus("err", "❌ পাসওয়ার্ড ও 2FA দিন।");
-      btn.disabled = true; showJobStatus("", "⏳ 2FA চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
+      const uid = document.getElementById("fb2faUid").value.trim(), pass = document.getElementById("fb2faPass").value, secret = document.getElementById("fb2faSecret").value.trim(), btn = document.getElementById("fb2faSubmitBtn");
+      if (!/^\d{5,20}$/.test(uid) || isDuplicateUid(uid) || !pass || secret.length < 6) return showJobStatus("err", "❌ সঠিক UID, পাসওয়ার্ড ও 2FA দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
       const fakeName = document.getElementById("fb2faFakeName")?.textContent?.trim() || "";
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${secret}`, amount: getServiceRate("Facebook 2FA"), status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
+      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      setTimeout(closeJobPage, 1200);
     }
     function openFacebookComboModal() {
-      activeJobPageType = "fb_combo";
-      const rate = getServiceRate("Facebook 2FA+Cookies");
-      const fbComboPass = getServicePassword("fb_2fa");
-      openJobPage(
-        "2FA+Cookies 🍪",
-        `রেট: ৳${formatRate(rate)}`,
-        `${buildSocialFakeNameCard("fbComboFakeName", fbComboPass, "Facebook পাসওয়ার্ড")}
-         <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbComboUid" placeholder="যেমন 61597669149534" /></div>
-         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbComboPass" placeholder="যেমন rakib@22" /></div>
-         <div class="form-group"><label>ফেসবুক 2FA দিন 👇</label><textarea id="fbCombo2fa" placeholder="2FA কী / কোড এখানে দিন"></textarea></div>
-         <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbComboCookies" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div>
-         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-           <button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button>
-           <button type="button" class="btn-success" style="flex:1;" id="fbComboSubmitBtn" onclick="submitFacebookCombo()">সাবমিট করুন ✅</button>
-         </div>`,
-        true
-      );
+      openJobPage("2FA+Cookies 🍪", `রেট: ৳${formatRate(getServiceRate("Facebook 2FA+Cookies"))}`, `${buildSocialFakeNameCard("fbComboFakeName", getServicePassword("fb_2fa"), "FB Pass")}
+        <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbComboUid" placeholder="61597669149534" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbComboPass" placeholder="rakib@22" /></div>
+        <div class="form-group"><label>ফেসবুক 2FA দিন 👇</label><textarea id="fbCombo2fa"></textarea></div>
+        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbComboCookies"></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fbComboSubmitBtn" onclick="submitFacebookCombo()">সাবমিট করুন ✅</button></div>`, true);
     }
     async function submitFacebookCombo() {
-      const uid = document.getElementById("fbComboUid").value.trim(); const pass = document.getElementById("fbComboPass").value; const secret = document.getElementById("fbCombo2fa").value.trim(); const cookies = document.getElementById("fbComboCookies").value.trim(); const btn = document.getElementById("fbComboSubmitBtn");
-      if (!/^\d{5,20}$/.test(uid)) return showJobStatus("err", "❌ সঠিক ফেসবুক UID দিন।");
-      if (isDuplicateUid(uid)) return showJobStatus("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || secret.length < 6 || cookies.length < 10) return showJobStatus("err", "❌ পাসওয়ার্ড, 2FA ও পুরো কুকিজ দিন।");
-      btn.disabled = true; showJobStatus("", "⏳ 2FA ও কুকিজ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
+      const uid = document.getElementById("fbComboUid").value.trim(), pass = document.getElementById("fbComboPass").value, secret = document.getElementById("fbCombo2fa").value.trim(), cookies = document.getElementById("fbComboCookies").value.trim(), btn = document.getElementById("fbComboSubmitBtn");
+      if (!/^\d{5,20}$/.test(uid) || isDuplicateUid(uid) || !pass || secret.length < 6 || cookies.length < 10) return showJobStatus("err", "❌ সব তথ্য দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
       const fakeName = document.getElementById("fbComboFakeName")?.textContent?.trim() || "";
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA+Cookies", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}2FA: ${secret} | Cookies: ${cookies}`, amount: getServiceRate("Facebook 2FA+Cookies"), status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
+      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      setTimeout(closeJobPage, 1200);
     }
 
     function openInstagramOptions() {
-      activeJobPageType = "instagram";
-      const igCookieRate = getServiceRate("Instagram Cookies"); const ig2faRate = getServiceRate("Instagram 2FA");
-      const cookieOn = isServiceEnabled("Instagram Cookies"); const fa2On = isServiceEnabled("Instagram 2FA");
-      openJobPage(
-        "Instagram Job",
-        "নিচের যেকোনো একটি অপশন নির্বাচন করুন",
-        `<div class="choice-grid">
-          <button type="button" class="choice-btn ${cookieOn ? "" : "disabled-service"}" onclick="${cookieOn ? "openInstagramCookiesModal()" : "showServiceDisabledModal('Instagram Cookies')"}"><span>🍪</span>Instagram Cookies<small>৳${formatRate(igCookieRate)} ${cookieOn ? "" : "• OFF"}</small></button>
-          <button type="button" class="choice-btn ${fa2On ? "" : "disabled-service"}" onclick="${fa2On ? "openInstagram2FAModal()" : "showServiceDisabledModal('Instagram 2FA')"}"><span>🔐</span>Instagram 2FA<small>৳${formatRate(ig2faRate)} ${fa2On ? "" : "• OFF"}</small></button>
-        </div>`,
-        false
-      );
+      openJobPage("Instagram Job", "নিচের যেকোনো একটি অপশন নির্বাচন করুন", `<div class="choice-grid">
+        <button type="button" class="choice-btn ${isServiceEnabled("Instagram Cookies") ? "" : "disabled-service"}" onclick="${isServiceEnabled("Instagram Cookies") ? "openInstagramCookiesModal()" : "showServiceDisabledModal('Instagram Cookies')"}"><span>🍪</span>Instagram Cookies<small>৳${formatRate(getServiceRate("Instagram Cookies"))}</small></button>
+        <button type="button" class="choice-btn ${isServiceEnabled("Instagram 2FA") ? "" : "disabled-service"}" onclick="${isServiceEnabled("Instagram 2FA") ? "openInstagram2FAModal()" : "showServiceDisabledModal('Instagram 2FA')"}"><span>🔐</span>Instagram 2FA<small>৳${formatRate(getServiceRate("Instagram 2FA"))}</small></button>
+      </div>`, false);
     }
     function openInstagramCookiesModal() {
-      activeJobPageType = "ig_cookies";
-      const rate = getServiceRate("Instagram Cookies");
-      const igCookiePass = getServicePassword("ig_cookies");
-      openJobPage(
-        "Instagram Cookies",
-        `রেট: ৳${formatRate(rate)}`,
-        `${buildSocialFakeNameCard("igCookieFakeName", igCookiePass, "Instagram কুকিজ পাসওয়ার্ড")}
-         <div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igCookieUser" placeholder="যেমন rakib_bd" /></div>
-         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="igCookiePass" placeholder="পাসওয়ার্ড দিন" /></div>
-         <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookieData" placeholder="পুরো Instagram কুকিজ এখানে পেস্ট করুন"></textarea></div>
-         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-           <button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button>
-           <button type="button" class="btn-success" style="flex:1;" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button>
-         </div>`,
-        true
-      );
+      openJobPage("Instagram Cookies", `রেট: ৳${formatRate(getServiceRate("Instagram Cookies"))}`, `${buildSocialFakeNameCard("igCookieFakeName", getServicePassword("ig_cookies"), "IG Cookies Pass")}
+        <div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igCookieUser" placeholder="rakib_bd" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="igCookiePass" /></div>
+        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookieData"></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button></div>`, true);
     }
     async function submitInstagramCookies() {
-      const username = document.getElementById("igCookieUser").value.trim(); const pass = document.getElementById("igCookiePass").value; const cookies = document.getElementById("igCookieData").value.trim(); const btn = document.getElementById("igCookieSubmitBtn");
-      if (!username || username.length < 2) return showJobStatus("err", "❌ সঠিক ইউজার নেম দিন।");
-      if (isDuplicateUid(username)) return showJobStatus("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || cookies.length < 10) return showJobStatus("err", "❌ পাসওয়ার্ড ও পুরো কুকিজ দিন।");
-      btn.disabled = true; showJobStatus("", "⏳ কুকিজ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
-      if (!(cookies.includes("sessionid=") || cookies.includes("ds_user_id=") || cookies.length >= 25)) { btn.disabled = false; return showJobStatus("err", "❌ কুকিজ ঠিক নেই।"); }
+      const username = document.getElementById("igCookieUser").value.trim(), pass = document.getElementById("igCookiePass").value, cookies = document.getElementById("igCookieData").value.trim(), btn = document.getElementById("igCookieSubmitBtn");
+      if (!username || isDuplicateUid(username) || !pass || cookies.length < 10) return showJobStatus("err", "❌ সঠিক তথ্য দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
       const cleanUser = username.startsWith("@") ? username : `@${username}`;
       const fakeName = document.getElementById("igCookieFakeName")?.textContent?.trim() || "";
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram Cookies", uid: cleanUser, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${cookies}`, amount: getServiceRate("Instagram Cookies"), status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
+      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      setTimeout(closeJobPage, 1200);
     }
 
     function base32ToBytes(base32) {
-      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; const clean = String(base32 || "").toUpperCase().replace(/[^A-Z2-7]/g, "");
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", clean = String(base32 || "").toUpperCase().replace(/[^A-Z2-7]/g, "");
       if (clean.length < 8) return null; let bits = 0, value = 0; const out = [];
       for (let i = 0; i < clean.length; i++) { const idx = alphabet.indexOf(clean[i]); if (idx === -1) return null; value = (value << 5) | idx; bits += 5; if (bits >= 8) { out.push((value >>> (bits - 8)) & 0xff); bits -= 8; } }
       return new Uint8Array(out);
     }
     async function generateTotpCode(secret) {
       const keyBytes = base32ToBytes(secret); if (!keyBytes || !crypto?.subtle) return null;
-      const epochSec = Math.floor(Date.now() / 1000); const counter = Math.floor(epochSec / 30); const remain = 30 - (epochSec % 30);
+      const epochSec = Math.floor(Date.now() / 1000), counter = Math.floor(epochSec / 30), remain = 30 - (epochSec % 30);
       const msg = new Uint8Array(8); let tmp = counter; for (let i = 7; i >= 0; i--) { msg[i] = tmp & 0xff; tmp = Math.floor(tmp / 256); }
       const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
       const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, msg));
@@ -2573,155 +1619,80 @@
       return { code: String(binary % 1000000).padStart(6, "0"), remain };
     }
     function openInstagram2FAModal() {
-      activeJobPageType = "ig_2fa";
       clearTotpTimer();
-      const rate = getServiceRate("Instagram 2FA");
-      const ig2faPass = getServicePassword("ig_2fa");
-      openJobPage(
-        "Instagram 2FA",
-        `রেট: ৳${formatRate(rate)}`,
-        `${buildSocialFakeNameCard("ig2faFakeName", ig2faPass, "Instagram টু এফ এ পাসওয়ার্ড")}
-         <div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2faUser" placeholder="যেমন rakib_bd" /></div>
-         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="ig2faPass" placeholder="পাসওয়ার্ড দিন" /></div>
-         <div class="form-group"><label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label><textarea id="ig2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateIgTotpPreview()"></textarea></div>
-         <div class="totp-box"><div><div class="totp-code" id="igTotpCode">------</div><div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button></div>
-         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-           <button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button>
-           <button type="button" class="btn-success" style="flex:1;" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button>
-         </div>`,
-        true
-      );
+      openJobPage("Instagram 2FA", `রেট: ৳${formatRate(getServiceRate("Instagram 2FA"))}`, `${buildSocialFakeNameCard("ig2faFakeName", getServicePassword("ig_2fa"), "IG 2FA Pass")}
+        <div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2faUser" placeholder="rakib_bd" /></div>
+        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="ig2faPass" /></div>
+        <div class="form-group"><label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label><textarea id="ig2faSecret" oninput="updateIgTotpPreview()"></textarea></div>
+        <div class="totp-box"><div><div class="totp-code" id="igTotpCode">------</div><div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button></div>`, true);
       const tick = async () => {
-        const secretEl = document.getElementById("ig2faSecret"); const codeEl = document.getElementById("igTotpCode"); const remEl = document.getElementById("igTotpRemain");
-        if (!secretEl || !codeEl || !remEl) return; const secret = secretEl.value.trim();
-        if (!secret) { codeEl.textContent = "------"; remEl.textContent = "2FA কী দিলে কোড জেনারেট হবে"; return; }
-        const res = await generateTotpCode(secret);
-        if (!res) { codeEl.textContent = "INVALID"; remEl.textContent = "সঠিক Base32 2FA কী দিন"; return; }
-        codeEl.textContent = res.code; remEl.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
+        const s = document.getElementById("ig2faSecret")?.value.trim(), c = document.getElementById("igTotpCode"), r = document.getElementById("igTotpRemain");
+        if (!c || !r) return; if (!s) { c.textContent = "------"; r.textContent = "2FA কী দিলে কোড জেনারেট হবে"; return; }
+        const res = await generateTotpCode(s); if (!res) { c.textContent = "INVALID"; r.textContent = "সঠিক Base32 2FA কী দিন"; return; }
+        c.textContent = res.code; r.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
       };
       window.updateIgTotpPreview = tick; igTotpTimer = setInterval(tick, 1000);
     }
     function copyIgTotpCode() { const code = document.getElementById("igTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showJobStatus("err", "❌ আগে সঠিক 2FA কী দিন।"); copyJobTextValue(code, "কোড কপি হয়েছে"); }
     async function submitInstagram2FA() {
-      const username = document.getElementById("ig2faUser").value.trim(); const pass = document.getElementById("ig2faPass").value; const secret = document.getElementById("ig2faSecret").value.trim(); const btn = document.getElementById("ig2faSubmitBtn");
-      if (!username || username.length < 2) return showJobStatus("err", "❌ সঠিক ইউজার নেম দিন।");
-      if (isDuplicateUid(username)) return showJobStatus("err", "❌ এই আইডি আগে সাবমিট দেওয়া হয়েছে!");
-      if (!pass || secret.length < 8) return showJobStatus("err", "❌ পাসওয়ার্ড ও 2FA দিন।");
-      btn.disabled = true; showJobStatus("", "⏳ 2FA চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); await new Promise(r => setTimeout(r, 1100));
+      const username = document.getElementById("ig2faUser").value.trim(), pass = document.getElementById("ig2faPass").value, secret = document.getElementById("ig2faSecret").value.trim(), btn = document.getElementById("ig2faSubmitBtn");
+      if (!username || isDuplicateUid(username) || !pass || secret.length < 8) return showJobStatus("err", "❌ সঠিক তথ্য দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret);
       if (!totp) { btn.disabled = false; return showJobStatus("err", "❌ 2FA ঠিক নেই।"); }
       const cleanUser = username.startsWith("@") ? username : `@${username}`;
       const fakeName = document.getElementById("ig2faFakeName")?.textContent?.trim() || "";
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram 2FA", uid: cleanUser, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${secret} | Code: ${totp.code}`, amount: getServiceRate("Instagram 2FA"), status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
-    }
-
-    const FEMALE_FIRST_NAMES = [
-      "Nusrat", "Sadia", "Farhana", "Mim", "Sumaiya", "Tasnim", "Jannatul", "Lamia",
-      "Tanjila", "Sabina", "Sharmin", "Ruma", "Mitu", "Faria", "Anika", "Bristy",
-      "Mehjabin", "Ayesha", "Raisa", "Sonia", "Maliha", "Priyanka", "Mahia", "Tisha",
-      "Nadia", "Afia", "Tahmina", "Rumana", "Samia", "Zarin", "Nabila", "Saba"
-    ];
-    const FEMALE_LAST_NAMES = [
-      "Akter", "Begum", "Khatun", "Jahan", "Afrin", "Yasmin", "Islam", "Rahman",
-      "Chowdhury", "Sultana", "Nahar", "Parvin", "Miah", "Haque", "Tabassum", "Naim"
-    ];
-
-    function loadUsedFemaleNames() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(USED_FEMALE_NAMES_KEY) || "[]");
-        return new Set(Array.isArray(arr) ? arr.map(s => String(s).toLowerCase()) : []);
-      } catch (_) {
-        return new Set();
-      }
-    }
-    function saveUsedFemaleName(name) {
-      const set = loadUsedFemaleNames();
-      set.add(String(name).toLowerCase());
-      localStorage.setItem(USED_FEMALE_NAMES_KEY, JSON.stringify(Array.from(set)));
+      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      setTimeout(closeJobPage, 1200);
     }
 
     function generateGmailIdentityFromName(rawName = "") {
-      const cleanName = String(rawName || "").trim();
-      const fullName = cleanName || pickUniqueFemaleName();
-      const parts = fullName.toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean);
-      const baseSlug = parts.join("") || "user";
-      let hash = 0;
-      for (let i = 0; i < baseSlug.length; i++) {
-        hash = (hash * 31 + baseSlug.charCodeAt(i)) % 9000;
-      }
-      const digits = String(1000 + hash + Math.floor(Math.random() * 90)).slice(-4);
+      const fullName = String(rawName || "").trim() || pickUniqueFemaleName();
+      const baseSlug = fullName.toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean).join("") || "user";
+      const digits = String(1000 + Math.floor(Math.random() * 8999));
       return { fullName, email: `${baseSlug}${digits}@gmail.com` };
     }
-
     function openGmailJobModal() {
-      activeJobPageType = "gmail";
       clearTotpTimer();
-      const rate = getServiceRate("Gmail Job");
-      const activePass = getActiveGmailPassword();
-      openJobPage(
-        "Gmail Job",
-        `রেট: ৳${formatRate(rate)}`,
-        `<div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button><button type="button" class="btn-mini" onclick="changeGmailNameOnly()">🔄 চেঞ্জ</button></div></div>
-         <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
-         <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${activePass}" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
-         <div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateGmailTotpPreview()"></textarea></div>
-         <div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-copy-totp" onclick="updateGmailTotpPreview()">🔑 জেনারেট</button><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div></div>
-         <button type="button" class="btn-success" style="width:100%;" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`,
-        false
-      );
+      openJobPage("Gmail Job", `রেট: ৳${formatRate(getServiceRate("Gmail Job"))}`, `
+        <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button><button type="button" class="btn-mini" onclick="changeGmailNameOnly()">🔄 চেঞ্জ</button></div></div>
+        <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
+        <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${getActiveGmailPassword()}" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
+        <div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" oninput="updateGmailTotpPreview()"></textarea></div>
+        <div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div>
+        <button type="button" class="btn-success" style="width:100%;" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`, false);
       changeGmailNameOnly();
       const tick = async () => {
-        const secretEl = document.getElementById("gm2faSecret"); const codeEl = document.getElementById("gmTotpCode"); const remEl = document.getElementById("gmTotpRemain");
-        if (!secretEl || !codeEl || !remEl) return; const secret = secretEl.value.trim();
-        if (!secret) { codeEl.textContent = "------"; remEl.textContent = "2FA দিলে কোড বের হবে"; return; }
-        const res = await generateTotpCode(secret);
-        if (!res) { codeEl.textContent = "INVALID"; remEl.textContent = "সঠিক 2FA কী দিন"; return; }
-        codeEl.textContent = res.code; remEl.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
+        const s = document.getElementById("gm2faSecret")?.value.trim(), c = document.getElementById("gmTotpCode"), r = document.getElementById("gmTotpRemain");
+        if (!c || !r) return; if (!s) { c.textContent = "------"; r.textContent = "2FA দিলে কোড বের হবে"; return; }
+        const res = await generateTotpCode(s); if (!res) { c.textContent = "INVALID"; r.textContent = "সঠিক 2FA কী দিন"; return; }
+        c.textContent = res.code; r.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
       };
       window.updateGmailTotpPreview = tick; igTotpTimer = setInterval(tick, 1000);
     }
-
-    function changeGmailNameOnly() {
-      const nameEl = document.getElementById("gmFullName");
-      const emailEl = document.getElementById("gmEmailAddr");
-      if (!nameEl || !emailEl) return;
-      const generatedName = pickUniqueFemaleName();
-      const { fullName, email } = generateGmailIdentityFromName(generatedName);
-      nameEl.value = fullName;
-      emailEl.value = email;
-    }
-
+    function changeGmailNameOnly() { const { fullName, email } = generateGmailIdentityFromName(pickUniqueFemaleName()); document.getElementById("gmFullName").value = fullName; document.getElementById("gmEmailAddr").value = email; }
     function copyGmailTotpCode() { const code = document.getElementById("gmTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showJobStatus("err", "❌ আগে সঠিক 2FA কী দিন।"); copyJobTextValue(code, "2FA কোড কপি হয়েছে"); }
-    async function checkGmailCreatedStatus(email, secret) {
-      const res = await ezWorkerApi(`/api/gmail/check?email=${encodeURIComponent(email)}`, "POST", { email, secret });
-      if (res && typeof res.created === "boolean") return res.created;
-      return String(secret || "").toUpperCase().replace(/[^A-Z2-7]/g, "").length >= 8;
-    }
     async function submitGmailJob() {
-      const fullName = document.getElementById("gmFullName")?.value.trim() || "";
-      const email = document.getElementById("gmEmailAddr")?.value.trim().toLowerCase() || "";
-      const secret = document.getElementById("gm2faSecret")?.value.trim() || "";
-      const activePass = getActiveGmailPassword();
-      const btn = document.getElementById("gmSubmitBtn");
+      const fullName = document.getElementById("gmFullName")?.value.trim() || "", email = document.getElementById("gmEmailAddr")?.value.trim().toLowerCase() || "", secret = document.getElementById("gm2faSecret")?.value.trim() || "", btn = document.getElementById("gmSubmitBtn");
       if (!fullName || !email || isDuplicateUid(email) || secret.length < 8) return showJobStatus("err", "❌ সঠিক তথ্য ও 2FA দিন।");
-      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); const isCreated = await checkGmailCreatedStatus(email, secret); await new Promise(r => setTimeout(r, 900));
-      if (!totp || !isCreated) { btn.disabled = false; return showJobStatus("err", "⚠️ যাচাই সম্পন্ন হয়নি।"); }
+      btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret);
+      if (!totp) { btn.disabled = false; return showJobStatus("err", "❌ 2FA ঠিক নেই।"); }
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: activePass, extra: `Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
+      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: getActiveGmailPassword(), extra: `Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
+      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      setTimeout(closeJobPage, 1200);
     }
 
     function openGenericTask(serviceName) { openCustomModal(serviceName, `রেট: ৳${formatRate(getServiceRate(serviceName))}`, `<div class="form-group"><label>আইডি / ইউজারনেম</label><input type="text" id="genUid" /></div><div class="form-group"><label>প্রুফ / কুকিজ / 2FA</label><textarea id="genProof"></textarea></div>`, `<button class="btn-success" onclick="submitGenericTask('${serviceName}')">সাবমিট করুন ✅</button>`); }
-    function submitGenericTask(serviceName) {
-      const uid = document.getElementById("genUid").value.trim(); const proof = document.getElementById("genProof").value.trim();
+    async function submitGenericTask(serviceName) {
+      const uid = document.getElementById("genUid").value.trim(), proof = document.getElementById("genProof").value.trim();
       if (!uid || isDuplicateUid(uid)) return showCheck("err", "❌ সঠিক আইডি দিন।");
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", type: serviceName, uid, password: getActiveGmailPassword(), extra: proof || "-", amount: getServiceRate(serviceName), status: "Pending" };
-      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", "✅ সাবমিট সম্পন্ন!"); setTimeout(closeModal, 1100);
+      await submitOrderToWorkerAndLocal(orderObj, showCheck);
+      setTimeout(closeModal, 1100);
     }
 
     function formatNetworkType(typeText, netHint = "") {
@@ -2740,7 +1711,7 @@
     }
 
     function updateBangladeshClock() {
-      const now = new Date(); const tz = "Asia/Dhaka";
+      const now = new Date(), tz = "Asia/Dhaka";
       document.getElementById("bdClockDay").textContent = new Intl.DateTimeFormat("bn-BD", { timeZone: tz, weekday: "long" }).format(now);
       document.getElementById("bdClockDate").textContent = new Intl.DateTimeFormat("bn-BD", { timeZone: tz, day: "numeric", month: "long", year: "numeric" }).format(now);
       const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).formatToParts(now);
@@ -2752,8 +1723,7 @@
     setInterval(() => { stepTickerRows(); if (!memberApp.classList.contains("hidden")) renderOrdersTable(); }, 2000);
 
     function renderAccountSection() {
-      const pendingTasks = state.orders.filter(o => o.kind !== "withdraw" && o.status === "Pending");
-      const projectedNextDay = pendingTasks.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+      const projectedNextDay = state.orders.filter(o => o.kind !== "withdraw" && o.status === "Pending").reduce((sum, o) => sum + Number(o.amount || 0), 0);
       const approved = state.approvedCounts || { facebook: 0, gmail: 0, instagram: 0 };
       document.getElementById("accTodayIncome").textContent = `৳${Number(state.todayBal || 0).toFixed(2)}`;
       document.getElementById("accTomorrowIncome").textContent = `৳${projectedNextDay.toFixed(2)}`;
@@ -2768,33 +1738,19 @@
       const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE","id":"110258"}');
       document.getElementById("memberDisplayName").textContent = user.name || "EARNING ZONE";
       document.getElementById("memberDisplayId").textContent = `ID: ${user.id || "110258"}`;
-
-      const avatarImg = document.getElementById("memberAvatarImg"); const avatarLetter = document.getElementById("memberAvatarLetter");
+      const avatarImg = document.getElementById("memberAvatarImg"), avatarLetter = document.getElementById("memberAvatarLetter");
       if (state.profileAvatar) { avatarImg.src = state.profileAvatar; avatarImg.classList.remove("hidden"); avatarLetter.classList.add("hidden"); }
       else { avatarImg.classList.add("hidden"); avatarLetter.classList.remove("hidden"); avatarLetter.textContent = (user.name || "E").charAt(0).toUpperCase(); }
-
       document.getElementById("mainBalance").textContent = `৳${state.mainBal}`;
       document.getElementById("todayBalance").textContent = `৳${state.todayBal.toFixed(2)}`;
       document.getElementById("memberNoticeTop").textContent = state.notice;
-
-      const banner = document.getElementById("activationBanner"); const btn = document.getElementById("openActivate");
-      banner.classList.add("verified");
-      document.getElementById("activationTitle").textContent = "✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে";
-      document.getElementById("activationSub").textContent = "সব টাস্ক ও সার্ভিস আনলক করা আছে";
-      btn.textContent = "✔ Verified"; btn.className = "verified-pill";
-      document.getElementById("verifiedProfileBadge").classList.remove("hidden");
-      document.getElementById("serviceLockStatus").textContent = "🔓 আনলকড";
-
-      renderOrdersTable();
-      renderAccountSection();
-      renderVipLeaderboard();
-
+      renderOrdersTable(); renderAccountSection(); renderVipLeaderboard();
       const gridEl = document.getElementById("servicesGrid"); gridEl.innerHTML = "";
       SERVICES.forEach(([icon, name]) => {
-        const rateVal = getServiceRate(name); const enabled = isServiceEnabled(name);
+        const enabled = isServiceEnabled(name);
         const tile = document.createElement("div");
         tile.className = "tile" + (enabled ? "" : " disabled-service");
-        tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>${enabled ? `৳${formatRate(rateVal)}` : "OFF"}</small>`;
+        tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>${enabled ? `৳${formatRate(getServiceRate(name))}` : "OFF"}</small>`;
         tile.onclick = () => {
           if (!enabled) return showServiceDisabledModal(name);
           if (name === "Facebook Job") openFacebookOptions();
@@ -2813,9 +1769,7 @@
     document.getElementById("refreshOrders").onclick = () => { renderMember(); syncWorkerConfigAndOrdersSafe(); };
     document.getElementById("openActivate").onclick = openVerifyModal;
     document.getElementById("openDonate").onclick = openWithdrawModal;
-    document.querySelectorAll("#memberNav .nav-btn[data-tab]").forEach(btn => {
-      btn.onclick = () => setMemberTab(btn.dataset.tab, btn.dataset.target || "");
-    });
+    document.querySelectorAll("#memberNav .nav-btn[data-tab]").forEach(btn => { btn.onclick = () => setMemberTab(btn.dataset.tab, btn.dataset.target || ""); });
 
     function getOrderCategory(o) {
       const t = String(o.type || "").toLowerCase();
@@ -2841,7 +1795,7 @@
 
     function openBulkActionModal(status) {
       const isApprove = status === "Completed";
-      openCustomModal(isApprove ? "✅ বাল্ক অ্যাপ্রোভ" : "❌ বাল্ক রিজেক্ট", "প্রতি লাইনে ১টি করে UID / ID দিন:", `<div class="form-group"><label>UID লিস্ট</label><textarea id="bulkUidsInput" rows="6" placeholder="615123456789\n@username"></textarea></div>`, `<button type="button" class="${isApprove ? "btn-success" : "btn-danger"}" onclick="applyBulkDecision('${status}')">${isApprove ? "অ্যাপ্রোভ করুন" : "রিজেক্ট করুন"}</button>`);
+      openCustomModal(isApprove ? "✅ বাল্ক অ্যাপ্রোভ" : "❌ বাল্ক রিজেক্ট", "প্রতি লাইনে ১টি করে UID / ID দিন:", `<div class="form-group"><label>UID লিস্ট</label><textarea id="bulkUidsInput" rows="6"></textarea></div>`, `<button type="button" class="${isApprove ? "btn-success" : "btn-danger"}" onclick="applyBulkDecision('${status}')">${isApprove ? "অ্যাপ্রোভ করুন" : "রিজেক্ট করুন"}</button>`);
     }
     function applyBulkDecision(status) {
       const raw = document.getElementById("bulkUidsInput").value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
@@ -2859,7 +1813,7 @@
     function renderAdmin(shouldSync = true) {
       state = loadState();
       const pendingOrders = state.orders.filter(o => o.status === "Pending");
-      document.getElementById("statTotal").textContent = pendingOrders.length;
+      document.getElementById("statTotal").textContent = state.orders.length;
       document.getElementById("statPending").textContent = pendingOrders.length;
       document.getElementById("statVerify").textContent = state.verifyRequests.filter(r => r.status === "Pending").length;
       renderOnlineUsersList();
@@ -2872,7 +1826,7 @@
       const filtered = (selectedAdminCat === "all" ? pendingOrders : pendingOrders.filter(o => getOrderCategory(o) === selectedAdminCat));
       document.getElementById("sheetDownloadBar").innerHTML = `<span>ক্যাটাগরি: <strong>${selectedAdminCat}</strong> (${filtered.length}টি)</span><button type="button" class="btn-success" onclick="downloadXlsxSheet()">⬇ XLSX Download</button>`;
       document.getElementById("adminBulkReportBox").innerHTML = `<strong>সর্বশেষ বাল্ক:</strong> ${state.lastBulkSummary || "নেই"}`;
-      document.getElementById("adminSubmissionsList").innerHTML = filtered.map(o => `<div class="sub-card"><div style="display:flex;justify-content:space-between;"><strong>${o.type} • ৳${o.amount}</strong><span>${o.status}</span></div><div class="mono">${o.uid} — ${o.extra}</div><div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div></div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো পেন্ডিং সাবমিশন নেই।</p>`;
+      document.getElementById("adminSubmissionsList").innerHTML = filtered.map(o => `<div class="sub-card"><div style="display:flex;justify-content:space-between;"><strong>${o.type} • ৳${o.amount}</strong><span>${o.memberEmail || o.memberId || "Member"}</span></div><div class="mono">${o.uid} — ${o.extra}</div><div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div></div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো পেন্ডিং সাবমিশন নেই।</p>`;
       document.getElementById("adminVerifyList").innerHTML = state.verifyRequests.map(r => `<div class="sub-card"><strong>${r.method} • ${r.sender} • ${r.trxId}</strong>${r.screenshot ? `<img src="${r.screenshot}" class="verify-ss" />` : ""}${r.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateVerifyStatus(${r.id},'Approved')">Approve</button><button class="btn-danger" onclick="updateVerifyStatus(${r.id},'Rejected')">Reject</button></div>` : ""}</div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো রিকোয়েস্ট নেই।</p>`;
       document.getElementById("adminRatesList").innerHTML = TOGGLEABLE_KEYS.map(k => `<div class="rate-row"><span>${k}</span><input type="number" step="0.01" data-ratekey="${k}" value="${getServiceRate(k)}" /></div>`).join("");
       document.getElementById("adminServiceToggles").innerHTML = TOGGLEABLE_KEYS.map(k => { const on = isServiceEnabled(k); return `<div class="toggle-row"><span>${k}</span><button type="button" class="btn-toggle ${on ? "on" : "off"}" onclick="toggleServiceEnabled('${k}')">${on ? "ON (চালু)" : "OFF (বন্ধ)"}</button></div>`; }).join("");
@@ -2886,13 +1840,14 @@
       document.getElementById("payNumBkash").value = state.paymentNumbers.bKash; document.getElementById("payNumNagad").value = state.paymentNumbers.Nagad;
       document.getElementById("payNumUpay").value = state.paymentNumbers.Upay; document.getElementById("payNumBinance").value = state.paymentNumbers.Binance;
       applyUniqueButtonColors();
-      if (shouldSync) { syncOnlineUsersSafe(); syncAdminFromWorkerSafe(); }
+      if (shouldSync) { syncOnlineUsersSafe(); syncAdminFromWorkerSafe(true); }
     }
 
     function updateOrderStatus(id, st, shouldSave = true) {
-      const idx = state.orders.findIndex(x => x.id === id); if (idx === -1) return;
+      const idx = state.orders.findIndex(x => String(x.id) === String(id)); if (idx === -1) return;
       const o = state.orders[idx]; if (o.status !== "Pending") return;
       o.status = st;
+      markOrderDecided(o.id);
       if (!state.approvedCounts) state.approvedCounts = { facebook: 0, gmail: 0, instagram: 0 };
       if (st === "Completed" && o.kind !== "withdraw") {
         state.mainBal += Number(o.amount); state.todayBal += Number(o.amount);
@@ -2903,11 +1858,10 @@
       }
       if (st === "Completed" && o.kind === "withdraw") state.totalWithdrawn = Number((Number(state.totalWithdrawn || 0) + Number(o.amount || 0)).toFixed(2));
       if (st === "Rejected" && o.kind === "withdraw") state.mainBal += Number(o.totalDeduction || o.amount);
-      state.orders.splice(idx, 1);
       if (shouldSave) { saveState(); renderAdmin(false); }
-      ezWorkerApi("/api/orders/decide", "POST", { id, status: st });
+      ezWorkerApi("/api/orders/decide", "POST", { id: o.id, status: st, memberEmail: o.memberEmail || "" });
     }
-    function updateVerifyStatus(id, st) { const r = state.verifyRequests.find(x => x.id === id); if (!r || r.status !== "Pending") return; r.status = st; state.isVerified = true; saveState(); renderAdmin(false); ezWorkerApi("/api/verify/decide", "POST", { id, status: st }); }
+    function updateVerifyStatus(id, st) { const r = state.verifyRequests.find(x => String(x.id) === String(id)); if (!r || r.status !== "Pending") return; r.status = st; markOrderDecided(r.id); state.isVerified = true; saveState(); renderAdmin(false); ezWorkerApi("/api/verify/decide", "POST", { id, status: st }); }
     function saveRates() {
       const nextRates = { ...DEFAULT_RATES, ...(state.rates || {}) };
       document.querySelectorAll("#adminRatesList input[data-ratekey]").forEach(i => { const val = Number(i.value); nextRates[i.dataset.ratekey] = Number.isFinite(val) ? val : 0; });
@@ -2922,7 +1876,7 @@
         document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active")); btn.classList.add("active");
         ["adminSubs", "adminOnline", "adminVerify", "adminRates", "adminNotice"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.admintab));
         if (btn.dataset.admintab === "adminOnline") syncOnlineUsersSafe();
-        if (btn.dataset.admintab === "adminSubs" || btn.dataset.admintab === "adminVerify") syncAdminFromWorkerSafe();
+        if (btn.dataset.admintab === "adminSubs" || btn.dataset.admintab === "adminVerify") syncAdminFromWorkerSafe(true);
         applyUniqueButtonColors();
       };
     });
