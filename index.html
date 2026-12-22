@@ -692,7 +692,6 @@
     }
     .tile:hover { transform: translateY(-2px); border-color: rgba(125, 211, 252, 0.54); box-shadow: 0 12px 24px rgba(56, 189, 248, 0.18); }
     .tile:active { transform: scale(0.95); }
-    .tile.locked::after { content: "🔒"; position: absolute; top: 5px; right: 6px; font-size: 10px; opacity: 0.8; }
     .tile.disabled-service { opacity: 0.45; border-color: rgba(239, 68, 68, 0.3); }
     .tile .icon { font-size: 22px; margin-bottom: 6px; height: 30px; display: flex; align-items: center; justify-content: center; }
     .tile .icon svg { width: 28px; height: 28px; display: block; }
@@ -1139,7 +1138,7 @@
             <img id="memberAvatarImg" class="avatar-img hidden" alt="Profile" />
           </div>
           <div class="profile-meta">
-            <h2><span id="memberDisplayName">EARNING ZONE</span> <span class="badge-online">Online</span> <span class="badge-verified hidden" id="verifiedProfileBadge">✔ Verified</span></h2>
+            <h2><span id="memberDisplayName">EARNING ZONE</span> <span class="badge-online">Online</span> <span class="badge-verified" id="verifiedProfileBadge">✔ Verified</span></h2>
             <p><span id="memberDisplayId">ID: 110258</span> • <a href="https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker Live</a></p>
             <p id="memberNoticeTop">ডিজিটাল টাস্ক ও সার্ভিস প্যানেল</p>
           </div>
@@ -1147,12 +1146,12 @@
         <button class="btn-logout" onclick="logout()">Logout</button>
       </section>
 
-      <section class="activation" id="activationBanner">
+      <section class="activation verified" id="activationBanner">
         <div>
-          <strong id="activationTitle">অ্যাকাউন্ট অ্যাক্টিভ করুন</strong>
-          <span id="activationSub">অ্যাক্টিভ ফি ৳30 • টাস্ক আনলক করতে ভেরিফাই করুন</span>
+          <strong id="activationTitle">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</strong>
+          <span id="activationSub">সব টাস্ক ও সার্ভিস আনলক করা আছে</span>
         </div>
-        <button class="btn-active" id="openActivate">⚡ Active</button>
+        <button class="verified-pill" id="openActivate">✔ Verified</button>
       </section>
 
       <section class="wallets">
@@ -1196,7 +1195,7 @@
       <section class="section" id="servicesSection">
         <div class="section-head">
           <h3>Our Services</h3>
-          <span id="serviceLockStatus" style="font-size:11px;color:#e7be58;font-weight:700;">🔒 ভেরিফাই প্রয়োজন</span>
+          <span id="serviceLockStatus" style="font-size:11px;color:#67d392;font-weight:700;">🔓 আনলকড</span>
         </div>
         <div class="grid" id="servicesGrid"></div>
       </section>
@@ -1359,7 +1358,7 @@
     </section>
 
     <section class="section hidden" id="adminVerify">
-      <div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (ফি ৳30)</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe();">↻ Refresh</button></div>
+      <div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (আনলকড)</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe();">↻ Refresh</button></div>
       <div id="adminVerifyList"></div>
     </section>
 
@@ -1404,7 +1403,7 @@
       </div>
 
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;margin-bottom:16px;">
-        <h4 style="font-size:13px;margin-bottom:10px;color:#e9d97a;">অ্যাকাউন্ট অ্যাক্টিভেশন পেমেন্ট নাম্বার (ফি ৳30)</h4>
+        <h4 style="font-size:13px;margin-bottom:10px;color:#e9d97a;">পেমেন্ট নাম্বার</h4>
         <div class="form-group"><label>বিকাশ (Send Money)</label><input type="text" id="payNumBkash" /></div>
         <div class="form-group"><label>নগদ (Send Money)</label><input type="text" id="payNumNagad" /></div>
         <div class="form-group"><label>Upay (Send Money)</label><input type="text" id="payNumUpay" /></div>
@@ -1536,7 +1535,7 @@
     const FIXED_GMAIL_PASS = "rakib@57";
     const FIXED_SOCIAL_PASS = "rakib@22";
     const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
-    const STATE_KEY = "ez_state_v19";
+    const STATE_KEY = "ez_state_v20";
     const RATES_OVERRIDE_KEY = "ez_admin_rates_v1";
     const USERS_KEY = "ez_users_v1";
     const ONLINE_KEY = "ez_online_v1";
@@ -1599,7 +1598,6 @@
     const WITHDRAW_MIN = 100;
     const WITHDRAW_MAX = 50000;
     const WITHDRAW_FEE = 5;
-    const VERIFY_FEE = 30;
 
     const DEFAULT_PAYMENT_NUMBERS = { bKash: "01337026799", Nagad: "01337026799", Upay: "01337026799", Binance: "941520834" };
     const ADMIN_CATEGORIES = [
@@ -1613,8 +1611,6 @@
       { key: "withdraw", label: "উইথড্র" }
     ];
     let selectedAdminCat = "fb_cookies";
-    let selectedVerifyMethod = "bKash";
-    let verifyScreenshotDataUrl = "";
     let pendingProfilePhotoDataUrl = "";
     let onlineUsersCache = [];
     let presenceTimer = null;
@@ -1944,10 +1940,10 @@
         changed = true;
       }
       if (statusRes?.ok) {
-        if (typeof statusRes.isVerified === "boolean" && statusRes.isVerified) { state.isVerified = true; changed = true; }
         if (Number(statusRes.balance) > state.mainBal) { state.mainBal = Number(statusRes.balance); changed = true; }
         if (Number(statusRes.todayEarnings) > state.todayBal) { state.todayBal = Number(statusRes.todayEarnings); changed = true; }
       }
+      state.isVerified = true;
       if (changed) { saveState(); if (!memberApp.classList.contains("hidden")) renderMember(); }
     }
 
@@ -2012,13 +2008,13 @@
 
     function loadState() {
       const overrideRates = JSON.parse(localStorage.getItem(RATES_OVERRIDE_KEY) || "null");
-      const saved = JSON.parse(localStorage.getItem(STATE_KEY) || localStorage.getItem("ez_state_v18") || "null");
+      const saved = JSON.parse(localStorage.getItem(STATE_KEY) || localStorage.getItem("ez_state_v19") || localStorage.getItem("ez_state_v18") || "null");
       if (saved) {
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}), ...(overrideRates || {}) };
         saved.paymentNumbers = { ...DEFAULT_PAYMENT_NUMBERS, ...(saved.paymentNumbers || {}) };
         saved.memberReports = Array.isArray(saved.memberReports) ? saved.memberReports : [];
         saved.verifyRequests = Array.isArray(saved.verifyRequests) ? saved.verifyRequests : [];
-        saved.isVerified = Boolean(saved.isVerified);
+        saved.isVerified = true;
         saved.lastBulkSummary = saved.lastBulkSummary || null;
         saved.enabledServices = saved.enabledServices || {};
         saved.approvedCounts = saved.approvedCounts || { facebook: 0, gmail: 0, instagram: 0 };
@@ -2028,13 +2024,14 @@
       }
       return {
         mainBal: 0, todayBal: 0, totalWithdrawn: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
-        isVerified: false, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS },
+        isVerified: true, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS },
         verifyRequests: [], rates: { ...DEFAULT_RATES, ...(overrideRates || {}) }, orders: [], memberReports: [],
         lastBulkSummary: null, enabledServices: {},
         approvedCounts: { facebook: 0, gmail: 0, instagram: 0 }, profileAvatar: ""
       };
     }
     function saveState() {
+      state.isVerified = true;
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       localStorage.setItem(RATES_OVERRIDE_KEY, JSON.stringify(state.rates || DEFAULT_RATES));
     }
@@ -2195,9 +2192,8 @@
       if (wantsWork || (!wantsAdmin && !wantsWithdraw && !wantsSubmit)) {
         parts.push(
           "কিভাবে কাজ করবে:\n" +
-          "1. প্রথমে 'Active' বাটনে ক্লিক করে ৳30 ফি দিয়ে অ্যাকাউন্ট ভেরিফাই করুন।\n" +
-          "2. ভেরিফাই হলে 'Our Services' থেকে Facebook Job, Instagram Job বা Gmail Job নির্বাচন করুন।\n" +
-          "3. Home বাটনে Recent Orders ও লাইভ ঘড়ি দেখতে পারবেন, VIP বাটনে Top Earners দেখা যায় এবং Account বাটনে প্রোফাইল ছবি, নাম ও পাসওয়ার্ড পরিবর্তন করা যায়।"
+          "1. লগইন করার পর সরাসরি 'Our Services' থেকে Facebook Job, Instagram Job বা Gmail Job নির্বাচন করুন।\n" +
+          "2. Home বাটনে Recent Orders ও লাইভ ঘড়ি দেখতে পারবেন, VIP বাটনে Top Earners দেখা যায় এবং Account বাটনে প্রোফাইল ছবি, নাম ও পাসওয়ার্ড পরিবর্তন করা যায়।"
         );
       }
       if (wantsSubmit || (!wantsAdmin && !wantsWithdraw && !wantsWork)) {
@@ -2243,10 +2239,6 @@
         box.innerHTML = renderChatMessagesHtml();
         box.scrollTop = box.scrollHeight;
       }
-    }
-
-    function openLiveChatModal() {
-      setMemberTab("chat");
     }
 
     function sendLiveChatPrompt(text) {
@@ -2334,30 +2326,11 @@
     }
 
     function openVerifyModal() {
-      if (state.isVerified) return openCustomModal("অ্যাকাউন্ট ভেরিফাইড", "", `<div class="coming-soon-box" style="color:#67d392;">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</div>`);
-      selectedVerifyMethod = "bKash"; verifyScreenshotDataUrl = "";
-      const nums = state.paymentNumbers || DEFAULT_PAYMENT_NUMBERS;
-      openCustomModal("", `অ্যাক্টিভ ফি ৳${VERIFY_FEE} — পেমেন্ট করে TrxID ও স্ক্রিনশট জমা দিন।`,
-        `<div class="method-grid" id="verifyMethodGrid"><button type="button" class="method-chip active" data-vmethod="bKash" onclick="selectVerifyMethod('bKash')">${getPayLogoHtml("bKash")}বিকাশ</button><button type="button" class="method-chip" data-vmethod="Nagad" onclick="selectVerifyMethod('Nagad')">${getPayLogoHtml("Nagad")}নগদ</button><button type="button" class="method-chip" data-vmethod="Upay" onclick="selectVerifyMethod('Upay')">${getPayLogoHtml("Upay")}Upay</button><button type="button" class="method-chip" data-vmethod="Binance" onclick="selectVerifyMethod('Binance')">${getPayLogoHtml("Binance")}Binance</button></div><div class="pay-info-box"><div class="pay-fee-tag">অ্যাক্টিভ ফি: ৳${VERIFY_FEE}</div><div class="pay-num" id="verifyPayNumber">${nums.bKash}</div></div><div class="form-group"><label>Sender Number / ID</label><input type="text" id="verifySenderNum" placeholder="017XXXXXXXX" /></div><div class="form-group"><label>TrxID</label><input type="text" id="verifyTrxId" placeholder="TrxID লিখুন" /></div><div class="form-group"><label>Screenshot</label><input type="file" id="verifyScreenshotInput" accept="image/*" onchange="handleVerifyScreenshot(event)" /><img id="verifySsPreview" class="ss-preview" /></div>`,
-        `<button type="button" class="btn-success" onclick="submitVerifyRequest()">ভেরিফাই রিকোয়েস্ট জমা দিন ✅</button>`
-      );
-    }
-    function selectVerifyMethod(method) { selectedVerifyMethod = method; const nums = state.paymentNumbers || DEFAULT_PAYMENT_NUMBERS; document.querySelectorAll("#verifyMethodGrid .method-chip").forEach(btn => btn.classList.toggle("active", btn.dataset.vmethod === method)); const el = document.getElementById("verifyPayNumber"); if (el) el.textContent = method === "Binance" ? nums.Binance : nums[method]; }
-    function handleVerifyScreenshot(e) { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { verifyScreenshotDataUrl = reader.result; const img = document.getElementById("verifySsPreview"); if (img) { img.src = verifyScreenshotDataUrl; img.style.display = "block"; } }; reader.readAsDataURL(file); }
-    function submitVerifyRequest() {
-      const sender = document.getElementById("verifySenderNum").value.trim(); const trxId = document.getElementById("verifyTrxId").value.trim();
-      if (!sender || !trxId || !verifyScreenshotDataUrl) return showCheck("err", "❌ সব তথ্য ও স্ক্রিনশট দিন।");
-      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const now = new Date().toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-      const reqObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", method: selectedVerifyMethod, fee: VERIFY_FEE, sender, trxId, screenshot: verifyScreenshotDataUrl, status: "Pending", time: now };
-      state.verifyRequests.unshift(reqObj); saveState(); ezWorkerApi("/api/verify/submit", "POST", reqObj);
-      showCheck("ok", "✅ রিকোয়েস্ট পাঠানো হয়েছে!"); setTimeout(closeModal, 1400);
+      openCustomModal("অ্যাকাউন্ট ভেরিফাইড", "", `<div class="coming-soon-box" style="color:#67d392;">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে (ভেরিফিকেশন ফি বন্ধ)</div>`);
     }
 
     function requireVerifiedOrAlert() {
-      if (state.isVerified) return true;
-      openCustomModal("🔒 অ্যাকাউন্ট লকড", "", `<div class="coming-soon-box">আগে অ্যাকাউন্ট ভেরিফাই করুন (ফি ৳${VERIFY_FEE})।</div>`, `<button type="button" class="btn-active" onclick="openVerifyModal()">⚡ এখনই ভেরিফাই করুন</button>`);
-      return false;
+      return true;
     }
 
     /* ================= FULL-PAGE WITHDRAW (PAY) ================= */
@@ -2654,7 +2627,6 @@
       "Akter", "Begum", "Khatun", "Jahan", "Afrin", "Yasmin", "Islam", "Rahman",
       "Chowdhury", "Sultana", "Nahar", "Parvin", "Miah", "Haque", "Tabassum", "Naim"
     ];
-    const GM_WORDS = ["nusrat", "sadia", "farhana", "mim", "sumaiya", "tasnim", "lamia", "faria", "anika", "mehjabin"];
 
     function loadUsedFemaleNames() {
       try {
@@ -2806,13 +2778,12 @@
       document.getElementById("memberNoticeTop").textContent = state.notice;
 
       const banner = document.getElementById("activationBanner"); const btn = document.getElementById("openActivate");
-      if (state.isVerified) {
-        banner.classList.add("verified"); document.getElementById("activationTitle").textContent = "✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে";
-        btn.textContent = "✔ Verified"; btn.className = "verified-pill"; document.getElementById("verifiedProfileBadge").classList.remove("hidden"); document.getElementById("serviceLockStatus").textContent = "🔓 আনলকড";
-      } else {
-        banner.classList.remove("verified"); document.getElementById("activationTitle").textContent = "অ্যাকাউন্ট অ্যাক্টিভ করুন";
-        btn.textContent = "⚡ Active"; btn.className = "btn-active"; document.getElementById("verifiedProfileBadge").classList.add("hidden"); document.getElementById("serviceLockStatus").textContent = "🔒 ভেরিফাই প্রয়োজন";
-      }
+      banner.classList.add("verified");
+      document.getElementById("activationTitle").textContent = "✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে";
+      document.getElementById("activationSub").textContent = "সব টাস্ক ও সার্ভিস আনলক করা আছে";
+      btn.textContent = "✔ Verified"; btn.className = "verified-pill";
+      document.getElementById("verifiedProfileBadge").classList.remove("hidden");
+      document.getElementById("serviceLockStatus").textContent = "🔓 আনলকড";
 
       renderOrdersTable();
       renderAccountSection();
@@ -2822,10 +2793,9 @@
       SERVICES.forEach(([icon, name]) => {
         const rateVal = getServiceRate(name); const enabled = isServiceEnabled(name);
         const tile = document.createElement("div");
-        tile.className = "tile" + (state.isVerified ? "" : " locked") + (enabled ? "" : " disabled-service");
+        tile.className = "tile" + (enabled ? "" : " disabled-service");
         tile.innerHTML = `<div class="icon">${icon}</div><span>${name}</span><small>${enabled ? `৳${formatRate(rateVal)}` : "OFF"}</small>`;
         tile.onclick = () => {
-          if (!requireVerifiedOrAlert()) return;
           if (!enabled) return showServiceDisabledModal(name);
           if (name === "Facebook Job") openFacebookOptions();
           else if (name === "Instagram Job") openInstagramOptions();
@@ -2937,7 +2907,7 @@
       if (shouldSave) { saveState(); renderAdmin(false); }
       ezWorkerApi("/api/orders/decide", "POST", { id, status: st });
     }
-    function updateVerifyStatus(id, st) { const r = state.verifyRequests.find(x => x.id === id); if (!r || r.status !== "Pending") return; r.status = st; if (st === "Approved") state.isVerified = true; saveState(); renderAdmin(false); ezWorkerApi("/api/verify/decide", "POST", { id, status: st }); }
+    function updateVerifyStatus(id, st) { const r = state.verifyRequests.find(x => x.id === id); if (!r || r.status !== "Pending") return; r.status = st; state.isVerified = true; saveState(); renderAdmin(false); ezWorkerApi("/api/verify/decide", "POST", { id, status: st }); }
     function saveRates() {
       const nextRates = { ...DEFAULT_RATES, ...(state.rates || {}) };
       document.querySelectorAll("#adminRatesList input[data-ratekey]").forEach(i => { const val = Number(i.value); nextRates[i.dataset.ratekey] = Number.isFinite(val) ? val : 0; });
