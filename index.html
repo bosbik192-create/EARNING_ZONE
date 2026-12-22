@@ -1081,7 +1081,7 @@
           headers["X-Admin-Role"] = "admin";
           headers["X-Admin-Email"] = ADMIN_EMAIL;
         }
-        const opts = { method, headers };
+        const opts = { method, headers, cache: "no-store" };
         if (body !== null) opts.body = JSON.stringify(body);
         const res = await fetch(`${WORKER_API_URL}${path}`, opts);
         if (!res.ok) return null;
@@ -1222,7 +1222,6 @@
         const map = new Map(state.orders.map(o => [String(o.id), o]));
         rawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
           const existing = map.get(String(o.id));
-          // যদি এই ডিভাইস থেকে ইতিমধ্যে Approve/Reject করা হয়ে থাকে এবং Worker পুরনো Pending ফেরত দেয়, তবে ওভাররাইট করবে না
           if (decidedIds.has(String(o.id)) && existing && existing.status !== "Pending" && o.status === "Pending") {
             return;
           }
@@ -1234,7 +1233,10 @@
       const rawVerify = Array.isArray(verifyRes?.items) ? verifyRes.items : (Array.isArray(verifyRes?.requests) ? verifyRes.requests : []);
       if (rawVerify.length > 0) { state.verifyRequests = rawVerify; changed = true; }
       if (changed) { saveState(); if (!adminApp.classList.contains("hidden")) renderAdmin(false); }
-      if (statusEl) statusEl.textContent = ordersRes ? "Live Synced" : "Local Cache";
+      if (statusEl) {
+        statusEl.textContent = (ordersRes || verifyRes) ? "Live Synced" : "Local Cache";
+        statusEl.style.color = (ordersRes || verifyRes) ? "#67d392" : "#e7be58";
+      }
     }
 
     function loadUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
@@ -1870,7 +1872,18 @@
     }
     function saveNotice() { state.notice = document.getElementById("adminNoticeInput").value.trim() || state.notice; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers, gmailPassword: getActiveGmailPassword(), servicePasswords: loadServicePasswords() }); alert("✅ নোটিশ আপডেট হয়েছে!"); }
     function savePaymentNumbers() { state.paymentNumbers = { bKash: payNumBkash.value.trim(), Nagad: payNumNagad.value.trim(), Upay: payNumUpay.value.trim(), Binance: payNumBinance.value.trim() }; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers, gmailPassword: getActiveGmailPassword(), servicePasswords: loadServicePasswords() }); alert("✅ নাম্বার সেভ হয়েছে!"); }
-    function adminAddBalance() { const amt = Number(document.getElementById("adminAddBalInput").value); if (amt > 0) { state.mainBal += amt; state.todayBal += amt; saveState(); adminAddBalInput.value = ""; renderAdmin(false); alert("✅ ব্যালেন্স যোগ হয়েছে!"); } }
+    function adminAddBalance() {
+      const amt = Number(document.getElementById("adminAddBalInput").value);
+      if (amt > 0) {
+        state.mainBal += amt;
+        state.todayBal += amt;
+        saveState();
+        adminAddBalInput.value = "";
+        renderAdmin(false);
+        ezWorkerApi("/admin/balance/add", "POST", { email: MEMBER_EMAIL, amount: amt });
+        alert("✅ ব্যালেন্স যোগ হয়েছে!");
+      }
+    }
     document.querySelectorAll(".admin-tab").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active")); btn.classList.add("active");
