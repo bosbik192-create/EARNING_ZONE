@@ -118,6 +118,52 @@
     .job-page-status.ok { background: rgba(22, 163, 74, 0.14); color: #67d392; }
     .job-page-status.err { background: rgba(239, 68, 68, 0.14); color: #e58383; }
 
+    /* Withdraw Full Page (Bigger Layout) */
+    #memberWithdrawTab .section {
+      background: linear-gradient(160deg, rgba(16, 34, 62, 0.96), rgba(7, 16, 31, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 16px 36px rgba(2, 8, 23, 0.45);
+    }
+    #memberWithdrawTab .withdraw-banner {
+      padding: 13px 14px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    #memberWithdrawTab .method-grid.three {
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    #memberWithdrawTab .method-chip {
+      padding: 14px 10px;
+      font-size: 14px;
+      border-radius: 14px;
+    }
+    #memberWithdrawTab .form-group {
+      margin-bottom: 16px;
+    }
+    #memberWithdrawTab .form-group label {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+    #memberWithdrawTab .form-group input {
+      padding: 14px 14px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+    #memberWithdrawTab .summary-box {
+      padding: 14px 14px;
+      font-size: 14px;
+      gap: 8px;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+    #withdrawPageStatus {
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
     /* Auto-rotating per-button colors: লাল, হলুদ, সবুজ, নীল, আকাশি */
     @keyframes ezBtnCycleA {
       0%, 100% { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: #fecaca; color: #fff; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28); }
@@ -1139,6 +1185,19 @@
       </section>
     </div>
 
+    <!-- SEPARATE FULL PAGE: WITHDRAW (PAY) -->
+    <div id="memberWithdrawTab" class="hidden">
+      <section class="section" id="withdrawPageSection">
+        <div class="job-page-head">
+          <h3>Withdraw (Pay)</h3>
+          <button type="button" class="btn-secondary" onclick="closeWithdrawPage()">← ফিরে যান</button>
+        </div>
+        <p id="withdrawPageSubtitle" style="font-size:13px;color:var(--muted);margin-bottom:14px;"></p>
+        <div id="withdrawPageBody"></div>
+        <div id="withdrawPageStatus" class="job-page-status"></div>
+      </section>
+    </div>
+
     <!-- ONLY SHOWN WHEN "VIP" IS CLICKED -->
     <div id="memberVipTab" class="hidden">
       <section class="section" id="leaderSection">
@@ -1511,11 +1570,13 @@
     function setMemberTab(tabName, scrollTargetId = "") {
       clearTotpTimer();
       const isJobPage = tabName === "job";
+      const isWithdraw = tabName === "withdraw";
       const isAccount = tabName === "account";
       const isVip = tabName === "vip";
       const isChat = tabName === "chat";
-      document.getElementById("memberMainTab").classList.toggle("hidden", isJobPage || isAccount || isVip || isChat);
+      document.getElementById("memberMainTab").classList.toggle("hidden", isJobPage || isWithdraw || isAccount || isVip || isChat);
       document.getElementById("memberJobPageTab").classList.toggle("hidden", !isJobPage);
+      document.getElementById("memberWithdrawTab").classList.toggle("hidden", !isWithdraw);
       document.getElementById("memberVipTab").classList.toggle("hidden", !isVip);
       document.getElementById("memberLiveChatTab").classList.toggle("hidden", !isChat);
       document.getElementById("memberAccountTab").classList.toggle("hidden", !isAccount);
@@ -1527,7 +1588,7 @@
           btn.classList.toggle("active", btn.dataset.tab === "vip");
         } else if (isChat) {
           btn.classList.toggle("active", btn.dataset.tab === "chat");
-        } else if (isJobPage) {
+        } else if (isJobPage || isWithdraw) {
           btn.classList.remove("active");
         } else {
           const match = btn.dataset.tab === "main" && (!scrollTargetId || btn.dataset.target === scrollTargetId);
@@ -1535,7 +1596,7 @@
         }
       });
 
-      if (isJobPage) {
+      if (isJobPage || isWithdraw) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (isVip) {
         renderVipLeaderboard();
@@ -2172,26 +2233,62 @@
       return false;
     }
 
+    /* ================= FULL-PAGE WITHDRAW (PAY) ================= */
     let selectedWithdrawMethod = "bKash";
+    function closeWithdrawPage() {
+      setMemberTab("main", "ordersSection");
+    }
+    function showWithdrawStatus(type, msg) {
+      const el = document.getElementById("withdrawPageStatus");
+      if (!el) return;
+      el.style.display = "block";
+      el.className = "job-page-status " + type;
+      el.textContent = msg;
+    }
     function openWithdrawModal() {
       selectedWithdrawMethod = "bKash";
-      openCustomModal("Withdraw (Pay)", `সর্বনিম্ন ৳${WITHDRAW_MIN} — সর্বোচ্চ ৳${WITHDRAW_MAX}`,
-        `<div class="withdraw-banner">যত টাকাই উঠান ৫ টাকা চার্জ কাটবে</div><div class="method-grid three" id="withdrawMethods"><button type="button" class="method-chip active" data-method="bKash" onclick="selectWithdrawMethod('bKash')">${getPayLogoHtml("bKash")}বিকাশ</button><button type="button" class="method-chip" data-method="Nagad" onclick="selectWithdrawMethod('Nagad')">${getPayLogoHtml("Nagad")}নগদ</button><button type="button" class="method-chip" data-method="Binance" onclick="selectWithdrawMethod('Binance')">${getPayLogoHtml("Binance")}Binance</button></div><div class="form-group"><label>Account / ID</label><input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" /></div><div class="form-group"><label>Amount (৳)</label><input type="number" id="withdrawAmount" placeholder="100" oninput="updateWithdrawSummary()" /></div><div class="summary-box"><div class="summary-row"><span>পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div><div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView">৳0.00</strong></div></div>`,
-        `<button class="btn-success" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button>`
-      );
+      document.getElementById("withdrawPageSubtitle").textContent = `সর্বনিম্ন ৳${WITHDRAW_MIN} — সর্বোচ্চ ৳${WITHDRAW_MAX}`;
+      document.getElementById("withdrawPageBody").innerHTML = `
+        <div class="withdraw-banner">যত টাকাই উঠান ৫ টাকা চার্জ কাটবে</div>
+        <div class="method-grid three" id="withdrawMethods">
+          <button type="button" class="method-chip active" data-method="bKash" onclick="selectWithdrawMethod('bKash')">${getPayLogoHtml("bKash")}বিকাশ</button>
+          <button type="button" class="method-chip" data-method="Nagad" onclick="selectWithdrawMethod('Nagad')">${getPayLogoHtml("Nagad")}নগদ</button>
+          <button type="button" class="method-chip" data-method="Binance" onclick="selectWithdrawMethod('Binance')">${getPayLogoHtml("Binance")}Binance</button>
+        </div>
+        <div class="form-group">
+          <label>Account / ID</label>
+          <input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>Amount (৳)</label>
+          <input type="number" id="withdrawAmount" placeholder="100" oninput="updateWithdrawSummary()" />
+        </div>
+        <div class="summary-box">
+          <div class="summary-row"><span>পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div>
+          <div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView">৳0.00</strong></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" style="padding:12px 18px;font-size:14px;" onclick="closeWithdrawPage()">বন্ধ করুন</button>
+          <button type="button" class="btn-success" style="flex:1;padding:12px 18px;font-size:14px;" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button>
+        </div>`;
+      const statusEl = document.getElementById("withdrawPageStatus");
+      statusEl.style.display = "none";
+      statusEl.className = "job-page-status";
+      statusEl.textContent = "";
+      setMemberTab("withdraw");
     }
     function selectWithdrawMethod(m) { selectedWithdrawMethod = m; document.querySelectorAll("#withdrawMethods .method-chip").forEach(b => b.classList.toggle("active", b.dataset.method === m)); }
     function updateWithdrawSummary() { const amt = Number(document.getElementById("withdrawAmount")?.value || 0); document.getElementById("wdAmtView").textContent = `৳${amt.toFixed(2)}`; document.getElementById("wdTotalView").textContent = amt > 0 ? `৳${(amt + WITHDRAW_FEE).toFixed(2)}` : "৳0.00"; }
     function verifyAndSubmitWithdraw() {
       const acc = document.getElementById("withdrawAccount").value.trim(); const amt = Number(document.getElementById("withdrawAmount").value);
-      if (!acc || amt < WITHDRAW_MIN || amt > WITHDRAW_MAX) return showCheck("err", "❌ সঠিক তথ্য ও পরিমাণ দিন।");
+      if (!acc || amt < WITHDRAW_MIN || amt > WITHDRAW_MAX) return showWithdrawStatus("err", "❌ সঠিক তথ্য ও পরিমাণ দিন।");
       const total = amt + WITHDRAW_FEE;
-      if (state.mainBal < total) return showCheck("err", "❌ অপর্যাপ্ত ব্যালেন্স!");
+      if (state.mainBal < total) return showWithdrawStatus("err", "❌ অপর্যাপ্ত ব্যালেন্স!");
       state.mainBal = Number((state.mainBal - total).toFixed(2));
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "withdraw", method: selectedWithdrawMethod, charge: WITHDRAW_FEE, totalDeduction: total, type: `Withdraw (${selectedWithdrawMethod})`, uid: acc, password: "", extra: `Amount: ৳${amt} | Charge: ৳${WITHDRAW_FEE}`, amount: amt, status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      showCheck("ok", "✅ উইথড্র রিকোয়েস্ট জমা হয়েছে!"); setTimeout(closeModal, 1200);
+      showWithdrawStatus("ok", "✅ উইথড্র রিকোয়েস্ট জমা হয়েছে!"); setTimeout(closeWithdrawPage, 1200);
     }
 
     function openComingSoonModal(name) { openCustomModal(name, `রেট: ৳${formatRate(getServiceRate(name))}`, `<div class="coming-soon-box">কাজ চলছে খুব তাড়াতাড়ি অন হবে</div>`); }
