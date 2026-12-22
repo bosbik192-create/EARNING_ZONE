@@ -731,6 +731,7 @@
       font-size: 13px;
       box-shadow: 0 8px 18px rgba(2, 8, 23, 0.28), inset 0 1px 0 rgba(255,255,255,0.1);
     }
+    .choice-btn.full-span { grid-column: 1 / -1; }
     .choice-btn:hover { transform: translateY(-2px); border-color: #92d4f5; box-shadow: 0 12px 24px rgba(56, 189, 248, 0.19); }
     .choice-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
     .choice-btn small { display: block; font-size: 11px; color: #67d392; margin-top: 4px; }
@@ -1442,7 +1443,6 @@
     /* ================= INSTANT WELCOME & 5-MIN PRAYER REMINDER ================= */
     const EZ_WELCOME_TEXT = "স্বাগতম আর্নিং জোনে! আপনার যাত্রা সফল ও আনন্দদায়ক হোক।";
     const EZ_PRAYER_TEXT = "ওয়াক্ত হয়েছে, নামাজের প্রস্তুতি নিন। মনে রাখবেন, নামাজ জান্নাতের চাবিকাঠি।";
-    // বাংলাদেশ সময় (GMT+6) অনুযায়ী ৫ ওয়াক্ত নামাজের আনুমানিক আজানের সময় (HH:MM)
     const BD_AZAN_TIMES = [
       { name: "ফজর", time: "05:18" },
       { name: "যোহর", time: "12:00" },
@@ -1503,7 +1503,6 @@
       for (const p of BD_AZAN_TIMES) {
         const [h, m] = p.time.split(":").map(Number);
         const azanMinutes = h * 60 + m;
-        // আজানের ঠিক ৫ মিনিট আগে
         if (nowMinutes === azanMinutes - 5) {
           const alertKey = `${dateKey}_${p.name}`;
           if (lastPrayerAlertKey !== alertKey) {
@@ -1607,6 +1606,7 @@
       { key: "all", label: "সব সাবমিশন" },
       { key: "fb_cookies", label: "ফেসবুক কুকিজ" },
       { key: "fb_2fa", label: "ফেসবুক 2FA" },
+      { key: "fb_combo", label: "2FA+Cookies" },
       { key: "ig_cookies", label: "ইনস্টাগ্রাম কুকিজ" },
       { key: "ig_2fa", label: "ইনস্টাগ্রাম 2FA" },
       { key: "gmail", label: "জিমেইল" },
@@ -1632,11 +1632,13 @@
       "Facebook Job": 4.80, "Instagram Job": 4, "Gmail Job": 15, "Daily Task": 0, "Lottery": 50,
       "Referral Link": 0, "Ads Promotion": 30, "Business Tools": 20, "AI Tools": 20,
       "Digital Product": 100, "Premium": 150, "Freelance": 50,
-      "Facebook Cookies": 4.80, "Facebook 2FA": 6, "Instagram Cookies": 4, "Instagram 2FA": 4
+      "Facebook Cookies": 4.80, "Facebook 2FA": 6, "Facebook 2FA+Cookies": 10,
+      "Instagram Cookies": 4, "Instagram 2FA": 4
     };
 
     const TOGGLEABLE_KEYS = [
-      "Facebook Cookies", "Facebook 2FA", "Instagram Cookies", "Instagram 2FA",
+      "Facebook Cookies", "Facebook 2FA", "Facebook 2FA+Cookies",
+      "Instagram Cookies", "Instagram 2FA",
       "Gmail Job", "Daily Task", "Referral Link", "Lottery", "Ads Promotion",
       "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"
     ];
@@ -2201,7 +2203,7 @@
       if (wantsSubmit || (!wantsAdmin && !wantsWithdraw && !wantsWork)) {
         parts.push(
           "কিভাবে সাবমিট করবে:\n" +
-          "• Facebook / Instagram: Cookies বা 2FA অপশন বেছে UID/Username, Password ও পুরো Cookies/2FA দিয়ে সাবমিট করুন।\n" +
+          "• Facebook / Instagram: Cookies, 2FA বা 2FA+Cookies অপশন বেছে UID/Username, Password ও তথ্য দিয়ে সাবমিট করুন।\n" +
           "• Gmail Job: দেওয়া নাম, ইমেইল ও পাসওয়ার্ড কপি করে অ্যাকাউন্ট খুলে 2FA Secret দিয়ে কোড জেনারেট করে সাবমিট দিন।"
         );
       }
@@ -2424,14 +2426,19 @@
     /* ================= FULL-PAGE FACEBOOK / INSTAGRAM / GMAIL JOBS ================= */
     function openFacebookOptions() {
       activeJobPageType = "facebook";
-      const fbCookieRate = getServiceRate("Facebook Cookies"); const fb2faRate = getServiceRate("Facebook 2FA");
-      const cookieOn = isServiceEnabled("Facebook Cookies"); const fa2On = isServiceEnabled("Facebook 2FA");
+      const fbCookieRate = getServiceRate("Facebook Cookies");
+      const fb2faRate = getServiceRate("Facebook 2FA");
+      const fbComboRate = getServiceRate("Facebook 2FA+Cookies");
+      const cookieOn = isServiceEnabled("Facebook Cookies");
+      const fa2On = isServiceEnabled("Facebook 2FA");
+      const comboOn = isServiceEnabled("Facebook 2FA+Cookies");
       openJobPage(
         "Facebook Job",
         "নিচের যেকোনো একটি অপশন নির্বাচন করুন",
         `<div class="choice-grid">
           <button type="button" class="choice-btn ${cookieOn ? "" : "disabled-service"}" onclick="${cookieOn ? "openFacebookCookiesModal()" : "showServiceDisabledModal('Facebook Cookies')"}"><span>🍪</span>Facebook Cookies<small>৳${formatRate(fbCookieRate)} ${cookieOn ? "" : "• OFF"}</small></button>
           <button type="button" class="choice-btn ${fa2On ? "" : "disabled-service"}" onclick="${fa2On ? "openFacebook2FAModal()" : "showServiceDisabledModal('Facebook 2FA')"}"><span>🔐</span>Facebook 2FA<small>৳${formatRate(fb2faRate)} ${fa2On ? "" : "• OFF"}</small></button>
+          <button type="button" class="choice-btn full-span ${comboOn ? "" : "disabled-service"}" onclick="${comboOn ? "openFacebookComboModal()" : "showServiceDisabledModal('Facebook 2FA+Cookies')"}"><span>🍪</span>2FA+Cookies 🍪<small>৳${formatRate(fbComboRate)} ${comboOn ? "" : "• OFF"}</small></button>
         </div>`,
         false
       );
@@ -2494,6 +2501,37 @@
       const fakeName = document.getElementById("fb2faFakeName")?.textContent?.trim() || "";
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${secret}`, amount: getServiceRate("Facebook 2FA"), status: "Pending" };
+      state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
+      showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
+    }
+    function openFacebookComboModal() {
+      activeJobPageType = "fb_combo";
+      const rate = getServiceRate("Facebook 2FA+Cookies");
+      const fbComboPass = getServicePassword("fb_2fa");
+      openJobPage(
+        "2FA+Cookies 🍪",
+        `রেট: ৳${formatRate(rate)}`,
+        `${buildSocialFakeNameCard("fbComboFakeName", fbComboPass, "Facebook পাসওয়ার্ড")}
+         <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbComboUid" placeholder="যেমন 61597669149534" /></div>
+         <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbComboPass" placeholder="যেমন rakib@22" /></div>
+         <div class="form-group"><label>ফেসবুক 2FA দিন 👇</label><textarea id="fbCombo2fa" placeholder="2FA কী / কোড এখানে দিন"></textarea></div>
+         <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbComboCookies" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+           <button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button>
+           <button type="button" class="btn-success" style="flex:1;" id="fbComboSubmitBtn" onclick="submitFacebookCombo()">সাবমিট করুন ✅</button>
+         </div>`,
+        true
+      );
+    }
+    async function submitFacebookCombo() {
+      const uid = document.getElementById("fbComboUid").value.trim(); const pass = document.getElementById("fbComboPass").value; const secret = document.getElementById("fbCombo2fa").value.trim(); const cookies = document.getElementById("fbComboCookies").value.trim(); const btn = document.getElementById("fbComboSubmitBtn");
+      if (!/^\d{5,20}$/.test(uid)) return showJobStatus("err", "❌ সঠিক ফেসবুক UID দিন।");
+      if (isDuplicateUid(uid)) return showJobStatus("err", "❌ এই UID আগে সাবমিট দেওয়া হয়েছে!");
+      if (!pass || secret.length < 6 || cookies.length < 10) return showJobStatus("err", "❌ পাসওয়ার্ড, 2FA ও পুরো কুকিজ দিন।");
+      btn.disabled = true; showJobStatus("", "⏳ 2FA ও কুকিজ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 1200));
+      const fakeName = document.getElementById("fbComboFakeName")?.textContent?.trim() || "";
+      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA+Cookies", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}2FA: ${secret} | Cookies: ${cookies}`, amount: getServiceRate("Facebook 2FA+Cookies"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
     }
@@ -2812,6 +2850,7 @@
     function getOrderCategory(o) {
       const t = String(o.type || "").toLowerCase();
       if (o.kind === "withdraw" || t.includes("withdraw")) return "withdraw";
+      if (t.includes("facebook") && (t.includes("2fa+cookies") || t.includes("combo"))) return "fb_combo";
       if (t.includes("facebook") && t.includes("2fa")) return "fb_2fa";
       if (t.includes("facebook")) return "fb_cookies";
       if (t.includes("instagram") && t.includes("2fa")) return "ig_2fa";
@@ -2888,7 +2927,7 @@
       if (st === "Completed" && o.kind !== "withdraw") {
         state.mainBal += Number(o.amount); state.todayBal += Number(o.amount);
         const cat = getOrderCategory(o);
-        if (cat === "fb_cookies" || cat === "fb_2fa") state.approvedCounts.facebook += 1;
+        if (cat === "fb_cookies" || cat === "fb_2fa" || cat === "fb_combo") state.approvedCounts.facebook += 1;
         else if (cat === "gmail") state.approvedCounts.gmail += 1;
         else if (cat === "ig_cookies" || cat === "ig_2fa") state.approvedCounts.instagram += 1;
       }
