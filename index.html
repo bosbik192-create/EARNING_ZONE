@@ -2410,12 +2410,17 @@
       localStorage.setItem(USED_FEMALE_NAMES_KEY, JSON.stringify(Array.from(set)));
     }
 
-    function generateGmailIdentity(uidSeed = "") {
-      const fullName = pickUniqueFemaleName();
-      const cleanSeed = String(uidSeed || "").replace(/\D/g, "").slice(-4);
-      const digits = cleanSeed.length === 4 ? cleanSeed : String(Math.floor(1000 + Math.random() * 9000));
-      const baseSlug = fullName.toLowerCase().replace(/[^a-z0-9]/g, "") || "user";
-      return { fullName, email: `${baseSlug}${digits}@gmil.com` };
+    function generateGmailIdentityFromName(rawName = "") {
+      const cleanName = String(rawName || "").trim();
+      const fullName = cleanName || pickUniqueFemaleName();
+      const parts = fullName.toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+      const baseSlug = parts.join("") || "user";
+      let hash = 0;
+      for (let i = 0; i < baseSlug.length; i++) {
+        hash = (hash * 31 + baseSlug.charCodeAt(i)) % 9000;
+      }
+      const digits = String(1000 + hash + Math.floor(Math.random() * 90)).slice(-4);
+      return { fullName, email: `${baseSlug}${digits}@gmail.com` };
     }
 
     function openGmailJobModal() {
@@ -2426,8 +2431,7 @@
       openJobPage(
         "Gmail Job",
         `রেট: ৳${formatRate(rate)}`,
-        `<div class="form-group"><label>UID দিন 👇</label><div class="inline-field-row"><input type="text" id="gmUidInput" placeholder="যেমন 61597669149534" oninput="applyUidFemaleGmail()" /><button type="button" class="btn-mini" onclick="applyUidFemaleGmail()">✨ জেনারেট</button></div></div>
-         <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button><button type="button" class="btn-mini" onclick="changeGmailNameOnly()">🔄 চেঞ্জ</button></div></div>
+        `<div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button><button type="button" class="btn-mini" onclick="changeGmailNameOnly()">🔄 চেঞ্জ</button></div></div>
          <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" value="" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
          <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${activePass}" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
          <div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" placeholder="Base32 2FA Secret Key এখানে দিন" oninput="updateGmailTotpPreview()"></textarea></div>
@@ -2435,6 +2439,7 @@
          <button type="button" class="btn-success" style="width:100%;" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`,
         false
       );
+      changeGmailNameOnly();
       const tick = async () => {
         const secretEl = document.getElementById("gm2faSecret"); const codeEl = document.getElementById("gmTotpCode"); const remEl = document.getElementById("gmTotpRemain");
         if (!secretEl || !codeEl || !remEl) return; const secret = secretEl.value.trim();
@@ -2446,28 +2451,12 @@
       window.updateGmailTotpPreview = tick; igTotpTimer = setInterval(tick, 1000);
     }
 
-    function applyUidFemaleGmail() {
-      const uidEl = document.getElementById("gmUidInput");
-      const nameEl = document.getElementById("gmFullName");
-      const emailEl = document.getElementById("gmEmailAddr");
-      if (!uidEl || !nameEl || !emailEl) return;
-      const uid = uidEl.value.trim();
-      if (!uid) {
-        nameEl.value = "";
-        emailEl.value = "";
-        return;
-      }
-      const { fullName, email } = generateGmailIdentity(uid);
-      nameEl.value = fullName;
-      emailEl.value = email;
-    }
-
     function changeGmailNameOnly() {
-      const uidEl = document.getElementById("gmUidInput");
       const nameEl = document.getElementById("gmFullName");
       const emailEl = document.getElementById("gmEmailAddr");
       if (!nameEl || !emailEl) return;
-      const { fullName, email } = generateGmailIdentity(uidEl?.value || "");
+      const generatedName = pickUniqueFemaleName();
+      const { fullName, email } = generateGmailIdentityFromName(generatedName);
       nameEl.value = fullName;
       emailEl.value = email;
     }
@@ -2479,17 +2468,16 @@
       return String(secret || "").toUpperCase().replace(/[^A-Z2-7]/g, "").length >= 8;
     }
     async function submitGmailJob() {
-      const uid = document.getElementById("gmUidInput")?.value.trim() || "";
       const fullName = document.getElementById("gmFullName")?.value.trim() || "";
       const email = document.getElementById("gmEmailAddr")?.value.trim().toLowerCase() || "";
       const secret = document.getElementById("gm2faSecret")?.value.trim() || "";
       const activePass = getActiveGmailPassword();
       const btn = document.getElementById("gmSubmitBtn");
-      if (!uid || !email || isDuplicateUid(email) || secret.length < 8) return showJobStatus("err", "❌ UID ও সঠিক তথ্য দিন।");
+      if (!fullName || !email || isDuplicateUid(email) || secret.length < 8) return showJobStatus("err", "❌ সঠিক তথ্য ও 2FA দিন।");
       btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret); const isCreated = await checkGmailCreatedStatus(email, secret); await new Promise(r => setTimeout(r, 900));
       if (!totp || !isCreated) { btn.disabled = false; return showJobStatus("err", "⚠️ যাচাই সম্পন্ন হয়নি।"); }
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: activePass, extra: `UID: ${uid} | Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
+      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: activePass, extra: `Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
       state.orders.unshift(orderObj); saveState(); renderMember(); ezWorkerApi("/api/orders/submit", "POST", orderObj);
       showJobStatus("ok", "✅ সাবমিট সম্পন্ন হয়েছে!"); setTimeout(closeJobPage, 1200);
     }
