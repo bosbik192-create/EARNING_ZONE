@@ -440,6 +440,7 @@
     .sub-card .mono { background: #050c17; padding: 6px 8px; border-radius: 8px; font-family: monospace; font-size: 11px; word-break: break-all; margin: 6px 0; color: #b5dff3; max-height: 75px; overflow-y: auto; }
     .sub-card img.verify-ss { width: 100%; max-height: 200px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(56,189,248,0.22); margin-top: 8px; background: #050c17; }
     .sub-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .sub-actions .btn-mini { padding: 7px 10px; font-size: 11px; border-radius: 10px; }
     .admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .admin-tab { background: linear-gradient(145deg, #182a4d, #0f1c35); color: var(--muted); border: 1px solid rgba(56, 189, 248, 0.16); border-radius: 12px; padding: 8px 13px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .admin-tab.active { background: linear-gradient(135deg, #38bdf8, #2563eb, #7c3aed); color: #fff; border-color: rgba(255,255,255,0.22); }
@@ -843,6 +844,45 @@
     ];
     let lastPrayerAlertKey = "";
 
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      done();
+    }
+
+    function copyAdminText(text, btnEl = null) {
+      const clean = String(text ?? "").trim();
+      if (!clean) return;
+      const done = () => {
+        if (!btnEl) return;
+        const prev = btnEl.dataset.origLabel || btnEl.textContent;
+        btnEl.dataset.origLabel = prev;
+        btnEl.textContent = "✅ কপিড";
+        setTimeout(() => { btnEl.textContent = prev; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(done).catch(() => fallbackCopy(clean, done));
+      } else {
+        fallbackCopy(clean, done);
+      }
+    }
+
     const ezSyncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("ez_live_sync") : null;
     function broadcastSyncEvent(type, payload = {}) {
       try { ezSyncChannel?.postMessage({ type, payload, ts: Date.now() }); } catch (_) {}
@@ -1195,7 +1235,7 @@
       if (!list.length) { box.innerHTML = `<p style="color:var(--muted);font-size:12px;">এই মুহূর্তে কোনো মেম্বার অনলাইনে নেই।</p>`; return; }
       box.innerHTML = list.map(u => {
         const secAgo = Math.max(0, Math.round((now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now)) / 1000));
-        return `<div class="sub-card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>🟢 ${u.name || "Member"} (ID: ${u.id || "-"})</strong><span class="pill-done">${secAgo}s ago</span></div><div class="mono">${u.email || "No email"}</div></div>`;
+        return `<div class="sub-card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>🟢 ${escapeAttr(u.name || "Member")} (ID: ${escapeAttr(u.id || "-")})</strong><span class="pill-done">${secAgo}s ago</span></div><div class="mono">${escapeAttr(u.email || "No email")}</div></div>`;
       }).join("");
     }
 
@@ -1479,7 +1519,7 @@
     function renderChatMessagesHtml() {
       return chatHistory.map(m => {
         const ch = m.showChannels ? `<div class="chat-channels-card"><a class="btn-success" href="${TASK_CHANNELS[0].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ১: @EARNING_ZONE_0_1</a><a class="btn-success" href="${TASK_CHANNELS[1].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ২: @FB_IG_Account_Sale</a></div>` : "";
-        return `<div class="chat-msg ${m.sender}">${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}${ch}</div>`;
+        return `<div class="chat-msg ${m.sender}">${escapeAttr(m.text)}${ch}</div>`;
       }).join("");
     }
     function renderLiveChatPage() { const box = document.getElementById("liveChatBox"); if (box) { box.innerHTML = renderChatMessagesHtml(); box.scrollTop = box.scrollHeight; } }
@@ -1489,7 +1529,7 @@
     function openProfilePhotoModal() { pendingProfilePhotoDataUrl = state.profileAvatar || ""; openCustomModal("প্রোফাইল ছবি সেট করা", "ছবি নির্বাচন করুন।", `<div class="form-group"><input type="file" accept="image/*" onchange="handleProfilePhotoPick(event)" /><img id="profilePhotoPreview" class="ss-preview" src="${pendingProfilePhotoDataUrl}" style="${pendingProfilePhotoDataUrl ? "display:block;" : ""}" /></div>`, `<button type="button" class="btn-success" onclick="saveProfilePhoto()">সেভ করুন ✅</button>`); }
     function handleProfilePhotoPick(e) { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { pendingProfilePhotoDataUrl = reader.result; const img = document.getElementById("profilePhotoPreview"); if (img) { img.src = pendingProfilePhotoDataUrl; img.style.display = "block"; } }; reader.readAsDataURL(file); }
     function saveProfilePhoto() { if (!pendingProfilePhotoDataUrl) return showCheck("err", "❌ ছবি নির্বাচন করুন।"); state.profileAvatar = pendingProfilePhotoDataUrl; saveState(); renderMember(); showCheck("ok", "✅ আপডেট হয়েছে!"); setTimeout(closeModal, 900); }
-    function openChangeNameModal() { const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE"}'); openCustomModal("নাম চেঞ্জ", "নতুন নাম লিখুন।", `<div class="form-group"><label>নতুন নাম</label><input type="text" id="newProfileNameInput" value="${user.name || ""}" /></div>`, `<button type="button" class="btn-success" onclick="saveChangedName()">সেভ করুন ✅</button>`); }
+    function openChangeNameModal() { const user = JSON.parse(sessionStorage.getItem("ez_user") || '{"name":"EARNING ZONE"}'); openCustomModal("নাম চেঞ্জ", "নতুন নাম লিখুন।", `<div class="form-group"><label>নতুন নাম</label><input type="text" id="newProfileNameInput" value="${escapeAttr(user.name || "")}" /></div>`, `<button type="button" class="btn-success" onclick="saveChangedName()">সেভ করুন ✅</button>`); }
     function saveChangedName() { const newName = document.getElementById("newProfileNameInput").value.trim(); if (!newName) return showCheck("err", "❌ নাম লিখুন।"); const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}"); user.name = newName; sessionStorage.setItem("ez_user", JSON.stringify(user)); renderMember(); sendPresencePing(true); showCheck("ok", "✅ নাম পরিবর্তন হয়েছে!"); setTimeout(closeModal, 900); }
     function openChangePasswordModal() { openCustomModal("পাসওয়ার্ড চেঞ্জ", "বর্তমান ও নতুন পাসওয়ার্ড দিন।", `<div class="form-group"><label>বর্তমান পাসওয়ার্ড</label><input type="password" id="oldProfilePassInput" /></div><div class="form-group"><label>নতুন পাসওয়ার্ড</label><input type="password" id="newProfilePassInput" /></div>`, `<button type="button" class="btn-success" onclick="saveChangedPassword()">আপডেট করুন ✅</button>`); }
     function saveChangedPassword() { const oldPass = document.getElementById("oldProfilePassInput").value, newPass = document.getElementById("newProfilePassInput").value; if (!oldPass || newPass.length < 6) return showCheck("err", "❌ অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন।"); showCheck("ok", "✅ পাসওয়ার্ড পরিবর্তন হয়েছে!"); setTimeout(closeModal, 900); }
@@ -1763,7 +1803,7 @@
       const tbody = document.getElementById("ordersBody"); tbody.innerHTML = "";
       [...state.orders, ...activeTickerRows].slice(0, 10).forEach(o => {
         const pillClass = o.status === "Completed" ? "pill-done" : (o.status === "Rejected" ? "pill-reject" : "pill-pending");
-        tbody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${o.uid}</td><td>৳${formatRate(o.amount)}</td><td><span class="${pillClass}">${o.status}</span></td></tr>`;
+        tbody.innerHTML += `<tr><td>${formatNetworkType(o.type, o.net)}</td><td>${escapeAttr(o.uid)}</td><td>৳${formatRate(o.amount)}</td><td><span class="${pillClass}">${escapeAttr(o.status)}</span></td></tr>`;
       });
     }
 
@@ -1883,8 +1923,31 @@
       const filtered = (selectedAdminCat === "all" ? pendingOrders : pendingOrders.filter(o => getOrderCategory(o) === selectedAdminCat));
       document.getElementById("sheetDownloadBar").innerHTML = `<span>ক্যাটাগরি: <strong>${selectedAdminCat}</strong> (${filtered.length}টি)</span><button type="button" class="btn-success" onclick="downloadXlsxSheet()">⬇ XLSX Download</button>`;
       document.getElementById("adminBulkReportBox").innerHTML = `<strong>সর্বশেষ বাল্ক:</strong> ${state.lastBulkSummary || "নেই"}`;
-      document.getElementById("adminSubmissionsList").innerHTML = filtered.map(o => `<div class="sub-card"><div style="display:flex;justify-content:space-between;"><strong>${o.type} • ৳${o.amount}</strong><span>${o.memberEmail || o.memberId || "Member"}</span></div><div class="mono">${o.uid} — ${o.extra}</div><div class="sub-actions"><button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button><button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button></div></div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো পেন্ডিং সাবমিশন নেই।</p>`;
-      document.getElementById("adminVerifyList").innerHTML = state.verifyRequests.map(r => `<div class="sub-card"><strong>${r.method} • ${r.sender} • ${r.trxId}</strong>${r.screenshot ? `<img src="${r.screenshot}" class="verify-ss" />` : ""}${r.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateVerifyStatus(${r.id},'Approved')">Approve</button><button class="btn-danger" onclick="updateVerifyStatus(${r.id},'Rejected')">Reject</button></div>` : ""}</div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো রিকোয়েস্ট নেই।</p>`;
+
+      const activePass = getActiveGmailPassword();
+      document.getElementById("adminSubmissionsList").innerHTML = filtered.map(o => {
+        const passVal = o.password || activePass || "";
+        const comboLine = `${o.uid} | ${passVal} | ${o.extra || ""}`.trim();
+        return `
+          <div class="sub-card">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;">
+              <strong>${escapeAttr(o.type)} • ৳${escapeAttr(o.amount)}</strong>
+              <span>${escapeAttr(o.memberEmail || o.memberId || "Member")}</span>
+            </div>
+            <div class="mono">${escapeAttr(o.uid)} — ${escapeAttr(o.extra)}</div>
+            <div class="sub-actions">
+              <button type="button" class="btn-mini" onclick="copyAdminText('${escapeAttr(o.uid)}', this)">📋 UID কপি</button>
+              ${passVal ? `<button type="button" class="btn-mini" onclick="copyAdminText('${escapeAttr(passVal)}', this)">🔑 পাস কপি</button>` : ""}
+              <button type="button" class="btn-mini" onclick="copyAdminText('${escapeAttr(o.extra || "")}', this)">📄 Data কপি</button>
+              <button type="button" class="btn-mini" onclick="copyAdminText('${escapeAttr(comboLine)}', this)">📦 সব কপি</button>
+              <button class="btn-success" onclick="updateOrderStatus(${o.id},'Completed')">Approve</button>
+              <button class="btn-danger" onclick="updateOrderStatus(${o.id},'Rejected')">Reject</button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো পেন্ডিং সাবমিশন নেই।</p>`;
+
+      document.getElementById("adminVerifyList").innerHTML = state.verifyRequests.map(r => `<div class="sub-card"><strong>${escapeAttr(r.method)} • ${escapeAttr(r.sender)} • ${escapeAttr(r.trxId)}</strong>${r.screenshot ? `<img src="${escapeAttr(r.screenshot)}" class="verify-ss" />` : ""}${r.status === "Pending" ? `<div class="sub-actions"><button class="btn-success" onclick="updateVerifyStatus(${r.id},'Approved')">Approve</button><button class="btn-danger" onclick="updateVerifyStatus(${r.id},'Rejected')">Reject</button></div>` : ""}</div>`).join("") || `<p style="color:var(--muted);font-size:12px;">কোনো রিকোয়েস্ট নেই।</p>`;
       document.getElementById("adminRatesList").innerHTML = TOGGLEABLE_KEYS.map(k => `<div class="rate-row"><span>${k}</span><input type="number" step="0.01" data-ratekey="${k}" value="${getServiceRate(k)}" /></div>`).join("");
       document.getElementById("adminServiceToggles").innerHTML = TOGGLEABLE_KEYS.map(k => { const on = isServiceEnabled(k); return `<div class="toggle-row"><span>${k}</span><button type="button" class="btn-toggle ${on ? "on" : "off"}" onclick="toggleServiceEnabled('${k}')">${on ? "ON (চালু)" : "OFF (বন্ধ)"}</button></div>`; }).join("");
       const svcPasses = loadServicePasswords();
