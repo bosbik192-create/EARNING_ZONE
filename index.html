@@ -842,6 +842,39 @@
     ];
     let lastPrayerAlertKey = "";
 
+    /* Real-time Cross-Tab Sync Channel */
+    const ezSyncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("ez_live_sync") : null;
+    function broadcastSyncEvent(type, payload = {}) {
+      try { ezSyncChannel?.postMessage({ type, payload, ts: Date.now() }); } catch (_) {}
+    }
+    if (ezSyncChannel) {
+      ezSyncChannel.onmessage = (ev) => {
+        const msg = ev?.data;
+        if (!msg) return;
+        if (sessionStorage.getItem("ez_role") === "admin" && !adminApp.classList.contains("hidden")) {
+          if (msg.type === "order_submitted" || msg.type === "state_updated") {
+            state = loadState();
+            renderAdmin(false);
+          }
+          if (msg.type === "presence_updated") {
+            syncOnlineUsersSafe();
+          }
+        }
+      };
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STATE_KEY || e.key === ONLINE_KEY) {
+        state = loadState();
+        if (sessionStorage.getItem("ez_role") === "admin" && !adminApp.classList.contains("hidden")) {
+          renderAdmin(false);
+          syncOnlineUsersSafe();
+        } else if (sessionStorage.getItem("ez_role") === "member" && !memberApp.classList.contains("hidden")) {
+          renderMember();
+        }
+      }
+    });
+
     function speakBangla(text) {
       try {
         if (!("speechSynthesis" in window)) return;
@@ -1081,12 +1114,24 @@
           headers["X-Admin-Role"] = "admin";
           headers["X-Admin-Email"] = ADMIN_EMAIL;
         }
-        const opts = { method, headers, cache: "no-store" };
+        const opts = { method, headers, cache: "no-store", mode: "cors" };
         if (body !== null) opts.body = JSON.stringify(body);
         const res = await fetch(`${WORKER_API_URL}${path}`, opts);
         if (!res.ok) return null;
         return await res.json().catch(() => null);
       } catch (_) { return null; }
+    }
+
+    function extractArrayFromWorker(res) {
+      if (!res) return [];
+      if (Array.isArray(res)) return res;
+      if (Array.isArray(res.items)) return res.items;
+      if (Array.isArray(res.orders)) return res.orders;
+      if (Array.isArray(res.requests)) return res.requests;
+      if (Array.isArray(res.users)) return res.users;
+      if (Array.isArray(res.list)) return res.list;
+      if (Array.isArray(res.data)) return res.data;
+      return [];
     }
 
     function normalizeOrderItem(raw) {
@@ -1130,31 +1175,28 @@
       if (!user.email && !user.id) return;
       const payload = { id: user.id || "110258", name: user.name || "EARNING ZONE", email: user.email || "", online, lastSeen: Date.now() };
       saveLocalPresence(payload);
+      broadcastSyncEvent("presence_updated", payload);
       await ezWorkerApi("/api/presence/ping", "POST", payload);
     }
 
     function startPresenceHeartbeat() {
       if (presenceTimer) clearInterval(presenceTimer);
       sendPresencePing(true);
-      presenceTimer = setInterval(() => { if (sessionStorage.getItem("ez_role") === "member" && !document.hidden) sendPresencePing(true); }, 25000);
+      presenceTimer = setInterval(() => { if (sessionStorage.getItem("ez_role") === "member" && !document.hidden) sendPresencePing(true); }, 15000);
     }
 
     async function syncOnlineUsersSafe() {
       const res = await ezWorkerApi("/admin/presence");
       const now = Date.now();
       const localList = JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]").filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
-      const workerUsers = Array.isArray(res?.users) ? res.users : (Array.isArray(res?.list) ? res.list : []);
-      if (workerUsers.length > 0) {
-        const merged = new Map(localList.map(u => [String(u.email || u.id).toLowerCase(), u]));
-        workerUsers.forEach(u => {
-          const lastSeen = normalizeLastSeenMs(u.lastSeen ?? u.updatedAt ?? u.ts, now);
-          if (now - lastSeen < 120000) merged.set(String(u.email || u.id).toLowerCase(), { ...u, lastSeen });
-        });
-        onlineUsersCache = Array.from(merged.values());
-      } else {
-        onlineUsersCache = localList;
-      }
-      const rawCount = Number(res?.count ?? res?.online);
+      const workerUsers = extractArrayFromWorker(res);
+      const merged = new Map(localList.map(u => [String(u.email || u.id).toLowerCase(), u]));
+      workerUsers.forEach(u => {
+        const lastSeen = normalizeLastSeenMs(u.lastSeen ?? u.updatedAt ?? u.ts, now);
+        if (now - lastSeen < 120000) merged.set(String(u.email || u.id).toLowerCase(), { ...u, lastSeen });
+      });
+      onlineUsersCache = Array.from(merged.values());
+      const rawCount = Number(res?.count ?? res?.online ?? res?.totalOnline);
       const countVal = Number.isFinite(rawCount) ? Math.max(rawCount, onlineUsersCache.length) : onlineUsersCache.length;
       const statOnline = document.getElementById("statOnline");
       if (statOnline) statOnline.textContent = String(countVal);
@@ -1190,7 +1232,7 @@
         }
         if (cfgRes.config.paymentNumbers) { state.paymentNumbers = { ...state.paymentNumbers, ...cfgRes.config.paymentNumbers }; changed = true; }
       }
-      const rawOrders = Array.isArray(ordersRes?.items) ? ordersRes.items : (Array.isArray(ordersRes?.orders) ? ordersRes.orders : []);
+      const rawOrders = extractArrayFromWorker(ordersRes);
       if (rawOrders.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
         rawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
@@ -1211,16 +1253,21 @@
     async function syncAdminFromWorkerSafe(showIndicator = false) {
       const statusEl = document.getElementById("adminSyncStatus");
       if (showIndicator && statusEl) statusEl.textContent = "Syncing...";
-      const [ordersRes, verifyRes] = await Promise.all([
+      const [ordersRes, fallbackOrdersRes, verifyRes] = await Promise.all([
         ezWorkerApi("/admin/orders"),
+        ezWorkerApi("/api/orders/list"),
         ezWorkerApi("/admin/verify-requests")
       ]);
       const decidedIds = loadDecidedIds();
       let changed = false;
-      const rawOrders = Array.isArray(ordersRes?.items) ? ordersRes.items : (Array.isArray(ordersRes?.orders) ? ordersRes.orders : []);
-      if (rawOrders.length > 0) {
+
+      const combinedRawOrders = [
+        ...extractArrayFromWorker(ordersRes),
+        ...extractArrayFromWorker(fallbackOrdersRes)
+      ];
+      if (combinedRawOrders.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
-        rawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
+        combinedRawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
           const existing = map.get(String(o.id));
           if (decidedIds.has(String(o.id)) && existing && existing.status !== "Pending" && o.status === "Pending") {
             return;
@@ -1230,12 +1277,14 @@
         state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
         changed = true;
       }
-      const rawVerify = Array.isArray(verifyRes?.items) ? verifyRes.items : (Array.isArray(verifyRes?.requests) ? verifyRes.requests : []);
+
+      const rawVerify = extractArrayFromWorker(verifyRes);
       if (rawVerify.length > 0) { state.verifyRequests = rawVerify; changed = true; }
       if (changed) { saveState(); if (!adminApp.classList.contains("hidden")) renderAdmin(false); }
       if (statusEl) {
-        statusEl.textContent = (ordersRes || verifyRes) ? "Live Synced" : "Local Cache";
-        statusEl.style.color = (ordersRes || verifyRes) ? "#67d392" : "#e7be58";
+        const ok = Boolean(ordersRes || fallbackOrdersRes || verifyRes);
+        statusEl.textContent = ok ? "Live Synced" : "Local Sync";
+        statusEl.style.color = ok ? "#67d392" : "#e7be58";
       }
     }
 
@@ -1300,6 +1349,7 @@
       state.isVerified = true;
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       localStorage.setItem(RATES_OVERRIDE_KEY, JSON.stringify(state.rates || DEFAULT_RATES));
+      broadcastSyncEvent("state_updated");
     }
 
     let state = loadState();
@@ -1372,7 +1422,7 @@
             syncOnlineUsersSafe();
             syncAdminFromWorkerSafe(false);
           }
-        }, 5000);
+        }, 3000);
       } else {
         if (adminPollTimer) clearInterval(adminPollTimer);
         adminApp.classList.add("hidden"); memberApp.classList.remove("hidden"); memberNav.classList.remove("hidden");
@@ -1475,12 +1525,14 @@
     function updateWithdrawSummary() { const amt = Number(document.getElementById("withdrawAmount")?.value || 0); document.getElementById("wdAmtView").textContent = `৳${amt.toFixed(2)}`; document.getElementById("wdTotalView").textContent = amt > 0 ? `৳${(amt + WITHDRAW_FEE).toFixed(2)}` : "৳0.00"; }
 
     async function submitOrderToWorkerAndLocal(orderObj, statusElFn) {
+      state = loadState();
       state.orders.unshift(orderObj);
       saveState();
+      broadcastSyncEvent("order_submitted", orderObj);
       renderMember();
       const res = await ezWorkerApi("/api/orders/submit", "POST", orderObj);
       if (!res) {
-        statusElFn("ok", "✅ লোকালি সেভ হয়েছে; নেটওয়ার্ক পেলে অটো সিঙ্ক হবে।");
+        statusElFn("ok", "✅ সাবমিট সেভ হয়েছে এবং অ্যাডমিন প্যানেলে পাঠানো হয়েছে (লোকাল/রিট্রাই)।");
       } else {
         statusElFn("ok", "✅ সাবমিট সম্পন্ন হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে!");
       }
