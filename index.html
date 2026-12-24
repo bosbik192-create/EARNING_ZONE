@@ -512,61 +512,36 @@
   </style>
 </head>
 <body>
-  <!-- ================= LOGIN & CREATE ACCOUNT SCREEN ================= -->
   <div class="login-screen" id="loginScreen">
     <div class="login-box">
       <div class="login-logo">E</div>
       <h2>EARNING ZONE</h2>
       <p class="sub" id="authSubtitle">লগইন করতে আপনার ইমেইল ও পাসওয়ার্ড দিন</p>
-
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
         <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
       </div>
-
       <div id="loginForm">
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="loginEmail" placeholder="Enter email" />
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="loginPass" placeholder="Enter password" />
-        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="Enter email" /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password" /></div>
         <button class="btn-primary" id="loginBtn">লগইন করুন</button>
       </div>
-
       <div id="signupForm" class="hidden">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="signupName" placeholder="আপনার পূর্ণ নাম" />
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="signupEmail" placeholder="example@gmail.com" />
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="signupPass" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" />
-        </div>
+        <div class="form-group"><label>Full Name</label><input type="text" id="signupName" placeholder="আপনার পূর্ণ নাম" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="example@gmail.com" /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="signupPass" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" /></div>
         <button class="btn-success" style="width:100%;padding:11px 16px;font-size:14px;" id="signupBtn">নতুন অ্যাকাউন্ট তৈরি করুন</button>
       </div>
-
       <div class="error-msg" id="loginError"></div>
       <div class="ok-msg" id="authSuccess"></div>
     </div>
   </div>
 
-  <!-- ================= MEMBER APP ================= -->
   <div class="app hidden" id="memberApp">
     <div id="memberMainTab">
       <section class="profile-card">
         <div class="profile-left">
-          <div class="avatar">
-            <span class="crown">VIP</span>
-            <span id="memberAvatarLetter">E</span>
-            <img id="memberAvatarImg" class="avatar-img hidden" alt="Profile" />
-          </div>
+          <div class="avatar"><span class="crown">VIP</span><span id="memberAvatarLetter">E</span><img id="memberAvatarImg" class="avatar-img hidden" alt="Profile" /></div>
           <div class="profile-meta">
             <h2><span id="memberDisplayName">EARNING ZONE</span> <span class="badge-online">Online</span> <span class="badge-verified" id="verifiedProfileBadge">✔ Verified</span></h2>
             <p><span id="memberDisplayId">ID: 110258</span> • <a href="https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev" target="_blank" rel="noopener noreferrer">Worker Live</a></p>
@@ -575,44 +550,19 @@
         </div>
         <button class="btn-logout" onclick="logout()">Logout</button>
       </section>
-
       <section class="activation verified" id="activationBanner">
-        <div>
-          <strong id="activationTitle">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</strong>
-          <span id="activationSub">সব টাস্ক ও সার্ভিস আনলক করা আছে</span>
-        </div>
+        <div><strong id="activationTitle">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</strong><span id="activationSub">সব টাস্ক ও সার্ভিস আনলক করা আছে</span></div>
         <button class="verified-pill" id="openActivate">✔ Verified</button>
       </section>
-
       <section class="wallets">
-        <div class="wallet main">
-          <div class="wallet-top"><span class="wallet-label">Main Wallet</span><span class="wallet-icon">💳</span></div>
-          <div class="amount" id="mainBalance">৳0</div>
-          <span class="wallet-sub">Available for withdraw</span>
-        </div>
-        <div class="wallet today">
-          <div class="wallet-top"><span class="wallet-label">Today's Earning</span><span class="wallet-icon">⚡</span></div>
-          <div class="amount" id="todayBalance">৳0.00</div>
-          <span class="wallet-sub">Live task revenue</span>
-        </div>
+        <div class="wallet main"><div class="wallet-top"><span class="wallet-label">Main Wallet</span><span class="wallet-icon">💳</span></div><div class="amount" id="mainBalance">৳0</div><span class="wallet-sub">Available for withdraw</span></div>
+        <div class="wallet today"><div class="wallet-top"><span class="wallet-label">Today's Earning</span><span class="wallet-icon">⚡</span></div><div class="amount" id="todayBalance">৳0.00</div><span class="wallet-sub">Live task revenue</span></div>
       </section>
-
-      <section class="slider">
-        <h3 id="slideTitle">EARNING ZONE-এ স্বাগতম</h3>
-        <p id="slideDesc">সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।</p>
-        <div class="dots" id="dots"></div>
-      </section>
-
+      <section class="slider"><h3 id="slideTitle">EARNING ZONE-এ স্বাগতম</h3><p id="slideDesc">সহজ টাস্ক সম্পন্ন করে দৈনিক আয় করুন ও রেফার বোনাস নিন।</p><div class="dots" id="dots"></div></section>
       <section class="section" id="ordersSection">
         <div class="section-head"><h3>Recent Orders</h3><button id="refreshOrders">↻ Refresh</button></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Type</th><th>UID / Details</th><th>Amount</th><th>Status</th></tr></thead>
-            <tbody id="ordersBody"></tbody>
-          </table>
-        </div>
+        <div class="table-wrap"><table><thead><tr><th>Type</th><th>UID / Details</th><th>Amount</th><th>Status</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
       </section>
-
       <section class="section" id="bdClockSection">
         <div class="bd-clock-card" aria-live="polite">
           <div class="bd-clock-day" id="bdClockDay">সোমবার</div>
@@ -621,94 +571,16 @@
           <div class="bd-clock-zone">Bangladesh Standard Time • GMT+6</div>
         </div>
       </section>
-
       <section class="section" id="servicesSection">
-        <div class="section-head">
-          <h3>Our Services</h3>
-          <span id="serviceLockStatus" style="font-size:11px;color:#67d392;font-weight:700;">🔓 আনলকড</span>
-        </div>
+        <div class="section-head"><h3>Our Services</h3><span id="serviceLockStatus" style="font-size:11px;color:#67d392;font-weight:700;">🔓 আনলকড</span></div>
         <div class="grid" id="servicesGrid"></div>
       </section>
     </div>
-
-    <div id="memberJobPageTab" class="hidden">
-      <section class="section" id="jobPageSection">
-        <div class="job-page-head">
-          <h3 id="jobPageTitle">Job Page</h3>
-          <button type="button" class="btn-secondary" onclick="closeJobPage()">← ফিরে যান</button>
-        </div>
-        <p id="jobPageSubtitle" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></p>
-        <div id="jobPageBody" class="job-page-body"></div>
-        <div id="jobPageStatus" class="job-page-status"></div>
-      </section>
-    </div>
-
-    <div id="memberWithdrawTab" class="hidden">
-      <section class="section" id="withdrawPageSection">
-        <div class="job-page-head">
-          <h3>Withdraw (Pay)</h3>
-          <button type="button" class="btn-secondary" onclick="closeWithdrawPage()">← ফিরে যান</button>
-        </div>
-        <p id="withdrawPageSubtitle" style="font-size:13px;color:var(--muted);margin-bottom:14px;"></p>
-        <div id="withdrawPageBody"></div>
-        <div id="withdrawPageStatus" class="job-page-status"></div>
-      </section>
-    </div>
-
-    <div id="memberVipTab" class="hidden">
-      <section class="section" id="leaderSection">
-        <div class="section-head"><h3>Top Earners</h3><span style="font-size:11px;color:#e9d97a;font-weight:700;">👑 VIP Ranking</span></div>
-        <div class="leader-list" id="vipLeaderboardList"></div>
-      </section>
-    </div>
-
-    <div id="memberLiveChatTab" class="hidden">
-      <section class="section" id="liveChatSection">
-        <div class="section-head">
-          <h3>💬 লাইভ চ্যাট</h3>
-          <span style="font-size:11px;color:#67d392;font-weight:700;">● Live Support</span>
-        </div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">আমাদের সাইটের বাটন ও নিয়ম সম্পর্কে সরাসরি জানুন</p>
-        <div class="chat-quick-grid">
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে কাজ করবে')">কিভাবে কাজ করবে</button>
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে টাকা তুলবে')">কিভাবে টাকা তুলবে</button>
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে সাবমিট করবে')">কিভাবে সাবমিট করবে</button>
-          <button type="button" class="chat-chip" onclick="sendLiveChatPrompt('সাপোর্ট এডমিন')">সাপোর্ট এডমিন</button>
-        </div>
-        <div class="chat-box" id="liveChatBox" style="max-height:calc(100vh - 210px);min-height:460px;"></div>
-        <div class="chat-input-row">
-          <input type="text" id="liveChatInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter')sendLiveChatFromInput()" />
-          <button type="button" class="btn-success" onclick="sendLiveChatFromInput()">পাঠান</button>
-        </div>
-      </section>
-    </div>
-
-    <div id="memberAccountTab" class="hidden">
-      <section class="section" id="accountSection">
-        <div class="section-head">
-          <h3>Account Overview</h3>
-          <span style="font-size:11px;color:#92d4f5;font-weight:700;">👤 Profile &amp; Stats</span>
-        </div>
-        <div class="acc-stats-grid">
-          <div class="acc-stat-card"><small>আজকের ইনকাম</small><strong id="accTodayIncome">৳0.00</strong></div>
-          <div class="acc-stat-card"><small>আগামী দিনের ইনকাম</small><strong id="accTomorrowIncome">৳0.00</strong></div>
-          <div class="acc-stat-card"><small>মোট উইথড্র</small><strong id="accTotalWithdraw">৳0.00</strong></div>
-        </div>
-        <div class="acc-approved-box">
-          <div class="acc-approved-title">যত গুলো আইডি অ্যাপ্রুভ হচ্ছে</div>
-          <div class="acc-id-grid">
-            <div class="acc-id-card"><span>ফেসবুক</span><strong id="accFbApproved">0</strong></div>
-            <div class="acc-id-card"><span>জিমেইল</span><strong id="accGmailApproved">0</strong></div>
-            <div class="acc-id-card"><span>ইনস্টাগ্রাম</span><strong id="accIgApproved">0</strong></div>
-          </div>
-        </div>
-        <div class="acc-actions">
-          <button type="button" class="acc-action-btn" onclick="openProfilePhotoModal()"><span>🖼️ প্রোফাইল ছবি সেট করা</span><span class="arr">›</span></button>
-          <button type="button" class="acc-action-btn" onclick="openChangeNameModal()"><span>✏️ নাম চেঞ্জ</span><span class="arr">›</span></button>
-          <button type="button" class="acc-action-btn" onclick="openChangePasswordModal()"><span>🔑 পাসওয়ার্ড চেঞ্জ</span><span class="arr">›</span></button>
-        </div>
-      </section>
-    </div>
+    <div id="memberJobPageTab" class="hidden"><section class="section" id="jobPageSection"><div class="job-page-head"><h3 id="jobPageTitle">Job Page</h3><button type="button" class="btn-secondary" onclick="closeJobPage()">← ফিরে যান</button></div><p id="jobPageSubtitle" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></p><div id="jobPageBody" class="job-page-body"></div><div id="jobPageStatus" class="job-page-status"></div></section></div>
+    <div id="memberWithdrawTab" class="hidden"><section class="section" id="withdrawPageSection"><div class="job-page-head"><h3>Withdraw (Pay)</h3><button type="button" class="btn-secondary" onclick="closeWithdrawPage()">← ফিরে যান</button></div><p id="withdrawPageSubtitle" style="font-size:13px;color:var(--muted);margin-bottom:14px;"></p><div id="withdrawPageBody"></div><div id="withdrawPageStatus" class="job-page-status"></div></section></div>
+    <div id="memberVipTab" class="hidden"><section class="section" id="leaderSection"><div class="section-head"><h3>Top Earners</h3><span style="font-size:11px;color:#e9d97a;font-weight:700;">👑 VIP Ranking</span></div><div class="leader-list" id="vipLeaderboardList"></div></section></div>
+    <div id="memberLiveChatTab" class="hidden"><section class="section" id="liveChatSection"><div class="section-head"><h3>💬 লাইভ চ্যাট</h3><span style="font-size:11px;color:#67d392;font-weight:700;">● Live Support</span></div><p style="font-size:12px;color:var(--muted);margin-bottom:12px;">আমাদের সাইটের বাটন ও নিয়ম সম্পর্কে সরাসরি জানুন</p><div class="chat-quick-grid"><button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে কাজ করবে')">কিভাবে কাজ করবে</button><button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে টাকা তুলবে')">কিভাবে টাকা তুলবে</button><button type="button" class="chat-chip" onclick="sendLiveChatPrompt('কিভাবে সাবমিট করবে')">কিভাবে সাবমিট করবে</button><button type="button" class="chat-chip" onclick="sendLiveChatPrompt('সাপোর্ট এডমিন')">সাপোর্ট এডমিন</button></div><div class="chat-box" id="liveChatBox" style="max-height:calc(100vh - 210px);min-height:460px;"></div><div class="chat-input-row"><input type="text" id="liveChatInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter')sendLiveChatFromInput()" /><button type="button" class="btn-success" onclick="sendLiveChatFromInput()">পাঠান</button></div></section></div>
+    <div id="memberAccountTab" class="hidden"><section class="section" id="accountSection"><div class="section-head"><h3>Account Overview</h3><span style="font-size:11px;color:#92d4f5;font-weight:700;">👤 Profile &amp; Stats</span></div><div class="acc-stats-grid"><div class="acc-stat-card"><small>আজকের ইনকাম</small><strong id="accTodayIncome">৳0.00</strong></div><div class="acc-stat-card"><small>আগামী দিনের ইনকাম</small><strong id="accTomorrowIncome">৳0.00</strong></div><div class="acc-stat-card"><small>মোট উইথড্র</small><strong id="accTotalWithdraw">৳0.00</strong></div></div><div class="acc-approved-box"><div class="acc-approved-title">যত গুলো আইডি অ্যাপ্রুভ হচ্ছে</div><div class="acc-id-grid"><div class="acc-id-card"><span>ফেসবুক</span><strong id="accFbApproved">0</strong></div><div class="acc-id-card"><span>জিমেইল</span><strong id="accGmailApproved">0</strong></div><div class="acc-id-card"><span>ইনস্টাগ্রাম</span><strong id="accIgApproved">0</strong></div></div></div><div class="acc-actions"><button type="button" class="acc-action-btn" onclick="openProfilePhotoModal()"><span>🖼️ প্রোফাইল ছবি সেট করা</span><span class="arr">›</span></button><button type="button" class="acc-action-btn" onclick="openChangeNameModal()"><span>✏️ নাম চেঞ্জ</span><span class="arr">›</span></button><button type="button" class="acc-action-btn" onclick="openChangePasswordModal()"><span>🔑 পাসওয়ার্ড চেঞ্জ</span><span class="arr">›</span></button></div></section></div>
   </div>
 
   <nav class="bottom-nav hidden" id="memberNav">
@@ -719,26 +591,17 @@
     <button class="nav-btn" data-tab="account">👤<span>Account</span></button>
   </nav>
 
-  <!-- ================= ADMIN PANEL ================= -->
   <div class="app hidden" id="adminApp">
     <section class="profile-card">
-      <div class="profile-left">
-        <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div>
-        <div class="profile-meta">
-          <h2>ADMIN PANEL <span class="badge-online">Live</span></h2>
-          <p>admin@gmail.com • <span id="adminSyncStatus" style="color:#67d392;">Synced</span></p>
-        </div>
-      </div>
+      <div class="profile-left"><div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div><div class="profile-meta"><h2>ADMIN PANEL <span class="badge-online">Live</span></h2><p>admin@gmail.com • <span id="adminSyncStatus" style="color:#67d392;">Synced</span></p></div></div>
       <button class="btn-logout" onclick="logout()">Logout</button>
     </section>
-
     <div class="admin-stats">
       <div class="stat-box"><small>Online</small><strong id="statOnline" style="color:#67d392;">0</strong></div>
       <div class="stat-box"><small>Total Orders</small><strong id="statTotal">0</strong></div>
       <div class="stat-box"><small>Pending</small><strong id="statPending" style="color:#e7be58;">0</strong></div>
       <div class="stat-box"><small>Verify Req</small><strong id="statVerify" style="color:#54b7e6;">0</strong></div>
     </div>
-
     <div class="admin-tabs">
       <button class="admin-tab active" data-admintab="adminSubs">📥 Submissions</button>
       <button class="admin-tab" data-admintab="adminOnline">🟢 Online Users</button>
@@ -746,54 +609,34 @@
       <button class="admin-tab" data-admintab="adminRates">⚙️ Service Rates</button>
       <button class="admin-tab" data-admintab="adminNotice">📢 Notice &amp; Settings</button>
     </div>
-
     <section class="section" id="adminSubs">
       <div class="section-head"><h3>কাজের পেন্ডিং ক্যাটাগরি</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe(true);">↻ Refresh</button></div>
       <div class="pending-cat-grid" id="pendingCatGrid"></div>
       <div class="sheet-bar" id="sheetDownloadBar"></div>
-      <div class="bulk-bar">
-        <button type="button" class="btn-success" onclick="openBulkActionModal('Completed')">✅ অ্যাপ্রোভ (বাল্ক)</button>
-        <button type="button" class="btn-danger" onclick="openBulkActionModal('Rejected')">❌ রিজেক্ট (বাল্ক)</button>
-      </div>
+      <div class="bulk-bar"><button type="button" class="btn-success" onclick="openBulkActionModal('Completed')">✅ অ্যাপ্রোভ (বাল্ক)</button><button type="button" class="btn-danger" onclick="openBulkActionModal('Rejected')">❌ রিজেক্ট (বাল্ক)</button></div>
       <div class="report-log-box" id="adminBulkReportBox"></div>
       <div id="adminSubmissionsList"></div>
     </section>
-
-    <section class="section hidden" id="adminOnline">
-      <div class="section-head"><h3>বর্তমানে লগইন / অনলাইন মেম্বার (২ মিনিট)</h3><button onclick="syncOnlineUsersSafe()">↻ Refresh</button></div>
-      <div id="adminOnlineList"></div>
-    </section>
-
-    <section class="section hidden" id="adminVerify">
-      <div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (আনলকড)</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe(true);">↻ Refresh</button></div>
-      <div id="adminVerifyList"></div>
-    </section>
-
+    <section class="section hidden" id="adminOnline"><div class="section-head"><h3>বর্তমানে লগইন / অনলাইন মেম্বার (২ মিনিট)</h3><button onclick="syncOnlineUsersSafe()">↻ Refresh</button></div><div id="adminOnlineList"></div></section>
+    <section class="section hidden" id="adminVerify"><div class="section-head"><h3>অ্যাকাউন্ট ভেরিফাই রিকোয়েস্ট (আনলকড)</h3><button onclick="renderAdmin(); syncAdminFromWorkerSafe(true);">↻ Refresh</button></div><div id="adminVerifyList"></div></section>
     <section class="section hidden" id="adminRates">
-      <div class="section-head"><h3>সব বাটনের রেট সেট করুন (৳)</h3></div>
-      <div id="adminRatesList"></div>
+      <div class="section-head"><h3>সব বাটনের রেট সেট করুন (৳)</h3></div><div id="adminRatesList"></div>
       <button class="btn-primary" style="margin-top:12px;" onclick="saveRates()">✅ রেট সেভ করুন</button>
-      <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:16px;padding-top:14px;">
-        <div class="section-head"><h3>বাটন চালু / বন্ধ (ON / OFF)</h3></div>
-        <div id="adminServiceToggles"></div>
-      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:16px;padding-top:14px;"><div class="section-head"><h3>বাটন চালু / বন্ধ (ON / OFF)</h3></div><div id="adminServiceToggles"></div></div>
     </section>
-
     <section class="section hidden" id="adminNotice">
       <div class="section-head"><h3>নোটিশ, পেমেন্ট নাম্বার ও ব্যালেন্স</h3></div>
       <div class="form-group"><label>মেম্বার ড্যাশবোর্ড নোটিশ</label><input type="text" id="adminNoticeInput" placeholder="নতুন নোটিশ লিখুন..." /></div>
       <button class="btn-primary" style="margin-bottom:16px;" onclick="saveNotice()">নোটিশ আপডেট করুন</button>
-
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;margin-bottom:16px;">
         <div class="section-head"><h3>🔑 পাসওয়ার্ড সেট</h3></div>
-        <div class="form-group"><label>Facebook কুকিজ পাসওয়ার্ড</label><input type="text" id="adminSetFbCookiePassInput" placeholder="যেমন: rakib@22" /></div>
-        <div class="form-group"><label>Facebook টু এফ এ পাসওয়ার্ড</label><input type="text" id="adminSetFb2faPassInput" placeholder="যেমন: rakib@22" /></div>
-        <div class="form-group"><label>Instagram কুকিজ পাসওয়ার্ড</label><input type="text" id="adminSetIgCookiePassInput" placeholder="যেমন: rakib@22" /></div>
-        <div class="form-group"><label>Instagram টু এফ এ পাসওয়ার্ড</label><input type="text" id="adminSetIg2faPassInput" placeholder="যেমন: rakib@22" /></div>
-        <div class="form-group"><label>জিমেইল পাসওয়ার্ড</label><input type="text" id="adminSetGmailPassInput" placeholder="যেমন: rakib@57" /></div>
+        <div class="form-group"><label>Facebook কুকিজ পাসওয়ার্ড</label><input type="text" id="adminSetFbCookiePassInput" /></div>
+        <div class="form-group"><label>Facebook টু এফ এ পাসওয়ার্ড</label><input type="text" id="adminSetFb2faPassInput" /></div>
+        <div class="form-group"><label>Instagram কুকিজ পাসওয়ার্ড</label><input type="text" id="adminSetIgCookiePassInput" /></div>
+        <div class="form-group"><label>Instagram টু এফ এ পাসওয়ার্ড</label><input type="text" id="adminSetIg2faPassInput" /></div>
+        <div class="form-group"><label>জিমেইল পাসওয়ার্ড</label><input type="text" id="adminSetGmailPassInput" /></div>
         <button class="btn-success" style="width:100%;padding:11px;" id="adminSetPassBtn" onclick="saveAdminGmailPassword()">🔑 পাসওয়ার্ড সেট</button>
       </div>
-
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;margin-bottom:16px;">
         <h4 style="font-size:13px;margin-bottom:10px;color:#e9d97a;">পেমেন্ট নাম্বার</h4>
         <div class="form-group"><label>বিকাশ (Send Money)</label><input type="text" id="payNumBkash" /></div>
@@ -809,18 +652,14 @@
     </section>
   </div>
 
-  <!-- ================= MODAL ================= -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" id="modalBox">
-      <h3 id="modalTitle">Modal</h3>
-      <p id="modalText"></p>
-      <div id="modalBody"></div>
+      <h3 id="modalTitle">Modal</h3><p id="modalText"></p><div id="modalBody"></div>
       <div class="check-status" id="checkStatus"></div>
       <div class="modal-actions" id="modalActions"><button class="btn-secondary" id="closeModal">বন্ধ করুন</button></div>
     </div>
   </div>
 
-  <!-- ================= INSTANT WELCOME & PRAYER POPUP ================= -->
   <div class="ez-toast-overlay" id="ezToastOverlay">
     <div class="ez-toast-card" id="ezToastCard">
       <div class="ez-toast-icon" id="ezToastIcon">🎉</div>
@@ -834,31 +673,19 @@
     const EZ_WELCOME_TEXT = "স্বাগতম আর্নিং জোনে! আপনার যাত্রা সফল ও আনন্দদায়ক হোক।";
     const EZ_PRAYER_TEXT = "ওয়াক্ত হয়েছে, নামাজের প্রস্তুতি নিন। মনে রাখবেন, নামাজ জান্নাতের চাবিকাঠি।";
     const BD_AZAN_TIMES = [
-      { name: "ফজর", time: "05:18" },
-      { name: "যোহর", time: "12:00" },
-      { name: "আসর", time: "15:40" },
-      { name: "মাগরিব", time: "17:18" },
-      { name: "এশা", time: "18:40" }
+      { name: "ফজর", time: "05:18" }, { name: "যোহর", time: "12:00" },
+      { name: "আসর", time: "15:40" }, { name: "মাগরিব", time: "17:18" }, { name: "এশা", time: "18:40" }
     ];
     let lastPrayerAlertKey = "";
 
-    /* Real-time Cross-Tab Sync Channel */
     const ezSyncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("ez_live_sync") : null;
-    function broadcastSyncEvent(type, payload = {}) {
-      try { ezSyncChannel?.postMessage({ type, payload, ts: Date.now() }); } catch (_) {}
-    }
+    function broadcastSyncEvent(type, payload = {}) { try { ezSyncChannel?.postMessage({ type, payload, ts: Date.now() }); } catch (_) {} }
     if (ezSyncChannel) {
       ezSyncChannel.onmessage = (ev) => {
-        const msg = ev?.data;
-        if (!msg) return;
+        const msg = ev?.data; if (!msg) return;
         if (sessionStorage.getItem("ez_role") === "admin" && !adminApp.classList.contains("hidden")) {
-          if (msg.type === "order_submitted" || msg.type === "state_updated") {
-            state = loadState();
-            renderAdmin(false);
-          }
-          if (msg.type === "presence_updated") {
-            syncOnlineUsersSafe();
-          }
+          if (msg.type === "order_submitted" || msg.type === "state_updated") { state = loadState(); renderAdmin(false); }
+          if (msg.type === "presence_updated") syncOnlineUsersSafe();
         }
       };
     }
@@ -866,49 +693,28 @@
     window.addEventListener("storage", (e) => {
       if (e.key === STATE_KEY || e.key === ONLINE_KEY) {
         state = loadState();
-        if (sessionStorage.getItem("ez_role") === "admin" && !adminApp.classList.contains("hidden")) {
-          renderAdmin(false);
-          syncOnlineUsersSafe();
-        } else if (sessionStorage.getItem("ez_role") === "member" && !memberApp.classList.contains("hidden")) {
-          renderMember();
-        }
+        if (sessionStorage.getItem("ez_role") === "admin" && !adminApp.classList.contains("hidden")) { renderAdmin(false); syncOnlineUsersSafe(); }
+        else if (sessionStorage.getItem("ez_role") === "member" && !memberApp.classList.contains("hidden")) renderMember();
       }
     });
 
     function speakBangla(text) {
-      try {
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "bn-BD";
-        utter.rate = 0.95;
-        window.speechSynthesis.speak(utter);
-      } catch (_) {}
+      try { if (!("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "bn-BD"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (_) {}
     }
-
     function showEzToast(title, text, isPrayer = false) {
-      const overlay = document.getElementById("ezToastOverlay");
-      const card = document.getElementById("ezToastCard");
+      const overlay = document.getElementById("ezToastOverlay"), card = document.getElementById("ezToastCard");
       if (!overlay || !card) return;
       card.classList.toggle("prayer", Boolean(isPrayer));
       document.getElementById("ezToastIcon").textContent = isPrayer ? "🕌" : "🎉";
       document.getElementById("ezToastTitle").textContent = title;
       document.getElementById("ezToastText").textContent = text;
-      overlay.classList.add("show");
-      speakBangla(text);
+      overlay.classList.add("show"); speakBangla(text);
     }
-
-    function closeEzToast() {
-      document.getElementById("ezToastOverlay")?.classList.remove("show");
-      try { window.speechSynthesis?.cancel(); } catch (_) {}
-    }
+    function closeEzToast() { document.getElementById("ezToastOverlay")?.classList.remove("show"); try { window.speechSynthesis?.cancel(); } catch (_) {} }
 
     function checkPrayerReminder() {
       const now = new Date();
-      const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", hour12: false
-      }).formatToParts(now);
+      const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
       const get = t => parts.find(p => p.type === t)?.value || "00";
       const dateKey = `${get("year")}-${get("month")}-${get("day")}`;
       const nowMinutes = Number(get("hour")) * 60 + Number(get("minute"));
@@ -916,10 +722,7 @@
         const [h, m] = p.time.split(":").map(Number);
         if (nowMinutes === h * 60 + m - 5) {
           const alertKey = `${dateKey}_${p.name}`;
-          if (lastPrayerAlertKey !== alertKey) {
-            lastPrayerAlertKey = alertKey;
-            showEzToast(`${p.name} নামাজের সময়`, EZ_PRAYER_TEXT, true);
-          }
+          if (lastPrayerAlertKey !== alertKey) { lastPrayerAlertKey = alertKey; showEzToast(`${p.name} নামাজের সময়`, EZ_PRAYER_TEXT, true); }
           break;
         }
       }
@@ -954,15 +757,8 @@
     const SERVICE_PASS_OVERRIDE_KEY = "ez_admin_service_passes_v1";
     const DECIDED_IDS_KEY = "ez_decided_order_ids_v1";
 
-    function loadDecidedIds() {
-      try { return new Set(JSON.parse(localStorage.getItem(DECIDED_IDS_KEY) || "[]").map(String)); }
-      catch (_) { return new Set(); }
-    }
-    function markOrderDecided(id) {
-      const set = loadDecidedIds();
-      set.add(String(id));
-      localStorage.setItem(DECIDED_IDS_KEY, JSON.stringify(Array.from(set).slice(-500)));
-    }
+    function loadDecidedIds() { try { return new Set(JSON.parse(localStorage.getItem(DECIDED_IDS_KEY) || "[]").map(String)); } catch (_) { return new Set(); } }
+    function markOrderDecided(id) { const set = loadDecidedIds(); set.add(String(id)); localStorage.setItem(DECIDED_IDS_KEY, JSON.stringify(Array.from(set).slice(-500))); }
 
     function loadServicePasswords() {
       try {
@@ -974,9 +770,7 @@
           ig_2fa: (saved.ig_2fa || FIXED_SOCIAL_PASS).trim(),
           gmail: (localStorage.getItem(GMAIL_PASS_OVERRIDE_KEY) || saved.gmail || FIXED_GMAIL_PASS).trim()
         };
-      } catch (_) {
-        return { fb_cookies: FIXED_SOCIAL_PASS, fb_2fa: FIXED_SOCIAL_PASS, ig_cookies: FIXED_SOCIAL_PASS, ig_2fa: FIXED_SOCIAL_PASS, gmail: FIXED_GMAIL_PASS };
-      }
+      } catch (_) { return { fb_cookies: FIXED_SOCIAL_PASS, fb_2fa: FIXED_SOCIAL_PASS, ig_cookies: FIXED_SOCIAL_PASS, ig_2fa: FIXED_SOCIAL_PASS, gmail: FIXED_GMAIL_PASS }; }
     }
     function getActiveGmailPassword() { return loadServicePasswords().gmail; }
     function getServicePassword(serviceKey) { const map = loadServicePasswords(); return map[serviceKey] || map.gmail; }
@@ -998,22 +792,11 @@
     const WITHDRAW_MIN = 100, WITHDRAW_MAX = 50000, WITHDRAW_FEE = 5;
     const DEFAULT_PAYMENT_NUMBERS = { bKash: "01337026799", Nagad: "01337026799", Upay: "01337026799", Binance: "941520834" };
     const ADMIN_CATEGORIES = [
-      { key: "all", label: "সব সাবমিশন" },
-      { key: "fb_cookies", label: "ফেসবুক কুকিজ" },
-      { key: "fb_2fa", label: "ফেসবুক 2FA" },
-      { key: "fb_combo", label: "2FA+Cookies" },
-      { key: "ig_cookies", label: "ইনস্টাগ্রাম কুকিজ" },
-      { key: "ig_2fa", label: "ইনস্টাগ্রাম 2FA" },
-      { key: "gmail", label: "জিমেইল" },
-      { key: "withdraw", label: "উইথড্র" }
+      { key: "all", label: "সব সাবমিশন" }, { key: "fb_cookies", label: "ফেসবুক কুকিজ" }, { key: "fb_2fa", label: "ফেসবুক 2FA" },
+      { key: "fb_combo", label: "2FA+Cookies" }, { key: "ig_cookies", label: "ইনস্টাগ্রাম কুকিজ" }, { key: "ig_2fa", label: "ইনস্টাগ্রাম 2FA" },
+      { key: "gmail", label: "জিমেইল" }, { key: "withdraw", label: "উইথড্র" }
     ];
-    let selectedAdminCat = "all";
-    let pendingProfilePhotoDataUrl = "";
-    let onlineUsersCache = [];
-    let presenceTimer = null;
-    let adminPollTimer = null;
-    let igTotpTimer = null;
-    let activeJobPageType = "";
+    let selectedAdminCat = "all", pendingProfilePhotoDataUrl = "", onlineUsersCache = [], presenceTimer = null, adminPollTimer = null, igTotpTimer = null, activeJobPageType = "";
 
     const COMING_SOON_SERVICES = ["Lottery", "Ads Promotion", "Business Tools", "AI Tools", "Digital Product", "Premium", "Freelance"];
     const TASK_CHANNELS = [
@@ -1051,12 +834,8 @@
     ];
 
     function renderVipLeaderboard() {
-      const box = document.getElementById("vipLeaderboardList");
-      if (!box) return;
-      box.innerHTML = VIP_EARNERS.map(u => {
-        const rankClass = u.rank <= 3 ? ` rank-${u.rank}` : "";
-        return `<div class="leader-card${rankClass}"><div class="leader-left"><div class="leader-rank-pill">#${u.rank}</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">${u.badge}</span><div class="leader-avatar" style="background:${u.bg};">${u.initials}</div></div><div class="leader-info"><strong>${u.name}</strong><small>${u.role}</small></div></div><div class="leader-amt">${u.amount}</div></div>`;
-      }).join("");
+      const box = document.getElementById("vipLeaderboardList"); if (!box) return;
+      box.innerHTML = VIP_EARNERS.map(u => `<div class="leader-card${u.rank <= 3 ? ` rank-${u.rank}` : ""}"><div class="leader-left"><div class="leader-rank-pill">#${u.rank}</div><div class="leader-avatar-wrap"><span class="leader-vip-badge">${u.badge}</span><div class="leader-avatar" style="background:${u.bg};">${u.initials}</div></div><div class="leader-info"><strong>${u.name}</strong><small>${u.role}</small></div></div><div class="leader-amt">${u.amount}</div></div>`).join("");
     }
 
     function setMemberTab(tabName, scrollTargetId = "") {
@@ -1113,6 +892,8 @@
         if (sessionStorage.getItem("ez_role") === "admin") {
           headers["X-Admin-Role"] = "admin";
           headers["X-Admin-Email"] = ADMIN_EMAIL;
+          headers["X-Admin-Key"] = ADMIN_PASS;
+          headers["Authorization"] = `Bearer ${ADMIN_PASS}`;
         }
         const opts = { method, headers, cache: "no-store", mode: "cors" };
         if (body !== null) opts.body = JSON.stringify(body);
@@ -1125,12 +906,9 @@
     function extractArrayFromWorker(res) {
       if (!res) return [];
       if (Array.isArray(res)) return res;
-      if (Array.isArray(res.items)) return res.items;
-      if (Array.isArray(res.orders)) return res.orders;
-      if (Array.isArray(res.requests)) return res.requests;
-      if (Array.isArray(res.users)) return res.users;
-      if (Array.isArray(res.list)) return res.list;
-      if (Array.isArray(res.data)) return res.data;
+      for (const k of ["items", "orders", "requests", "users", "list", "data"]) {
+        if (Array.isArray(res[k])) return res[k];
+      }
       return [];
     }
 
@@ -1138,28 +916,16 @@
       if (!raw || typeof raw !== "object") return null;
       const id = Number(raw.id ?? raw.orderId ?? Date.now());
       return {
-        id,
-        memberId: raw.memberId || raw.userId || "110258",
-        memberEmail: raw.memberEmail || raw.email || "",
+        id, memberId: raw.memberId || raw.userId || "110258", memberEmail: raw.memberEmail || raw.email || "",
         kind: raw.kind || (String(raw.type || "").toLowerCase().includes("withdraw") ? "withdraw" : "task"),
-        net: raw.net || "",
-        method: raw.method || "",
-        charge: Number(raw.charge || 0),
-        totalDeduction: Number(raw.totalDeduction || raw.amount || 0),
-        type: raw.type || "Task",
-        uid: raw.uid || raw.account || "-",
-        password: raw.password || "",
-        extra: raw.extra || raw.details || "-",
-        amount: Number(raw.amount || 0),
-        status: raw.status || "Pending"
+        net: raw.net || "", method: raw.method || "", charge: Number(raw.charge || 0),
+        totalDeduction: Number(raw.totalDeduction || raw.amount || 0), type: raw.type || "Task",
+        uid: raw.uid || raw.account || "-", password: raw.password || "", extra: raw.extra || raw.details || "-",
+        amount: Number(raw.amount || 0), status: raw.status || "Pending"
       };
     }
 
-    function normalizeLastSeenMs(val, fallbackNow) {
-      const n = Number(val);
-      if (!Number.isFinite(n) || n <= 0) return fallbackNow;
-      return n < 1e12 ? n * 1000 : n;
-    }
+    function normalizeLastSeenMs(val, fallbackNow) { const n = Number(val); return (!Number.isFinite(n) || n <= 0) ? fallbackNow : (n < 1e12 ? n * 1000 : n); }
 
     function saveLocalPresence(entry) {
       const now = Date.now();
@@ -1174,8 +940,7 @@
       const user = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       if (!user.email && !user.id) return;
       const payload = { id: user.id || "110258", name: user.name || "EARNING ZONE", email: user.email || "", online, lastSeen: Date.now() };
-      saveLocalPresence(payload);
-      broadcastSyncEvent("presence_updated", payload);
+      saveLocalPresence(payload); broadcastSyncEvent("presence_updated", payload);
       await ezWorkerApi("/api/presence/ping", "POST", payload);
     }
 
@@ -1191,10 +956,7 @@
       const localList = JSON.parse(localStorage.getItem(ONLINE_KEY) || "[]").filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
       const workerUsers = extractArrayFromWorker(res);
       const merged = new Map(localList.map(u => [String(u.email || u.id).toLowerCase(), u]));
-      workerUsers.forEach(u => {
-        const lastSeen = normalizeLastSeenMs(u.lastSeen ?? u.updatedAt ?? u.ts, now);
-        if (now - lastSeen < 120000) merged.set(String(u.email || u.id).toLowerCase(), { ...u, lastSeen });
-      });
+      workerUsers.forEach(u => { const lastSeen = normalizeLastSeenMs(u.lastSeen ?? u.updatedAt ?? u.ts, now); if (now - lastSeen < 120000) merged.set(String(u.email || u.id).toLowerCase(), { ...u, lastSeen }); });
       onlineUsersCache = Array.from(merged.values());
       const rawCount = Number(res?.count ?? res?.online ?? res?.totalOnline);
       const countVal = Number.isFinite(rawCount) ? Math.max(rawCount, onlineUsersCache.length) : onlineUsersCache.length;
@@ -1204,8 +966,7 @@
     }
 
     function renderOnlineUsersList() {
-      const box = document.getElementById("adminOnlineList");
-      if (!box) return;
+      const box = document.getElementById("adminOnlineList"); if (!box) return;
       const now = Date.now();
       const list = onlineUsersCache.filter(u => now - normalizeLastSeenMs(u.lastSeen || u.updatedAt, now) < 120000);
       if (!list.length) { box.innerHTML = `<p style="color:var(--muted);font-size:12px;">এই মুহূর্তে কোনো মেম্বার অনলাইনে নেই।</p>`; return; }
@@ -1225,22 +986,14 @@
       let changed = false;
       if (cfgRes?.config) {
         if (cfgRes.config.notice) { state.notice = cfgRes.config.notice; changed = true; }
-        if (cfgRes.config.rates && typeof cfgRes.config.rates === "object") {
-          state.rates = { ...DEFAULT_RATES, ...cfgRes.config.rates };
-          localStorage.setItem(RATES_OVERRIDE_KEY, JSON.stringify(state.rates));
-          changed = true;
-        }
+        if (cfgRes.config.rates && typeof cfgRes.config.rates === "object") { state.rates = { ...DEFAULT_RATES, ...cfgRes.config.rates }; localStorage.setItem(RATES_OVERRIDE_KEY, JSON.stringify(state.rates)); changed = true; }
         if (cfgRes.config.paymentNumbers) { state.paymentNumbers = { ...state.paymentNumbers, ...cfgRes.config.paymentNumbers }; changed = true; }
       }
       const rawOrders = extractArrayFromWorker(ordersRes);
       if (rawOrders.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
-        rawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
-          const existing = map.get(String(o.id));
-          map.set(String(o.id), { ...existing, ...o });
-        });
-        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
-        changed = true;
+        rawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => { map.set(String(o.id), { ...map.get(String(o.id)), ...o }); });
+        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0)); changed = true;
       }
       if (statusRes?.ok) {
         if (Number(statusRes.balance) > state.mainBal) { state.mainBal = Number(statusRes.balance); changed = true; }
@@ -1254,30 +1007,20 @@
       const statusEl = document.getElementById("adminSyncStatus");
       if (showIndicator && statusEl) statusEl.textContent = "Syncing...";
       const [ordersRes, fallbackOrdersRes, verifyRes] = await Promise.all([
-        ezWorkerApi("/admin/orders"),
-        ezWorkerApi("/api/orders/list"),
-        ezWorkerApi("/admin/verify-requests")
+        ezWorkerApi("/admin/orders"), ezWorkerApi("/api/orders/list"), ezWorkerApi("/admin/verify-requests")
       ]);
       const decidedIds = loadDecidedIds();
       let changed = false;
-
-      const combinedRawOrders = [
-        ...extractArrayFromWorker(ordersRes),
-        ...extractArrayFromWorker(fallbackOrdersRes)
-      ];
+      const combinedRawOrders = [...extractArrayFromWorker(ordersRes), ...extractArrayFromWorker(fallbackOrdersRes)];
       if (combinedRawOrders.length > 0) {
         const map = new Map(state.orders.map(o => [String(o.id), o]));
         combinedRawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
           const existing = map.get(String(o.id));
-          if (decidedIds.has(String(o.id)) && existing && existing.status !== "Pending" && o.status === "Pending") {
-            return;
-          }
+          if (decidedIds.has(String(o.id)) && existing && existing.status !== "Pending" && o.status === "Pending") return;
           map.set(String(o.id), { ...existing, ...o });
         });
-        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
-        changed = true;
+        state.orders = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0)); changed = true;
       }
-
       const rawVerify = extractArrayFromWorker(verifyRes);
       if (rawVerify.length > 0) { state.verifyRequests = rawVerify; changed = true; }
       if (changed) { saveState(); if (!adminApp.classList.contains("hidden")) renderAdmin(false); }
@@ -1331,59 +1074,33 @@
         saved.rates = { ...DEFAULT_RATES, ...(saved.rates || {}), ...(overrideRates || {}) };
         saved.paymentNumbers = { ...DEFAULT_PAYMENT_NUMBERS, ...(saved.paymentNumbers || {}) };
         saved.verifyRequests = Array.isArray(saved.verifyRequests) ? saved.verifyRequests : [];
-        saved.isVerified = true;
-        saved.enabledServices = saved.enabledServices || {};
+        saved.isVerified = true; saved.enabledServices = saved.enabledServices || {};
         saved.approvedCounts = saved.approvedCounts || { facebook: 0, gmail: 0, instagram: 0 };
         saved.totalWithdrawn = Number(saved.totalWithdrawn || 0);
         saved.orders = Array.isArray(saved.orders) ? saved.orders : [];
         return saved;
       }
-      return {
-        mainBal: 0, todayBal: 0, totalWithdrawn: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল",
-        isVerified: true, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS },
-        verifyRequests: [], rates: { ...DEFAULT_RATES, ...(overrideRates || {}) }, orders: [],
-        lastBulkSummary: null, enabledServices: {}, approvedCounts: { facebook: 0, gmail: 0, instagram: 0 }, profileAvatar: ""
-      };
+      return { mainBal: 0, todayBal: 0, totalWithdrawn: 0, notice: "ডিজিটাল টাস্ক ও সার্ভিস প্যানেল", isVerified: true, paymentNumbers: { ...DEFAULT_PAYMENT_NUMBERS }, verifyRequests: [], rates: { ...DEFAULT_RATES, ...(overrideRates || {}) }, orders: [], lastBulkSummary: null, enabledServices: {}, approvedCounts: { facebook: 0, gmail: 0, instagram: 0 }, profileAvatar: "" };
     }
-    function saveState() {
-      state.isVerified = true;
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      localStorage.setItem(RATES_OVERRIDE_KEY, JSON.stringify(state.rates || DEFAULT_RATES));
-      broadcastSyncEvent("state_updated");
-    }
+    function saveState() { state.isVerified = true; localStorage.setItem(STATE_KEY, JSON.stringify(state)); localStorage.setItem(RATES_OVERRIDE_KEY, JSON.stringify(state.rates || DEFAULT_RATES)); broadcastSyncEvent("state_updated"); }
 
     let state = loadState();
     initTickerRows();
 
     function normalizeAccountKey(id) { return String(id || "").trim().toLowerCase().replace(/^@+/, ""); }
-    function isDuplicateUid(uid) {
-      const clean = normalizeAccountKey(uid);
-      if (!clean) return false;
-      return state.orders.some(o => o.kind !== "withdraw" && normalizeAccountKey(o.uid) === clean);
-    }
+    function isDuplicateUid(uid) { const clean = normalizeAccountKey(uid); return clean ? state.orders.some(o => o.kind !== "withdraw" && normalizeAccountKey(o.uid) === clean) : false; }
 
     const loginScreen = document.getElementById("loginScreen"), memberApp = document.getElementById("memberApp"), memberNav = document.getElementById("memberNav"), adminApp = document.getElementById("adminApp");
     const loginError = document.getElementById("loginError"), authSuccess = document.getElementById("authSuccess");
 
     document.getElementById("loginBtn").onclick = () => {
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("loginPass").value;
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase(), pass = document.getElementById("loginPass").value;
       loginError.textContent = ""; authSuccess.textContent = "";
-      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-        sessionStorage.setItem("ez_role", "admin"); sessionStorage.removeItem("ez_user"); showApp("admin");
-        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return;
-      }
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) { sessionStorage.setItem("ez_role", "admin"); sessionStorage.removeItem("ez_user"); showApp("admin"); showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return; }
       const savedMemberPass = localStorage.getItem("ez_demo_member_pass") || MEMBER_PASS;
-      if (email === MEMBER_EMAIL && pass === savedMemberPass) {
-        const user = { name: localStorage.getItem("ez_demo_member_name") || "EARNING ZONE", email, id: "110258" };
-        sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(user)); showApp("member");
-        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return;
-      }
+      if (email === MEMBER_EMAIL && pass === savedMemberPass) { const user = { name: localStorage.getItem("ez_demo_member_name") || "EARNING ZONE", email, id: "110258" }; sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(user)); showApp("member"); showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return; }
       const found = loadUsers().find(u => u.email === email && u.password === pass);
-      if (found) {
-        sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(found)); showApp("member");
-        showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return;
-      }
+      if (found) { sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(found)); showApp("member"); showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false); return; }
       loginError.textContent = "❌ ইমেইল অথবা পাসওয়ার্ড ভুল হয়েছে!";
     };
 
@@ -1396,18 +1113,14 @@
       const newUser = { name, email, password, id: String(Math.floor(100000 + Math.random() * 899999)) };
       users.push(newUser); saveUsers(users);
       sessionStorage.setItem("ez_role", "member"); sessionStorage.setItem("ez_user", JSON.stringify(newUser));
-      authSuccess.textContent = "✅ অ্যাকাউন্ট তৈরি হয়েছে!"; showApp("member");
-      showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false);
+      authSuccess.textContent = "✅ অ্যাকাউন্ট তৈরি হয়েছে!"; showApp("member"); showEzToast("স্বাগতম আর্নিং জোনে!", EZ_WELCOME_TEXT, false);
     };
 
     function logout() {
-      sendPresencePing(false);
-      if (presenceTimer) clearInterval(presenceTimer);
-      if (adminPollTimer) clearInterval(adminPollTimer);
+      sendPresencePing(false); if (presenceTimer) clearInterval(presenceTimer); if (adminPollTimer) clearInterval(adminPollTimer);
       sessionStorage.removeItem("ez_role"); sessionStorage.removeItem("ez_user");
       loginScreen.classList.remove("hidden"); memberApp.classList.add("hidden"); memberNav.classList.add("hidden"); adminApp.classList.add("hidden");
-      document.getElementById("loginPass").value = "";
-      applyUniqueButtonColors();
+      document.getElementById("loginPass").value = ""; applyUniqueButtonColors();
     }
 
     function showApp(role) {
@@ -1417,12 +1130,7 @@
         memberApp.classList.add("hidden"); memberNav.classList.add("hidden"); adminApp.classList.remove("hidden");
         renderAdmin(true);
         if (adminPollTimer) clearInterval(adminPollTimer);
-        adminPollTimer = setInterval(() => {
-          if (!adminApp.classList.contains("hidden") && !document.hidden) {
-            syncOnlineUsersSafe();
-            syncAdminFromWorkerSafe(false);
-          }
-        }, 3000);
+        adminPollTimer = setInterval(() => { if (!adminApp.classList.contains("hidden") && !document.hidden) { syncOnlineUsersSafe(); syncAdminFromWorkerSafe(false); } }, 3000);
       } else {
         if (adminPollTimer) clearInterval(adminPollTimer);
         adminApp.classList.add("hidden"); memberApp.classList.remove("hidden"); memberNav.classList.remove("hidden");
@@ -1438,18 +1146,9 @@
       { title: "Facebook & IG Job Promo", desc: "নির্বাচিত টাস্কে দ্রুত ভেরিফিকেশন ও ইনস্ট্যান্ট ক্রেডিট।" },
       { title: "Referral Program", desc: "বন্ধুকে যুক্ত করে ৬০% / ২০% পর্যন্ত কমিশন উপভোগ করুন।" }
     ];
-    let slideIdx = 0;
-    const dotsEl = document.getElementById("dots");
-    function renderSlides() {
-      dotsEl.innerHTML = "";
-      slides.forEach((s, i) => { const d = document.createElement("div"); d.className = "dot" + (i === slideIdx ? " active" : ""); d.onclick = () => { slideIdx = i; updateSlider(); }; dotsEl.appendChild(d); });
-      updateSlider();
-    }
-    function updateSlider() {
-      document.getElementById("slideTitle").textContent = slides[slideIdx].title;
-      document.getElementById("slideDesc").textContent = slides[slideIdx].desc;
-      [...dotsEl.children].forEach((d, i) => d.classList.toggle("active", i === slideIdx));
-    }
+    let slideIdx = 0; const dotsEl = document.getElementById("dots");
+    function renderSlides() { dotsEl.innerHTML = ""; slides.forEach((s, i) => { const d = document.createElement("div"); d.className = "dot" + (i === slideIdx ? " active" : ""); d.onclick = () => { slideIdx = i; updateSlider(); }; dotsEl.appendChild(d); }); updateSlider(); }
+    function updateSlider() { document.getElementById("slideTitle").textContent = slides[slideIdx].title; document.getElementById("slideDesc").textContent = slides[slideIdx].desc; [...dotsEl.children].forEach((d, i) => d.classList.toggle("active", i === slideIdx)); }
     setInterval(() => { slideIdx = (slideIdx + 1) % slides.length; updateSlider(); }, 3500);
     renderSlides();
 
@@ -1457,16 +1156,14 @@
     function clearTotpTimer() { if (igTotpTimer) { clearInterval(igTotpTimer); igTotpTimer = null; } }
     function closeModal() { clearTotpTimer(); modalBackdrop.classList.remove("show"); checkStatus.style.display = "none"; }
     document.getElementById("closeModal").onclick = closeModal;
-    function openCustomModal(title, text, bodyHtml, extraButtonsHtml = "") {
-      clearTotpTimer(); modalTitle.textContent = title; modalText.textContent = text; modalBody.innerHTML = bodyHtml;
-      checkStatus.style.display = "none"; checkStatus.className = "check-status";
-      modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`;
-      modalBackdrop.classList.add("show"); applyUniqueButtonColors();
-    }
+    function openCustomModal(title, text, bodyHtml, extraButtonsHtml = "") { clearTotpTimer(); modalTitle.textContent = title; modalText.textContent = text; modalBody.innerHTML = bodyHtml; checkStatus.style.display = "none"; checkStatus.className = "check-status"; modalActions.innerHTML = `<button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>${extraButtonsHtml}`; modalBackdrop.classList.add("show"); applyUniqueButtonColors(); }
     function showCheck(type, msg) { checkStatus.style.display = "block"; checkStatus.className = "check-status " + type; checkStatus.textContent = msg; }
 
-    /* Live Chat */
-    const chatHistory = [{ sender: "bot", text: "স্বাগতম! আমাদের লাইভ চ্যাটে আপনি জানতে পারবেন:\n• কিভাবে কাজ করবে\n• কিভাবে টাকা তুলবে\n• কিভাবে সাবমিট করবে\n• সাপোর্ট এডমিন চাইলে আমাদের ২টি চ্যানেলের লিংক পাবেন।" }];
+    const chatHistory = [{ sender: "bot", text: "স্বাগতম! আমাদের লাইভ চ্যাটে আপনি জানতে পারবেন:
+• কিভাবে কাজ করবে
+• কিভাবে টাকা তুলবে
+• কিভাবে সাবমিট করবে
+• সাপোর্ট এডমিন চাইলে আমাদের ২টি চ্যানেলের লিংক পাবেন।" }];
     function buildLiveChatReply(rawText) {
       const q = String(rawText || "").trim().toLowerCase();
       const wantsAdmin = /সাপোর্ট|এডমিন|অ্যাডমিন|admin|support|মানুষ|কথা বল|চ্যানেল|channel|telegram|টেলিগ্রাম|যোগাযোগ/.test(q);
@@ -1474,24 +1171,26 @@
       const wantsSubmit = /সাবমিট|submit|কুকিজ|cookie|2fa|জিমেইল|gmail|ফেসবুক|facebook|ইনস্টাগ্রাম|instagram/.test(q);
       const wantsWork = /কাজ|work|task|ভেরিফাই|verify|active|অ্যাক্টিভ|রেফার|referral|vip|account|অ্যাকাউন্ট/.test(q);
       const parts = [];
-      if (wantsWork || (!wantsAdmin && !wantsWithdraw && !wantsSubmit)) parts.push("কিভাবে কাজ করবে:\n1. 'Our Services' থেকে Facebook Job, Instagram Job বা Gmail Job নির্বাচন করুন।\n2. Home-এ Recent Orders ও ঘড়ি, VIP-তে Top Earners এবং Account-এ প্রোফাইল সেটিংস পাবেন।");
-      if (wantsSubmit || (!wantsAdmin && !wantsWithdraw && !wantsWork)) parts.push("কিভাবে সাবমিট করবে:\n• Facebook / Instagram: Cookies, 2FA বা 2FA+Cookies বেছে UID/Username, Password ও তথ্য দিন।\n• Gmail Job: নাম, ইমেইল ও পাসওয়ার্ড কপি করে 2FA কোড দিয়ে সাবমিট দিন।");
-      if (wantsWithdraw || (!wantsAdmin && !wantsSubmit && !wantsWork)) parts.push("কিভাবে টাকা তুলবে:\n1. 'Pay' বাটনে ক্লিক করুন।\n2. bKash, Nagad বা Binance বেছে ৳100 – ৳50,000 দিন (৳5 চার্জ)।");
+      if (wantsWork || (!wantsAdmin && !wantsWithdraw && !wantsSubmit)) parts.push("কিভাবে কাজ করবে:
+1. 'Our Services' থেকে Facebook Job, Instagram Job বা Gmail Job নির্বাচন করুন।
+2. Home-এ Recent Orders ও ঘড়ি, VIP-তে Top Earners এবং Account-এ প্রোফাইল সেটিংস পাবেন।");
+      if (wantsSubmit || (!wantsAdmin && !wantsWithdraw && !wantsWork)) parts.push("কিভাবে সাবমিট করবে:
+• Facebook / Instagram: Cookies, 2FA বা 2FA+Cookies বেছে UID/Username, Password ও তথ্য দিন।
+• Gmail Job: নাম, ইমেইল ও পাসওয়ার্ড কপি করে 2FA কোড দিয়ে সাবমিট দিন।");
+      if (wantsWithdraw || (!wantsAdmin && !wantsSubmit && !wantsWork)) parts.push("কিভাবে টাকা তুলবে:
+1. 'Pay' বাটনে ক্লিক করুন।
+2. bKash, Nagad বা Binance বেছে ৳100 – ৳50,000 দিন (৳5 চার্জ)।");
       let showChannels = false;
       if (wantsAdmin) { showChannels = true; parts.push("সাপোর্ট এডমিনের জন্য আমাদের ২টি টেলিগ্রাম চ্যানেল নিচে দেওয়া হলো:"); }
-      return { text: parts.join("\n\n"), showChannels };
+      return { text: parts.join("
+
+"), showChannels };
     }
-    function renderChatMessagesHtml() {
-      return chatHistory.map(m => {
-        const ch = m.showChannels ? `<div class="chat-channels-card"><a class="btn-success" href="${TASK_CHANNELS[0].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ১: @EARNING_ZONE_0_1</a><a class="btn-success" href="${TASK_CHANNELS[1].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ২: @FB_IG_Account_Sale</a></div>` : "";
-        return `<div class="chat-msg ${m.sender}">${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}${ch}</div>`;
-      }).join("");
-    }
+    function renderChatMessagesHtml() { return chatHistory.map(m => `<div class="chat-msg ${m.sender}">${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}${m.showChannels ? `<div class="chat-channels-card"><a class="btn-success" href="${TASK_CHANNELS[0].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ১: @EARNING_ZONE_0_1</a><a class="btn-success" href="${TASK_CHANNELS[1].url}" target="_blank" rel="noopener noreferrer">📢 চ্যানেল ২: @FB_IG_Account_Sale</a></div>` : ""}</div>`).join(""); }
     function renderLiveChatPage() { const box = document.getElementById("liveChatBox"); if (box) { box.innerHTML = renderChatMessagesHtml(); box.scrollTop = box.scrollHeight; } }
     function sendLiveChatPrompt(text) { const clean = String(text || "").trim(); if (!clean) return; chatHistory.push({ sender: "user", text: clean }); const reply = buildLiveChatReply(clean); chatHistory.push({ sender: "bot", text: reply.text, showChannels: reply.showChannels }); renderLiveChatPage(); applyUniqueButtonColors(); }
     function sendLiveChatFromInput() { const inp = document.getElementById("liveChatInput"); if (!inp || !inp.value.trim()) return; const val = inp.value.trim(); inp.value = ""; sendLiveChatPrompt(val); }
 
-    /* Account Modals */
     function openProfilePhotoModal() { pendingProfilePhotoDataUrl = state.profileAvatar || ""; openCustomModal("প্রোফাইল ছবি সেট করা", "ছবি নির্বাচন করুন।", `<div class="form-group"><input type="file" accept="image/*" onchange="handleProfilePhotoPick(event)" /><img id="profilePhotoPreview" class="ss-preview" src="${pendingProfilePhotoDataUrl}" style="${pendingProfilePhotoDataUrl ? "display:block;" : ""}" /></div>`, `<button type="button" class="btn-success" onclick="saveProfilePhoto()">সেভ করুন ✅</button>`); }
     function handleProfilePhotoPick(e) { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { pendingProfilePhotoDataUrl = reader.result; const img = document.getElementById("profilePhotoPreview"); if (img) { img.src = pendingProfilePhotoDataUrl; img.style.display = "block"; } }; reader.readAsDataURL(file); }
     function saveProfilePhoto() { if (!pendingProfilePhotoDataUrl) return showCheck("err", "❌ ছবি নির্বাচন করুন।"); state.profileAvatar = pendingProfilePhotoDataUrl; saveState(); renderMember(); showCheck("ok", "✅ আপডেট হয়েছে!"); setTimeout(closeModal, 900); }
@@ -1501,41 +1200,22 @@
     function saveChangedPassword() { const oldPass = document.getElementById("oldProfilePassInput").value, newPass = document.getElementById("newProfilePassInput").value; if (!oldPass || newPass.length < 6) return showCheck("err", "❌ অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন।"); showCheck("ok", "✅ পাসওয়ার্ড পরিবর্তন হয়েছে!"); setTimeout(closeModal, 900); }
     function openVerifyModal() { openCustomModal("অ্যাকাউন্ট ভেরিফাইড", "", `<div class="coming-soon-box" style="color:#67d392;">✅ আপনার অ্যাকাউন্টটি ভেরিফাই হয়েছে</div>`); }
 
-    /* Withdraw */
     let selectedWithdrawMethod = "bKash";
     function closeWithdrawPage() { setMemberTab("main", "ordersSection"); }
     function showWithdrawStatus(type, msg) { const el = document.getElementById("withdrawPageStatus"); if (!el) return; el.style.display = "block"; el.className = "job-page-status " + type; el.textContent = msg; }
     function openWithdrawModal() {
       selectedWithdrawMethod = "bKash";
       document.getElementById("withdrawPageSubtitle").textContent = `সর্বনিম্ন ৳${WITHDRAW_MIN} — সর্বোচ্চ ৳${WITHDRAW_MAX}`;
-      document.getElementById("withdrawPageBody").innerHTML = `
-        <div class="withdraw-banner">যত টাকাই উঠান ৫ টাকা চার্জ কাটবে</div>
-        <div class="method-grid three" id="withdrawMethods">
-          <button type="button" class="method-chip active" data-method="bKash" onclick="selectWithdrawMethod('bKash')">${getPayLogoHtml("bKash")}বিকাশ</button>
-          <button type="button" class="method-chip" data-method="Nagad" onclick="selectWithdrawMethod('Nagad')">${getPayLogoHtml("Nagad")}নগদ</button>
-          <button type="button" class="method-chip" data-method="Binance" onclick="selectWithdrawMethod('Binance')">${getPayLogoHtml("Binance")}Binance</button>
-        </div>
-        <div class="form-group"><label>Account / ID</label><input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" /></div>
-        <div class="form-group"><label>Amount (৳)</label><input type="number" id="withdrawAmount" placeholder="100" oninput="updateWithdrawSummary()" /></div>
-        <div class="summary-box"><div class="summary-row"><span>পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div><div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView">৳0.00</strong></div></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="closeWithdrawPage()">বন্ধ করুন</button><button type="button" class="btn-success" style="flex:1;" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button></div>`;
+      document.getElementById("withdrawPageBody").innerHTML = `<div class="withdraw-banner">যত টাকাই উঠান ৫ টাকা চার্জ কাটবে</div><div class="method-grid three" id="withdrawMethods"><button type="button" class="method-chip active" data-method="bKash" onclick="selectWithdrawMethod('bKash')">${getPayLogoHtml("bKash")}বিকাশ</button><button type="button" class="method-chip" data-method="Nagad" onclick="selectWithdrawMethod('Nagad')">${getPayLogoHtml("Nagad")}নগদ</button><button type="button" class="method-chip" data-method="Binance" onclick="selectWithdrawMethod('Binance')">${getPayLogoHtml("Binance")}Binance</button></div><div class="form-group"><label>Account / ID</label><input type="text" id="withdrawAccount" placeholder="017XXXXXXXX" /></div><div class="form-group"><label>Amount (৳)</label><input type="number" id="withdrawAmount" placeholder="100" oninput="updateWithdrawSummary()" /></div><div class="summary-box"><div class="summary-row"><span>পরিমাণ</span><strong id="wdAmtView">৳0.00</strong></div><div class="summary-row"><span>মোট কাটবে</span><strong id="wdTotalView">৳0.00</strong></div></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="closeWithdrawPage()">বন্ধ করুন</button><button type="button" class="btn-success" style="flex:1;" onclick="verifyAndSubmitWithdraw()">উইথড্র করুন ✅</button></div>`;
       setMemberTab("withdraw");
     }
     function selectWithdrawMethod(m) { selectedWithdrawMethod = m; document.querySelectorAll("#withdrawMethods .method-chip").forEach(b => b.classList.toggle("active", b.dataset.method === m)); }
     function updateWithdrawSummary() { const amt = Number(document.getElementById("withdrawAmount")?.value || 0); document.getElementById("wdAmtView").textContent = `৳${amt.toFixed(2)}`; document.getElementById("wdTotalView").textContent = amt > 0 ? `৳${(amt + WITHDRAW_FEE).toFixed(2)}` : "৳0.00"; }
 
     async function submitOrderToWorkerAndLocal(orderObj, statusElFn) {
-      state = loadState();
-      state.orders.unshift(orderObj);
-      saveState();
-      broadcastSyncEvent("order_submitted", orderObj);
-      renderMember();
+      state = loadState(); state.orders.unshift(orderObj); saveState(); broadcastSyncEvent("order_submitted", orderObj); renderMember();
       const res = await ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      if (!res) {
-        statusElFn("ok", "✅ সাবমিট সেভ হয়েছে এবং অ্যাডমিন প্যানেলে পাঠানো হয়েছে (লোকাল/রিট্রাই)।");
-      } else {
-        statusElFn("ok", "✅ সাবমিট সম্পন্ন হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে!");
-      }
+      statusElFn("ok", res ? "✅ সাবমিট সম্পন্ন হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে!" : "✅ সাবমিট সেভ হয়েছে এবং অ্যাডমিন প্যানেলে পাঠানো হয়েছে (লোকাল/রিট্রাই)।");
     }
 
     function verifyAndSubmitWithdraw() {
@@ -1546,8 +1226,7 @@
       state.mainBal = Number((state.mainBal - total).toFixed(2));
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
       const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "withdraw", method: selectedWithdrawMethod, charge: WITHDRAW_FEE, totalDeduction: total, type: `Withdraw (${selectedWithdrawMethod})`, uid: acc, password: "", extra: `Amount: ৳${amt} | Charge: ৳${WITHDRAW_FEE}`, amount: amt, status: "Pending" };
-      submitOrderToWorkerAndLocal(orderObj, showWithdrawStatus);
-      setTimeout(closeWithdrawPage, 1200);
+      submitOrderToWorkerAndLocal(orderObj, showWithdrawStatus); setTimeout(closeWithdrawPage, 1200);
     }
 
     function openComingSoonModal(name) { openCustomModal(name, `রেট: ৳${formatRate(getServiceRate(name))}`, `<div class="coming-soon-box">কাজ চলছে খুব তাড়াতাড়ি অন হবে</div>`); }
@@ -1567,7 +1246,7 @@
     function refreshSocialFakeName(id) { const el = document.getElementById(id); if (el) el.textContent = pickUniqueFemaleName(); }
     function buildSocialFakeNameCard(displayId, passValue, passLabel) {
       const initialName = pickUniqueFemaleName();
-      return `<div class="fake-name-card"><div class="fake-name-top"><span style="font-size:12px;font-weight:700;color:#92d4f5;">✨ ফেক নাম (মেয়েদের)</span><button type="button" class="btn-mini" onclick="refreshSocialFakeName('${displayId}')">🔄 নাম চেঞ্জ</button></div><div class="fake-name-value" id="${displayId}">${initialName}</div><div class="fake-name-actions"><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('${displayId}').textContent, 'নাম কপি হয়েছে')">📋 নাম কপি</button><button type="button" class="btn-mini" onclick="copyJobTextValue('${passValue.replace(/'/g, "\\'")}', '${passLabel} কপি হয়েছে')">🔑 পাসওয়ার্ড কপি</button></div></div>`;
+      return `<div class="fake-name-card"><div class="fake-name-top"><span style="font-size:12px;font-weight:700;color:#92d4f5;">✨ ফেক নাম (মেয়েদের)</span><button type="button" class="btn-mini" onclick="refreshSocialFakeName('${displayId}')">🔄 নাম চেঞ্জ</button></div><div class="fake-name-value" id="${displayId}">${initialName}</div><div class="fake-name-actions"><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('${displayId}').textContent, 'নাম কপি হয়েছে')">📋 নাম কপি</button><button type="button" class="btn-mini" onclick="copyJobTextValue('${passValue.replace(/'/g, "\'")}', '${passLabel} কপি হয়েছে')">🔑 পাসওয়ার্ড কপি</button></div></div>`;
     }
 
     function openFacebookOptions() {
@@ -1578,56 +1257,31 @@
         <button type="button" class="choice-btn full-span ${isServiceEnabled("Facebook 2FA+Cookies") ? "" : "disabled-service"}" onclick="${isServiceEnabled("Facebook 2FA+Cookies") ? "openFacebookComboModal()" : "showServiceDisabledModal('Facebook 2FA+Cookies')"}"><span>🍪</span>2FA+Cookies 🍪<small>৳${formatRate(getServiceRate("Facebook 2FA+Cookies"))}</small></button>
       </div>`, false);
     }
-    function openFacebookCookiesModal() {
-      openJobPage("Facebook Cookies", `রেট: ৳${formatRate(getServiceRate("Facebook Cookies"))}`, `${buildSocialFakeNameCard("fbCookieFakeName", getServicePassword("fb_cookies"), "FB Cookies Pass")}
-        <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbCookieUid" placeholder="61597669149534" /></div>
-        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbCookiePass" placeholder="rakib@22" /></div>
-        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbCookieData" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fbCookieSubmitBtn" onclick="submitFacebookCookies()">সাবমিট করুন ✅</button></div>`, true);
-    }
+    function openFacebookCookiesModal() { openJobPage("Facebook Cookies", `রেট: ৳${formatRate(getServiceRate("Facebook Cookies"))}`, `${buildSocialFakeNameCard("fbCookieFakeName", getServicePassword("fb_cookies"), "FB Cookies Pass")}<div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbCookieUid" placeholder="61597669149534" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbCookiePass" placeholder="rakib@22" /></div><div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbCookieData" placeholder="পুরো কুকিজ এখানে পেস্ট করুন"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fbCookieSubmitBtn" onclick="submitFacebookCookies()">সাবমিট করুন ✅</button></div>`, true); }
     async function submitFacebookCookies() {
       const uid = document.getElementById("fbCookieUid").value.trim(), pass = document.getElementById("fbCookiePass").value, cookies = document.getElementById("fbCookieData").value.trim(), btn = document.getElementById("fbCookieSubmitBtn");
       if (!/^\d{5,20}$/.test(uid) || isDuplicateUid(uid) || !pass || cookies.length < 10) return showJobStatus("err", "❌ সঠিক UID, পাসওয়ার্ড ও কুকিজ দিন।");
       btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
-      const fakeName = document.getElementById("fbCookieFakeName")?.textContent?.trim() || "";
-      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook Cookies", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${cookies}`, amount: getServiceRate("Facebook Cookies"), status: "Pending" };
-      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      const fakeName = document.getElementById("fbCookieFakeName")?.textContent?.trim() || "", activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      await submitOrderToWorkerAndLocal({ id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook Cookies", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${cookies}`, amount: getServiceRate("Facebook Cookies"), status: "Pending" }, showJobStatus);
       setTimeout(closeJobPage, 1200);
     }
-    function openFacebook2FAModal() {
-      openJobPage("Facebook 2FA", `রেট: ৳${formatRate(getServiceRate("Facebook 2FA"))}`, `${buildSocialFakeNameCard("fb2faFakeName", getServicePassword("fb_2fa"), "FB 2FA Pass")}
-        <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fb2faUid" placeholder="61597669149534" /></div>
-        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fb2faPass" placeholder="rakib@22" /></div>
-        <div class="form-group"><label>পুরো ফেসবুক 2FA দিন 👇</label><textarea id="fb2faSecret" placeholder="2FA কী / কোড"></textarea></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fb2faSubmitBtn" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button></div>`, true);
-    }
+    function openFacebook2FAModal() { openJobPage("Facebook 2FA", `রেট: ৳${formatRate(getServiceRate("Facebook 2FA"))}`, `${buildSocialFakeNameCard("fb2faFakeName", getServicePassword("fb_2fa"), "FB 2FA Pass")}<div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fb2faUid" placeholder="61597669149534" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fb2faPass" placeholder="rakib@22" /></div><div class="form-group"><label>পুরো ফেসবুক 2FA দিন 👇</label><textarea id="fb2faSecret" placeholder="2FA কী / কোড"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fb2faSubmitBtn" onclick="submitFacebook2FA()">সাবমিট করুন ✅</button></div>`, true); }
     async function submitFacebook2FA() {
       const uid = document.getElementById("fb2faUid").value.trim(), pass = document.getElementById("fb2faPass").value, secret = document.getElementById("fb2faSecret").value.trim(), btn = document.getElementById("fb2faSubmitBtn");
       if (!/^\d{5,20}$/.test(uid) || isDuplicateUid(uid) || !pass || secret.length < 6) return showJobStatus("err", "❌ সঠিক UID, পাসওয়ার্ড ও 2FA দিন।");
       btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
-      const fakeName = document.getElementById("fb2faFakeName")?.textContent?.trim() || "";
-      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${secret}`, amount: getServiceRate("Facebook 2FA"), status: "Pending" };
-      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      const fakeName = document.getElementById("fb2faFakeName")?.textContent?.trim() || "", activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      await submitOrderToWorkerAndLocal({ id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${secret}`, amount: getServiceRate("Facebook 2FA"), status: "Pending" }, showJobStatus);
       setTimeout(closeJobPage, 1200);
     }
-    function openFacebookComboModal() {
-      openJobPage("2FA+Cookies 🍪", `রেট: ৳${formatRate(getServiceRate("Facebook 2FA+Cookies"))}`, `${buildSocialFakeNameCard("fbComboFakeName", getServicePassword("fb_2fa"), "FB Pass")}
-        <div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbComboUid" placeholder="61597669149534" /></div>
-        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbComboPass" placeholder="rakib@22" /></div>
-        <div class="form-group"><label>ফেসবুক 2FA দিন 👇</label><textarea id="fbCombo2fa"></textarea></div>
-        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbComboCookies"></textarea></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fbComboSubmitBtn" onclick="submitFacebookCombo()">সাবমিট করুন ✅</button></div>`, true);
-    }
+    function openFacebookComboModal() { openJobPage("2FA+Cookies 🍪", `রেট: ৳${formatRate(getServiceRate("Facebook 2FA+Cookies"))}`, `${buildSocialFakeNameCard("fbComboFakeName", getServicePassword("fb_2fa"), "FB Pass")}<div class="form-group"><label>ফেসবুক UID দিন 👇</label><input type="text" id="fbComboUid" placeholder="61597669149534" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="fbComboPass" placeholder="rakib@22" /></div><div class="form-group"><label>ফেসবুক 2FA দিন 👇</label><textarea id="fbCombo2fa"></textarea></div><div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="fbComboCookies"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openFacebookOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="fbComboSubmitBtn" onclick="submitFacebookCombo()">সাবমিট করুন ✅</button></div>`, true); }
     async function submitFacebookCombo() {
       const uid = document.getElementById("fbComboUid").value.trim(), pass = document.getElementById("fbComboPass").value, secret = document.getElementById("fbCombo2fa").value.trim(), cookies = document.getElementById("fbComboCookies").value.trim(), btn = document.getElementById("fbComboSubmitBtn");
       if (!/^\d{5,20}$/.test(uid) || isDuplicateUid(uid) || !pass || secret.length < 6 || cookies.length < 10) return showJobStatus("err", "❌ সব তথ্য দিন।");
       btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
-      const fakeName = document.getElementById("fbComboFakeName")?.textContent?.trim() || "";
-      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA+Cookies", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}2FA: ${secret} | Cookies: ${cookies}`, amount: getServiceRate("Facebook 2FA+Cookies"), status: "Pending" };
-      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      const fakeName = document.getElementById("fbComboFakeName")?.textContent?.trim() || "", activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      await submitOrderToWorkerAndLocal({ id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "fb", type: "Facebook 2FA+Cookies", uid, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}2FA: ${secret} | Cookies: ${cookies}`, amount: getServiceRate("Facebook 2FA+Cookies"), status: "Pending" }, showJobStatus);
       setTimeout(closeJobPage, 1200);
     }
 
@@ -1637,22 +1291,13 @@
         <button type="button" class="choice-btn ${isServiceEnabled("Instagram 2FA") ? "" : "disabled-service"}" onclick="${isServiceEnabled("Instagram 2FA") ? "openInstagram2FAModal()" : "showServiceDisabledModal('Instagram 2FA')"}"><span>🔐</span>Instagram 2FA<small>৳${formatRate(getServiceRate("Instagram 2FA"))}</small></button>
       </div>`, false);
     }
-    function openInstagramCookiesModal() {
-      openJobPage("Instagram Cookies", `রেট: ৳${formatRate(getServiceRate("Instagram Cookies"))}`, `${buildSocialFakeNameCard("igCookieFakeName", getServicePassword("ig_cookies"), "IG Cookies Pass")}
-        <div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igCookieUser" placeholder="rakib_bd" /></div>
-        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="igCookiePass" /></div>
-        <div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookieData"></textarea></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button></div>`, true);
-    }
+    function openInstagramCookiesModal() { openJobPage("Instagram Cookies", `রেট: ৳${formatRate(getServiceRate("Instagram Cookies"))}`, `${buildSocialFakeNameCard("igCookieFakeName", getServicePassword("ig_cookies"), "IG Cookies Pass")}<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="igCookieUser" placeholder="rakib_bd" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="igCookiePass" /></div><div class="form-group"><label>পুরো কুকিজ দিন 👇</label><textarea id="igCookieData"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="igCookieSubmitBtn" onclick="submitInstagramCookies()">সাবমিট করুন ✅</button></div>`, true); }
     async function submitInstagramCookies() {
       const username = document.getElementById("igCookieUser").value.trim(), pass = document.getElementById("igCookiePass").value, cookies = document.getElementById("igCookieData").value.trim(), btn = document.getElementById("igCookieSubmitBtn");
       if (!username || isDuplicateUid(username) || !pass || cookies.length < 10) return showJobStatus("err", "❌ সঠিক তথ্য দিন।");
       btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); await new Promise(r => setTimeout(r, 800));
-      const cleanUser = username.startsWith("@") ? username : `@${username}`;
-      const fakeName = document.getElementById("igCookieFakeName")?.textContent?.trim() || "";
-      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram Cookies", uid: cleanUser, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${cookies}`, amount: getServiceRate("Instagram Cookies"), status: "Pending" };
-      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      const cleanUser = username.startsWith("@") ? username : `@${username}`, fakeName = document.getElementById("igCookieFakeName")?.textContent?.trim() || "", activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      await submitOrderToWorkerAndLocal({ id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram Cookies", uid: cleanUser, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${cookies}`, amount: getServiceRate("Instagram Cookies"), status: "Pending" }, showJobStatus);
       setTimeout(closeJobPage, 1200);
     }
 
@@ -1674,18 +1319,8 @@
     }
     function openInstagram2FAModal() {
       clearTotpTimer();
-      openJobPage("Instagram 2FA", `রেট: ৳${formatRate(getServiceRate("Instagram 2FA"))}`, `${buildSocialFakeNameCard("ig2faFakeName", getServicePassword("ig_2fa"), "IG 2FA Pass")}
-        <div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2faUser" placeholder="rakib_bd" /></div>
-        <div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="ig2faPass" /></div>
-        <div class="form-group"><label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label><textarea id="ig2faSecret" oninput="updateIgTotpPreview()"></textarea></div>
-        <div class="totp-box"><div><div class="totp-code" id="igTotpCode">------</div><div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button></div>`, true);
-      const tick = async () => {
-        const s = document.getElementById("ig2faSecret")?.value.trim(), c = document.getElementById("igTotpCode"), r = document.getElementById("igTotpRemain");
-        if (!c || !r) return; if (!s) { c.textContent = "------"; r.textContent = "2FA কী দিলে কোড জেনারেট হবে"; return; }
-        const res = await generateTotpCode(s); if (!res) { c.textContent = "INVALID"; r.textContent = "সঠিক Base32 2FA কী দিন"; return; }
-        c.textContent = res.code; r.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
-      };
+      openJobPage("Instagram 2FA", `রেট: ৳${formatRate(getServiceRate("Instagram 2FA"))}`, `${buildSocialFakeNameCard("ig2faFakeName", getServicePassword("ig_2fa"), "IG 2FA Pass")}<div class="form-group"><label>ইনস্টাগ্রাম ইউজার নেম দিন 👇</label><input type="text" id="ig2faUser" placeholder="rakib_bd" /></div><div class="form-group"><label>পাসওয়ার্ড দিন 👇</label><input type="password" id="ig2faPass" /></div><div class="form-group"><label>পুরো ইনস্টাগ্রাম 2FA দিন 👇</label><textarea id="ig2faSecret" oninput="updateIgTotpPreview()"></textarea></div><div class="totp-box"><div><div class="totp-code" id="igTotpCode">------</div><div class="totp-meta" id="igTotpRemain">2FA কী দিলে কোড জেনারেট হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyIgTotpCode()">📋 কপি</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" onclick="openInstagramOptions()">← অপশন</button><button type="button" class="btn-success" style="flex:1;" id="ig2faSubmitBtn" onclick="submitInstagram2FA()">সাবমিট করুন ✅</button></div>`, true);
+      const tick = async () => { const s = document.getElementById("ig2faSecret")?.value.trim(), c = document.getElementById("igTotpCode"), r = document.getElementById("igTotpRemain"); if (!c || !r) return; if (!s) { c.textContent = "------"; r.textContent = "2FA কী দিলে কোড জেনারেট হবে"; return; } const res = await generateTotpCode(s); if (!res) { c.textContent = "INVALID"; r.textContent = "সঠিক Base32 2FA কী দিন"; return; } c.textContent = res.code; r.textContent = `নতুন কোড আসবে ${res.remain}s পর`; };
       window.updateIgTotpPreview = tick; igTotpTimer = setInterval(tick, 1000);
     }
     function copyIgTotpCode() { const code = document.getElementById("igTotpCode")?.textContent || ""; if (!/^\d{6}$/.test(code)) return showJobStatus("err", "❌ আগে সঠিক 2FA কী দিন।"); copyJobTextValue(code, "কোড কপি হয়েছে"); }
@@ -1694,36 +1329,21 @@
       if (!username || isDuplicateUid(username) || !pass || secret.length < 8) return showJobStatus("err", "❌ সঠিক তথ্য দিন।");
       btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret);
       if (!totp) { btn.disabled = false; return showJobStatus("err", "❌ 2FA ঠিক নেই।"); }
-      const cleanUser = username.startsWith("@") ? username : `@${username}`;
-      const fakeName = document.getElementById("ig2faFakeName")?.textContent?.trim() || "";
-      const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram 2FA", uid: cleanUser, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${secret} | Code: ${totp.code}`, amount: getServiceRate("Instagram 2FA"), status: "Pending" };
-      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      const cleanUser = username.startsWith("@") ? username : `@${username}`, fakeName = document.getElementById("ig2faFakeName")?.textContent?.trim() || "", activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
+      await submitOrderToWorkerAndLocal({ id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "ig", type: "Instagram 2FA", uid: cleanUser, password: pass, extra: `${fakeName ? `Name: ${fakeName} | ` : ""}${secret} | Code: ${totp.code}`, amount: getServiceRate("Instagram 2FA"), status: "Pending" }, showJobStatus);
       setTimeout(closeJobPage, 1200);
     }
 
     function generateGmailIdentityFromName(rawName = "") {
       const fullName = String(rawName || "").trim() || pickUniqueFemaleName();
       const baseSlug = fullName.toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean).join("") || "user";
-      const digits = String(1000 + Math.floor(Math.random() * 8999));
-      return { fullName, email: `${baseSlug}${digits}@gmail.com` };
+      return { fullName, email: `${baseSlug}${1000 + Math.floor(Math.random() * 8999)}@gmail.com` };
     }
     function openGmailJobModal() {
       clearTotpTimer();
-      openJobPage("Gmail Job", `রেট: ৳${formatRate(getServiceRate("Gmail Job"))}`, `
-        <div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button><button type="button" class="btn-mini" onclick="changeGmailNameOnly()">🔄 চেঞ্জ</button></div></div>
-        <div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div>
-        <div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${getActiveGmailPassword()}" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div>
-        <div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" oninput="updateGmailTotpPreview()"></textarea></div>
-        <div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div>
-        <button type="button" class="btn-success" style="width:100%;" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`, false);
+      openJobPage("Gmail Job", `রেট: ৳${formatRate(getServiceRate("Gmail Job"))}`, `<div class="form-group"><label>নাম</label><div class="inline-field-row"><input type="text" id="gmFullName" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmFullName').value, 'নাম কপি হয়েছে')">📋 কপি</button><button type="button" class="btn-mini" onclick="changeGmailNameOnly()">🔄 চেঞ্জ</button></div></div><div class="form-group"><label>ইমেইল</label><div class="inline-field-row"><input type="text" id="gmEmailAddr" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmEmailAddr').value, 'ইমেইল কপি হয়েছে')">📋 কপি</button></div></div><div class="form-group"><label>পাসওয়ার্ড</label><div class="inline-field-row"><input type="text" id="gmPassword" value="${getActiveGmailPassword()}" readonly /><button type="button" class="btn-mini" onclick="copyJobTextValue(document.getElementById('gmPassword').value, 'পাসওয়ার্ড কপি হয়েছে')">📋 কপি</button></div></div><div class="form-group"><label>জিমেইল 2FA দিন 👇</label><textarea id="gm2faSecret" oninput="updateGmailTotpPreview()"></textarea></div><div class="totp-box"><div><div class="totp-code" id="gmTotpCode">------</div><div class="totp-meta" id="gmTotpRemain">2FA দিলে কোড বের হবে</div></div><button type="button" class="btn-copy-totp" onclick="copyGmailTotpCode()">📋 কপি</button></div><button type="button" class="btn-success" style="width:100%;" id="gmSubmitBtn" onclick="submitGmailJob()">সাবমিট দিন ✅</button>`, false);
       changeGmailNameOnly();
-      const tick = async () => {
-        const s = document.getElementById("gm2faSecret")?.value.trim(), c = document.getElementById("gmTotpCode"), r = document.getElementById("gmTotpRemain");
-        if (!c || !r) return; if (!s) { c.textContent = "------"; r.textContent = "2FA দিলে কোড বের হবে"; return; }
-        const res = await generateTotpCode(s); if (!res) { c.textContent = "INVALID"; r.textContent = "সঠিক 2FA কী দিন"; return; }
-        c.textContent = res.code; r.textContent = `নতুন কোড আসবে ${res.remain}s পর`;
-      };
+      const tick = async () => { const s = document.getElementById("gm2faSecret")?.value.trim(), c = document.getElementById("gmTotpCode"), r = document.getElementById("gmTotpRemain"); if (!c || !r) return; if (!s) { c.textContent = "------"; r.textContent = "2FA দিলে কোড বের হবে"; return; } const res = await generateTotpCode(s); if (!res) { c.textContent = "INVALID"; r.textContent = "সঠিক 2FA কী দিন"; return; } c.textContent = res.code; r.textContent = `নতুন কোড আসবে ${res.remain}s পর`; };
       window.updateGmailTotpPreview = tick; igTotpTimer = setInterval(tick, 1000);
     }
     function changeGmailNameOnly() { const { fullName, email } = generateGmailIdentityFromName(pickUniqueFemaleName()); document.getElementById("gmFullName").value = fullName; document.getElementById("gmEmailAddr").value = email; }
@@ -1734,8 +1354,7 @@
       btn.disabled = true; showJobStatus("", "⏳ চেক করা হচ্ছে..."); const totp = await generateTotpCode(secret);
       if (!totp) { btn.disabled = false; return showJobStatus("err", "❌ 2FA ঠিক নেই।"); }
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: getActiveGmailPassword(), extra: `Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" };
-      await submitOrderToWorkerAndLocal(orderObj, showJobStatus);
+      await submitOrderToWorkerAndLocal({ id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", net: "gm", type: "Gmail Job", uid: email, password: getActiveGmailPassword(), extra: `Name: ${fullName} | 2FA: ${secret} | Code: ${totp.code}`, amount: getServiceRate("Gmail Job"), status: "Pending" }, showJobStatus);
       setTimeout(closeJobPage, 1200);
     }
 
@@ -1744,8 +1363,7 @@
       const uid = document.getElementById("genUid").value.trim(), proof = document.getElementById("genProof").value.trim();
       if (!uid || isDuplicateUid(uid)) return showCheck("err", "❌ সঠিক আইডি দিন।");
       const activeUser = JSON.parse(sessionStorage.getItem("ez_user") || "{}");
-      const orderObj = { id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", type: serviceName, uid, password: getActiveGmailPassword(), extra: proof || "-", amount: getServiceRate(serviceName), status: "Pending" };
-      await submitOrderToWorkerAndLocal(orderObj, showCheck);
+      await submitOrderToWorkerAndLocal({ id: Date.now(), memberId: activeUser.id || "110258", memberEmail: activeUser.email || "", kind: "task", type: serviceName, uid, password: getActiveGmailPassword(), extra: proof || "-", amount: getServiceRate(serviceName), status: "Pending" }, showCheck);
       setTimeout(closeModal, 1100);
     }
 
@@ -1842,7 +1460,8 @@
       const filtered = (selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat)).filter(o => o.kind !== "withdraw");
       const lines = [[csvCell("UID"), csvCell("Password"), csvCell(selectedAdminCat.includes("2fa") ? "2FA" : "Cookies")].join(",")];
       filtered.forEach(o => lines.push([csvCell(o.uid), csvCell(o.password || activePass), csvCell(String(o.extra || "").split(" | Code:")[0])].join(",")));
-      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `earning_zone_${selectedAdminCat}_${Date.now()}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     }
@@ -1852,13 +1471,12 @@
       openCustomModal(isApprove ? "✅ বাল্ক অ্যাপ্রোভ" : "❌ বাল্ক রিজেক্ট", "প্রতি লাইনে ১টি করে UID / ID দিন:", `<div class="form-group"><label>UID লিস্ট</label><textarea id="bulkUidsInput" rows="6"></textarea></div>`, `<button type="button" class="${isApprove ? "btn-success" : "btn-danger"}" onclick="applyBulkDecision('${status}')">${isApprove ? "অ্যাপ্রোভ করুন" : "রিজেক্ট করুন"}</button>`);
     }
     function applyBulkDecision(status) {
-      const raw = document.getElementById("bulkUidsInput").value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
+      const raw = document.getElementById("bulkUidsInput").value.split(/[
+,]+/).map(s => s.trim()).filter(Boolean);
       const targets = new Set(raw.map(s => normalizeAccountKey(s)));
       if (!targets.size) return showCheck("err", "❌ অন্তত ১টি UID দিন।");
       let matched = 0;
-      (selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat)).filter(o => o.status === "Pending").forEach(o => {
-        if (targets.has(normalizeAccountKey(o.uid))) { updateOrderStatus(o.id, status, false); matched++; }
-      });
+      (selectedAdminCat === "all" ? state.orders : state.orders.filter(o => getOrderCategory(o) === selectedAdminCat)).filter(o => o.status === "Pending").forEach(o => { if (targets.has(normalizeAccountKey(o.uid))) { updateOrderStatus(o.id, status, false); matched++; } });
       state.lastBulkSummary = `${status}: ${matched}টি`; saveState(); renderAdmin(false);
       ezWorkerApi("/api/orders/bulk-decide", "POST", { status, category: selectedAdminCat, identifiers: raw });
       showCheck("ok", `✅ ${matched}টি অর্ডার ${status} হয়েছে।`); setTimeout(closeModal, 1100);
@@ -1871,12 +1489,10 @@
       document.getElementById("statPending").textContent = pendingOrders.length;
       document.getElementById("statVerify").textContent = state.verifyRequests.filter(r => r.status === "Pending").length;
       renderOnlineUsersList();
-
       document.getElementById("pendingCatGrid").innerHTML = ADMIN_CATEGORIES.map(cat => {
         const cnt = (cat.key === "all" ? pendingOrders : pendingOrders.filter(o => getOrderCategory(o) === cat.key)).length;
         return `<button type="button" class="cat-btn ${selectedAdminCat === cat.key ? "active" : ""}" onclick="selectedAdminCat='${cat.key}';renderAdmin(false);"><span>${cat.label}</span><span class="cat-badge">${cnt} Pending</span></button>`;
       }).join("");
-
       const filtered = (selectedAdminCat === "all" ? pendingOrders : pendingOrders.filter(o => getOrderCategory(o) === selectedAdminCat));
       document.getElementById("sheetDownloadBar").innerHTML = `<span>ক্যাটাগরি: <strong>${selectedAdminCat}</strong> (${filtered.length}টি)</span><button type="button" class="btn-success" onclick="downloadXlsxSheet()">⬇ XLSX Download</button>`;
       document.getElementById("adminBulkReportBox").innerHTML = `<strong>সর্বশেষ বাল্ক:</strong> ${state.lastBulkSummary || "নেই"}`;
@@ -1900,8 +1516,7 @@
     function updateOrderStatus(id, st, shouldSave = true) {
       const idx = state.orders.findIndex(x => String(x.id) === String(id)); if (idx === -1) return;
       const o = state.orders[idx]; if (o.status !== "Pending") return;
-      o.status = st;
-      markOrderDecided(o.id);
+      o.status = st; markOrderDecided(o.id);
       if (!state.approvedCounts) state.approvedCounts = { facebook: 0, gmail: 0, instagram: 0 };
       if (st === "Completed" && o.kind !== "withdraw") {
         state.mainBal += Number(o.amount); state.todayBal += Number(o.amount);
@@ -1926,15 +1541,7 @@
     function savePaymentNumbers() { state.paymentNumbers = { bKash: payNumBkash.value.trim(), Nagad: payNumNagad.value.trim(), Upay: payNumUpay.value.trim(), Binance: payNumBinance.value.trim() }; saveState(); ezWorkerApi("/admin/config", "POST", { notice: state.notice, rates: state.rates, paymentNumbers: state.paymentNumbers, gmailPassword: getActiveGmailPassword(), servicePasswords: loadServicePasswords() }); alert("✅ নাম্বার সেভ হয়েছে!"); }
     function adminAddBalance() {
       const amt = Number(document.getElementById("adminAddBalInput").value);
-      if (amt > 0) {
-        state.mainBal += amt;
-        state.todayBal += amt;
-        saveState();
-        adminAddBalInput.value = "";
-        renderAdmin(false);
-        ezWorkerApi("/admin/balance/add", "POST", { email: MEMBER_EMAIL, amount: amt });
-        alert("✅ ব্যালেন্স যোগ হয়েছে!");
-      }
+      if (amt > 0) { state.mainBal += amt; state.todayBal += amt; saveState(); adminAddBalInput.value = ""; renderAdmin(false); ezWorkerApi("/admin/balance/add", "POST", { email: MEMBER_EMAIL, amount: amt }); alert("✅ ব্যালেন্স যোগ হয়েছে!"); }
     }
     document.querySelectorAll(".admin-tab").forEach(btn => {
       btn.onclick = () => {
