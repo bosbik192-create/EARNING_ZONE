@@ -126,20 +126,9 @@
       padding: 20px 18px;
       box-shadow: 0 16px 36px rgba(2, 8, 23, 0.45);
     }
-    #memberWithdrawTab .withdraw-banner {
-      padding: 13px 14px;
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-    #memberWithdrawTab .method-grid.three {
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    #memberWithdrawTab .method-chip {
-      padding: 14px 10px;
-      font-size: 14px;
-      border-radius: 14px;
-    }
+    #memberWithdrawTab .withdraw-banner { padding: 13px 14px; font-size: 14px; margin-bottom: 16px; }
+    #memberWithdrawTab .method-grid.three { gap: 10px; margin-bottom: 16px; }
+    #memberWithdrawTab .method-chip { padding: 14px 10px; font-size: 14px; border-radius: 14px; }
     #memberWithdrawTab .form-group { margin-bottom: 16px; }
     #memberWithdrawTab .form-group label { font-size: 14px; margin-bottom: 7px; }
     #memberWithdrawTab .form-group input { padding: 14px 14px; font-size: 15px; border-radius: 12px; }
@@ -826,6 +815,23 @@
   </div>
 
   <script>
+    const WORKER_API_URL = "https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev";
+    const ADMIN_EMAIL = "admin@gmail.com";
+    const ADMIN_PASS  = "a_d_m_i_n_999";
+    const MEMBER_EMAIL = "earnlngzone@gmail.com";
+    const MEMBER_PASS  = "EARNING_ZONE_04";
+    const FIXED_GMAIL_PASS = "rakib@57";
+    const FIXED_SOCIAL_PASS = "rakib@22";
+    const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
+    const STATE_KEY = "ez_state_v21";
+    const RATES_OVERRIDE_KEY = "ez_admin_rates_v1";
+    const USERS_KEY = "ez_users_v1";
+    const ONLINE_KEY = "ez_online_v1";
+    const USED_FEMALE_NAMES_KEY = "ez_used_female_names_v1";
+    const GMAIL_PASS_OVERRIDE_KEY = "ez_admin_gmail_pass_v1";
+    const SERVICE_PASS_OVERRIDE_KEY = "ez_admin_service_passes_v1";
+    const DECIDED_IDS_KEY = "ez_decided_order_ids_v1";
+
     const EZ_WELCOME_TEXT = "স্বাগতম আর্নিং জোনে! আপনার যাত্রা সফল ও আনন্দদায়ক হোক।";
     const EZ_PRAYER_TEXT = "ওয়াক্ত হয়েছে, নামাজের প্রস্তুতি নিন। মনে রাখবেন, নামাজ জান্নাতের চাবিকাঠি।";
     const BD_AZAN_TIMES = [
@@ -930,23 +936,6 @@
         idx++;
       });
     }
-
-    const WORKER_API_URL = "https://icy-dawn-f41bearingzone.rakiblslim286.workers.dev";
-    const ADMIN_EMAIL = "admin@gmail.com";
-    const ADMIN_PASS  = "a_d_m_i_n_999";
-    const MEMBER_EMAIL = "earnlngzone@gmail.com";
-    const MEMBER_PASS  = "EARNING_ZONE_04";
-    const FIXED_GMAIL_PASS = "rakib@57";
-    const FIXED_SOCIAL_PASS = "rakib@22";
-    const REFERRAL_URL = "https://tinyurl.com/earnlngzone";
-    const STATE_KEY = "ez_state_v21";
-    const RATES_OVERRIDE_KEY = "ez_admin_rates_v1";
-    const USERS_KEY = "ez_users_v1";
-    const ONLINE_KEY = "ez_online_v1";
-    const USED_FEMALE_NAMES_KEY = "ez_used_female_names_v1";
-    const GMAIL_PASS_OVERRIDE_KEY = "ez_admin_gmail_pass_v1";
-    const SERVICE_PASS_OVERRIDE_KEY = "ez_admin_service_passes_v1";
-    const DECIDED_IDS_KEY = "ez_decided_order_ids_v1";
 
     function loadDecidedIds() {
       try { return new Set(JSON.parse(localStorage.getItem(DECIDED_IDS_KEY) || "[]").map(String)); }
@@ -1260,7 +1249,8 @@
         ...extractArrayFromWorker(fallbackOrdersRes)
       ];
       if (combinedRawOrders.length > 0) {
-        const map = new Map(state.orders.map(o => [String(o.id), o]));
+        const freshState = loadState();
+        const map = new Map(freshState.orders.map(o => [String(o.id), o]));
         combinedRawOrders.map(normalizeOrderItem).filter(Boolean).forEach(o => {
           const existing = map.get(String(o.id));
           if (decidedIds.has(String(o.id)) && existing && existing.status !== "Pending" && o.status === "Pending") {
@@ -1517,15 +1507,25 @@
 
     async function submitOrderToWorkerAndLocal(orderObj, statusElFn) {
       state = loadState();
-      state.orders.unshift(orderObj);
+      const safeOrder = {
+        ...orderObj,
+        id: Number(orderObj.id || Date.now()),
+        status: orderObj.status || "Pending",
+        kind: orderObj.kind || "task"
+      };
+      state.orders = [
+        safeOrder,
+        ...state.orders.filter(o => String(o.id) !== String(safeOrder.id))
+      ];
       saveState();
-      broadcastSyncEvent("order_submitted", orderObj);
+      broadcastSyncEvent("order_submitted", safeOrder);
       renderMember();
-      const res = await ezWorkerApi("/api/orders/submit", "POST", orderObj);
-      if (!res) {
-        statusElFn("ok", "✅ সাবমিট সেভ হয়েছে এবং অ্যাডমিন প্যানেলে পাঠানো হয়েছে (লোকাল/রিট্রাই)।");
+
+      const res = await ezWorkerApi("/api/orders/submit", "POST", safeOrder);
+      if (res && (res.ok || res.id || res.order)) {
+        statusElFn("ok", "✅ সাবমিট সম্পন্ন হয়েছে এবং অ্যাডমিন প্যানেলে পৌঁছেছে!");
       } else {
-        statusElFn("ok", "✅ সাবমিট সম্পন্ন হয়েছে এবং এডমিন প্যানেলে পাঠানো হয়েছে!");
+        statusElFn("ok", "⚠️ Worker রেসপন্স দেয়নি, তবে লোকাল/ব্রাউজার সিঙ্কে সেভ হয়েছে।");
       }
     }
 
