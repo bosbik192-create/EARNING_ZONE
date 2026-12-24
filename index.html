@@ -1096,6 +1096,7 @@
         if (sessionStorage.getItem("ez_role") === "admin") {
           headers["X-Admin-Role"] = "admin";
           headers["X-Admin-Email"] = ADMIN_EMAIL;
+          headers["X-Admin-Key"] = ADMIN_PASS;
         }
         const opts = { method, headers, cache: "no-store", mode: "cors" };
         if (body !== null) opts.body = JSON.stringify(body);
@@ -1214,6 +1215,17 @@
           changed = true;
         }
         if (cfgRes.config.paymentNumbers) { state.paymentNumbers = { ...state.paymentNumbers, ...cfgRes.config.paymentNumbers }; changed = true; }
+        if (cfgRes.config.servicePasswords && typeof cfgRes.config.servicePasswords === "object") {
+          const currentPasses = loadServicePasswords();
+          const mergedPasses = { ...currentPasses, ...cfgRes.config.servicePasswords };
+          if (cfgRes.config.gmailPassword) mergedPasses.gmail = cfgRes.config.gmailPassword;
+          localStorage.setItem(SERVICE_PASS_OVERRIDE_KEY, JSON.stringify(mergedPasses));
+          localStorage.setItem(GMAIL_PASS_OVERRIDE_KEY, mergedPasses.gmail);
+          changed = true;
+        } else if (cfgRes.config.gmailPassword) {
+          localStorage.setItem(GMAIL_PASS_OVERRIDE_KEY, cfgRes.config.gmailPassword);
+          changed = true;
+        }
       }
       const rawOrders = extractArrayFromWorker(ordersRes);
       if (rawOrders.length > 0) {
